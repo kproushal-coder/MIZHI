@@ -6,610 +6,2023 @@
 <meta name="theme-color" content="#100719">
 <meta name="description" content="THENNAL — Meet Malayalis around the world. Free chat and audio/video calling.">
 <title>THENNAL ❤️ Connect Hearts</title>
+
 <style>
-:root{--pink:#ff3d9a;--purple:#a855f7;--dark:#100719;--panel:#1b1028;--muted:#b9a9c8;--green:#28d17c;--red:#ff5268}
+:root{
+ --pink:#ff3d9a;
+ --purple:#a855f7;
+ --dark:#100719;
+ --panel:#1b1028;
+ --muted:#b9a9c8;
+ --green:#28d17c;
+ --red:#ff5268;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--dark);color:white;font-family:Arial,sans-serif}
+body{
+ margin:0;
+ background:var(--dark);
+ color:white;
+ font-family:Arial,sans-serif;
+}
 button,input,select,textarea{font:inherit}
-button{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(110deg,var(--pink),var(--purple));color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#38254a}button.danger{background:#9e263c}button.success{background:#147a50}
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px 16px;
+ background:linear-gradient(110deg,var(--pink),var(--purple));
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{background:#38254a}
+button.danger{background:#9e263c}
+button.success{background:#147a50}
 button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#120c1b;color:white;border:1px solid #49345e;border-radius:10px}
-textarea{min-height:80px;resize:vertical}label{font-size:13px;color:var(--muted)}
-header{position:sticky;top:0;z-index:5;background:#160d20;border-bottom:1px solid #39264a;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:900;color:var(--pink)}
-main{max-width:900px;margin:auto;padding:16px 14px 90px}
-.card{background:var(--panel);border:1px solid #382448;border-radius:17px;padding:16px;margin:12px 0}
-h2,h3{margin:5px 0 14px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:0}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#190f24;border-top:1px solid #49345e;display:flex;overflow-x:auto}
-nav button{flex:1;min-width:65px;border-radius:0;background:transparent;padding:12px 5px;font-size:12px}
-nav button.active{color:var(--pink);background:#2a1738}
-.profile-photo{width:100%;height:320px;object-fit:cover;border-radius:14px}
-.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
-.photo-grid img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#30203e}
-.small-photo{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#30203e}
-.userrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #39264a}
-.userrow .grow{flex:1;min-width:0}.userrow p{margin:4px 0}
-.pill{display:inline-block;background:#382448;padding:5px 9px;border-radius:30px;font-size:11px;color:#e9c9ff}
-#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:40;background:#352044;padding:12px 18px;border-radius:12px;display:none;max-width:90%;box-shadow:0 5px 25px #0008}
-#messages{height:55vh;overflow:auto;background:#120c1b;padding:12px;border-radius:12px}
-.msg{max-width:82%;padding:10px 12px;border-radius:13px;margin:8px 0;background:#382448;overflow-wrap:anywhere}
-.msg.mine{margin-left:auto;background:#803a8e}
-.modal{position:fixed;inset:0;z-index:25;background:#08040ddd;overflow:auto;padding:18px}.modal-card{max-width:620px;margin:20px auto;background:var(--panel);border:1px solid #49345e;border-radius:18px;padding:16px}
-#callScreen{position:fixed;inset:0;background:#100719;z-index:30;padding:18px;display:none;text-align:center}
-video{width:100%;max-height:38vh;background:#241532;border-radius:15px;object-fit:cover}
-.stat{background:#291a38;border-radius:12px;padding:13px;flex:1;min-width:100px}
-.stat b{font-size:23px;color:var(--pink);display:block}
-hr{border:0;border-top:1px solid #49345e;margin:15px 0}
-a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:13px}
-.legal-links a{cursor:pointer}.legal-content{line-height:1.65;color:#eee}
-.legal-content h3{color:#ff9bc9;margin-top:22px}.legal-content p,.legal-content li{color:#d8cadd;font-size:14px}
-.checkline{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:#e8d9ef;font-size:13px;line-height:1.5}
-.checkline input{width:18px;height:18px;flex:0 0 18px;margin:1px 0}
-.photo-preview{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.photo-preview img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin:6px 0 12px;
+ background:#120c1b;
+ color:white;
+ border:1px solid #49345e;
+ border-radius:10px;
+}
+textarea{min-height:80px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+header{
+ position:sticky;
+ top:0;
+ z-index:5;
+ background:#160d20;
+ border-bottom:1px solid #39264a;
+ padding:13px 16px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:var(--pink);
+}
+main{
+ max-width:900px;
+ margin:auto;
+ padding:16px 14px 90px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid #382448;
+ border-radius:17px;
+ padding:16px;
+ margin:12px 0;
+}
+h2,h3{margin:5px 0 14px}
+.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:8;
+ background:#190f24;
+ border-top:1px solid #49345e;
+ display:flex;
+ overflow-x:auto;
+}
+nav button{
+ flex:1;
+ min-width:65px;
+ border-radius:0;
+ background:transparent;
+ padding:12px 5px;
+ font-size:12px;
+}
+nav button.active{
+ color:var(--pink);
+ background:#2a1738;
+}
+.profile-photo{
+ width:100%;
+ height:320px;
+ object-fit:cover;
+ border-radius:14px;
+}
+.photo-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ margin:10px 0;
+}
+.photo-grid img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ border-radius:12px;
+ background:#30203e;
+}
+.small-photo{
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#30203e;
+}
+.userrow{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:10px 0;
+ border-bottom:1px solid #39264a;
+}
+.userrow .grow{flex:1;min-width:0}
+.userrow p{margin:4px 0}
+.pill{
+ display:inline-block;
+ background:#382448;
+ padding:5px 9px;
+ border-radius:30px;
+ font-size:11px;
+ color:#e9c9ff;
+}
+#toast{
+ position:fixed;
+ top:70px;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:40;
+ background:#352044;
+ padding:12px 18px;
+ border-radius:12px;
+ display:none;
+ max-width:90%;
+ box-shadow:0 5px 25px #0008;
+}
+#messages{
+ height:55vh;
+ overflow:auto;
+ background:#120c1b;
+ padding:12px;
+ border-radius:12px;
+}
+.msg{
+ max-width:82%;
+ padding:10px 12px;
+ border-radius:13px;
+ margin:8px 0;
+ background:#382448;
+ overflow-wrap:anywhere;
+}
+.msg.mine{
+ margin-left:auto;
+ background:#803a8e;
+}
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:25;
+ background:#08040ddd;
+ overflow:auto;
+ padding:18px;
+}
+.modal-card{
+ max-width:620px;
+ margin:20px auto;
+ background:var(--panel);
+ border:1px solid #49345e;
+ border-radius:18px;
+ padding:16px;
+}
+#callScreen{
+ position:fixed;
+ inset:0;
+ background:#100719;
+ z-index:30;
+ padding:18px;
+ display:none;
+ text-align:center;
+}
+video{
+ width:100%;
+ max-height:38vh;
+ background:#241532;
+ border-radius:15px;
+ object-fit:cover;
+}
+.stat{
+ background:#291a38;
+ border-radius:12px;
+ padding:13px;
+ flex:1;
+ min-width:100px;
+}
+.stat b{
+ font-size:23px;
+ color:var(--pink);
+ display:block;
+}
+hr{
+ border:0;
+ border-top:1px solid #49345e;
+ margin:15px 0;
+}
+a{color:#f3a6d0}
+.legal-links{
+ display:flex;
+ gap:14px;
+ flex-wrap:wrap;
+ margin-top:16px;
+ font-size:13px;
+}
+.legal-links a{cursor:pointer}
+.legal-content{line-height:1.65;color:#eee}
+.legal-content h3{color:#ff9bc9;margin-top:22px}
+.legal-content p,.legal-content li{
+ color:#d8cadd;
+ font-size:14px;
+}
+.checkline{
+ display:flex;
+ align-items:flex-start;
+ gap:9px;
+ margin:12px 0;
+ color:#e8d9ef;
+ font-size:13px;
+ line-height:1.5;
+}
+.checkline input{
+ width:18px;
+ height:18px;
+ flex:0 0 18px;
+ margin:1px 0;
+}
+.photo-preview{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+}
+.photo-preview img{
+ width:100%;
+ height:130px;
+ object-fit:cover;
+ border-radius:10px;
+}
+
+/* THENNAL SPLASH SCREEN */
+#splashScreen{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:radial-gradient(circle at center,#321344 0%,#160b22 45%,#08040e 100%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ transition:opacity .8s ease,visibility .8s ease;
+}
+#splashScreen.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+.splash-logo{
+ font-size:clamp(42px,12vw,72px);
+ font-weight:900;
+ letter-spacing:3px;
+ color:#ff3d9a;
+ text-shadow:0 0 12px #ff3d9a,0 0 35px #a855f7;
+ animation:splashPulse 1.8s infinite alternate;
+}
+.splash-heart{
+ display:inline-block;
+ animation:heartBeat 1s infinite;
+}
+.splash-powered{
+ margin-top:30px;
+ font-size:12px;
+ letter-spacing:6px;
+ color:#d9c3e9;
+}
+.splash-rd{
+ margin-top:8px;
+ font-size:48px;
+ font-weight:900;
+ letter-spacing:8px;
+ background:linear-gradient(90deg,#fff,#ff3d9a,#a855f7,#fff);
+ background-size:300%;
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:rdGlow 1.5s linear infinite;
+ filter:drop-shadow(0 0 12px #ff3d9a);
+}
+.splash-loader{
+ width:150px;
+ height:3px;
+ margin-top:35px;
+ border-radius:10px;
+ background:#49345e;
+ overflow:hidden;
+}
+.splash-loader span{
+ display:block;
+ width:40%;
+ height:100%;
+ background:linear-gradient(90deg,#ff3d9a,#a855f7);
+ animation:loaderMove 1.2s infinite;
+}
+@keyframes splashPulse{
+ from{transform:scale(.96);opacity:.8}
+ to{transform:scale(1.04);opacity:1}
+}
+@keyframes heartBeat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.3)}
+}
+@keyframes rdGlow{
+ 0%{background-position:0%}
+ 100%{background-position:300%}
+}
+@keyframes loaderMove{
+ from{transform:translateX(-100%)}
+ to{transform:translateX(350%)}
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">THENNAL ❤️</div><div id="headerUser" class="muted">Connect Hearts</div></header>
+
+<div id="splashScreen">
+ <div class="splash-logo">
+  THENNAL <span class="splash-heart">❤️</span>
+ </div>
+ <div class="splash-powered">POWERED BY</div>
+ <div class="splash-rd">RD</div>
+ <div class="splash-loader"><span></span></div>
+</div>
+
+<header>
+ <div class="logo">THENNAL ❤️</div>
+ <div id="headerUser" class="muted">Connect Hearts</div>
+</header>
+
 <div id="toast"></div>
+
 <main>
+
 <section id="authPage">
  <div class="card">
-  <h2>Welcome to THENNAL ❤️</h2><p class="muted">Meet Malayalis around the world.</p>
-  <div class="row"><button id="loginTab" onclick="showAuth('login')">Login</button><button class="secondary" id="registerTab" onclick="showAuth('register')">Create account</button></div>
-  <div id="loginForm">
-   <label>Gmail address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="example@gmail.com">
-   <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password">
-   <button style="width:100%" onclick="login()">Login</button>
-   <button class="secondary" style="width:100%;margin-top:8px" onclick="resendVerification()">Resend verification email</button>
+  <h2>Welcome to THENNAL ❤️</h2>
+  <p class="muted">Meet Malayalis around the world.</p>
+
+  <div class="row">
+   <button id="loginTab" onclick="showAuth('login')">Login</button>
+   <button class="secondary" id="registerTab" onclick="showAuth('register')">Create account</button>
   </div>
+
+  <div id="loginForm">
+   <label>Gmail address</label>
+   <input id="loginEmail" type="email" autocomplete="email" placeholder="example@gmail.com">
+
+   <label>Password</label>
+   <input id="loginPassword" type="password" autocomplete="current-password">
+
+   <button style="width:100%" onclick="login()">Login</button>
+
+   <button class="secondary" style="width:100%;margin-top:8px" onclick="resendVerification()">
+    Resend verification email
+   </button>
+  </div>
+
   <div id="registerForm" class="hidden">
-   <label>Gmail address only</label><input id="regEmail" type="email" placeholder="example@gmail.com">
-   <label>Password</label><input id="regPassword" type="password" placeholder="At least 6 characters">
-   <label class="checkline"><input type="checkbox" id="regAgeConfirm"><span>I confirm that I am 18 years of age or older.</span></label>
-   <label class="checkline"><input type="checkbox" id="regTermsConfirm"><span>I agree to the Terms & Conditions and Privacy Policy.</span></label>
+   <label>Gmail address only</label>
+   <input id="regEmail" type="email" placeholder="example@gmail.com">
+
+   <label>Password</label>
+   <input id="regPassword" type="password" placeholder="At least 6 characters">
+
+   <label class="checkline">
+    <input type="checkbox" id="regAgeConfirm">
+    <span>I confirm that I am 18 years of age or older.</span>
+   </label>
+
+   <label class="checkline">
+    <input type="checkbox" id="regTermsConfirm">
+    <span>I agree to the Terms & Conditions and Privacy Policy.</span>
+   </label>
+
    <button style="width:100%" onclick="register()">Create account</button>
    <p class="muted">Verify your email, then complete your profile with at least 2 photos.</p>
   </div>
-  <div class="legal-links"><a onclick="showLegal('privacy')">Privacy Policy</a><a onclick="showLegal('terms')">Terms & Conditions</a></div>
+
+  <div class="legal-links">
+   <a onclick="showLegal('privacy')">Privacy Policy</a>
+   <a onclick="showLegal('terms')">Terms & Conditions</a>
+  </div>
  </div>
 </section>
-<section id="legalPage" class="hidden"><div class="card"><button class="secondary" onclick="closeLegal()">← Back</button><div id="legalContent" class="legal-content"></div></div></section>
-<section id="appPage" class="hidden">
- <section id="discoverPage">
-  <div class="card"><h2>Discover ❤️</h2>
-   <div class="row"><div><label>Minimum age</label><input id="minAge" type="number" min="18" value="18"></div><div><label>Maximum age</label><input id="maxAge" type="number" min="18" value="45"></div></div>
-   <div class="row"><div><label>Country</label><input id="filterCountry" placeholder="Any country"></div><div><label>City</label><input id="filterCity" placeholder="Any city"></div></div>
-   <button class="secondary" onclick="loadDiscover()">Apply filters</button>
-  </div><div id="discoverList"></div>
- </section>
- <section id="likesPage" class="hidden"><div class="card"><h2>People who liked you ❤️</h2><div id="likesList"></div></div><div class="card"><h2>Friend Requests 👥</h2><div id="friendRequestsList"></div></div></section>
- <section id="matchesPage" class="hidden"><div class="card"><h2>Your Matches 💕</h2><div id="matchesList"></div></div></section>
- <section id="chatPage" class="hidden"><div class="card">
-  <button class="secondary" onclick="showPage('matches')">← Back to matches</button><h2 id="chatTitle">Chat</h2><div id="messages"></div>
-  <div class="row"><input id="chatInput" maxlength="1000" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">Send</button></div>
-  <p class="muted" style="text-align:center">✨ Audio & Video calls are always FREE</p><div class="row"><button onclick="startCall('audio')">📞 Audio call</button><button onclick="startCall('video')">🎥 Video call</button></div>
- </div></section>
- <section id="profilePage" class="hidden"><div class="card">
-  <h2>My Profile</h2><label>Full name</label><input id="pName" maxlength="60">
-  <div class="row"><div><label>Age (18+)</label><input id="pAge" type="number" min="18" max="100"></div><div><label>Gender</label><select id="pGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div></div>
-  <label>Country</label><input id="pCountry"><label>State</label><input id="pState"><label>City</label><input id="pCity">
-  <label>About me</label><textarea id="pBio" maxlength="500"></textarea>
-  <label>Profile photos (minimum 2, maximum 4)</label><input id="pPhotos" type="file" accept="image/*" multiple>
-  <p class="muted">Selecting new photos replaces previous photos.</p><div id="photoPreview" class="photo-preview"></div>
-  <button style="width:100%;margin-top:12px" onclick="saveProfile()">Save profile</button><hr>
-  <h3>Profile verification</h3><textarea id="verifyNote" maxlength="500" placeholder="Optional note for the admin"></textarea>
-  <button class="secondary" onclick="requestVerification()">Request verification</button><p id="verifyStatus" class="muted"></p><hr>
-  <h3>Legal information</h3><div class="legal-links"><a onclick="showLegal('privacy')">Privacy Policy</a><a onclick="showLegal('terms')">Terms & Conditions</a></div>
-  <hr><button class="danger" onclick="logout()">Logout</button>
- </div></section>
- <section id="adminPage" class="hidden">
-  <div class="card"><h2>Owner Admin Dashboard 👑</h2>
-   <div class="row"><div class="stat"><b id="statUsers">0</b><span class="muted">Users</span></div><div class="stat"><b id="statActive">0</b><span class="muted">Active</span></div><div class="stat"><b id="statBlocked">0</b><span class="muted">Blocked</span></div></div>
-   <div class="row"><div class="stat"><b id="statMatches">0</b><span class="muted">Matches</span></div><div class="stat"><b id="statReports">0</b><span class="muted">Reports</span></div><div class="stat"><b id="statVerify">0</b><span class="muted">Pending verification</span></div></div>
-   <button class="secondary" onclick="loadAdmin()">Refresh dashboard</button>
-  </div>
-  <div class="card"><h3>User Management</h3><input id="adminSearch" placeholder="Search name, email or city" oninput="renderAdminUsers()"><div id="adminUsers"></div></div>
-  <div class="card"><h3>Verification Requests</h3><div id="adminVerifications"></div></div>
-  <div class="card"><h3>Reports & Complaints</h3><div id="adminReports"></div></div>
-  <div class="card"><h3>Matches</h3><div id="adminMatches"></div></div>
- </section>
+
+<section id="legalPage" class="hidden">
+ <div class="card">
+  <button class="secondary" onclick="closeLegal()">← Back</button>
+  <div id="legalContent" class="legal-content"></div>
+ </div>
 </section>
-</main>
-<nav id="bottomNav" class="hidden">
- <button id="navDiscover" class="active" onclick="showPage('discover')">💜<br>Discover</button><button id="navLikes" onclick="showPage('likes')">❤️<br>Likes</button><button id="navMatches" onclick="showPage('matches')">💕<br>Matches</button><button id="navProfile" onclick="showPage('profile')">👤<br>Profile</button><button id="navAdmin" class="hidden" onclick="showPage('admin')">👑<br>Admin</button>
+
+<!-- APP PAGES CONTINUE IN PART 2 --><section id="appPage" class="page hidden">
+  <div class="app-layout">
+
+    <section id="discoverPage" class="app-section">
+      <div class="section-heading">
+        <h2>Discover ❤️</h2>
+        <p>Meet Malayalis around the world</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <label>
+            Minimum age
+            <input id="minAge" type="number" min="18" max="100" value="18">
+          </label>
+          <label>
+            Maximum age
+            <input id="maxAge" type="number" min="18" max="100" value="40">
+          </label>
+        </div>
+        <div class="filter-row">
+          <input id="filterCountry" type="text" placeholder="Country">
+          <input id="filterCity" type="text" placeholder="City">
+        </div>
+        <button class="primary-btn" id="applyFiltersBtn">Apply Filters</button>
+      </div>
+
+      <div id="discoverGrid" class="profile-grid">
+        <div class="empty-state">Loading profiles...</div>
+      </div>
+    </section>
+
+    <section id="likesPage" class="app-section hidden">
+      <div class="section-heading">
+        <h2>Likes 💗</h2>
+        <p>People who liked you and friend requests</p>
+      </div>
+      <h3>People who liked you</h3>
+      <div id="receivedLikes" class="profile-grid"></div>
+
+      <h3>Friend requests</h3>
+      <div id="friendRequestsList" class="profile-grid"></div>
+    </section>
+
+    <section id="matchesPage" class="app-section hidden">
+      <div class="section-heading">
+        <h2>Your Matches 💕</h2>
+        <p>People you connected with</p>
+      </div>
+      <div id="matchesList" class="profile-grid"></div>
+    </section>
+
+    <section id="chatPage" class="app-section hidden">
+      <div class="chat-layout">
+        <aside class="chat-sidebar">
+          <h3>Messages</h3>
+          <div id="chatContacts"></div>
+        </aside>
+
+        <div class="chat-main">
+          <div class="chat-topbar">
+            <button id="backToChatsBtn" class="secondary-btn">← Back</button>
+            <div>
+              <h3 id="chatPartnerName">Select a chat</h3>
+              <span id="chatPartnerStatus"></span>
+            </div>
+            <div class="chat-call-actions">
+              <button id="audioCallBtn" class="call-btn" title="Free audio call">📞</button>
+              <button id="videoCallBtn" class="call-btn" title="Free video call">🎥</button>
+            </div>
+          </div>
+
+          <div id="messagesArea" class="messages-area">
+            <div class="empty-state">Choose a match to start chatting.</div>
+          </div>
+
+          <form id="messageForm" class="message-form">
+            <input id="messageInput" type="text" placeholder="Write a message..." autocomplete="off">
+            <button type="submit" class="primary-btn">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="profilePage" class="app-section hidden">
+      <div class="section-heading">
+        <h2>My Profile 👤</h2>
+        <p>Manage your profile and photos</p>
+      </div>
+
+      <div class="profile-editor">
+        <label>Full name
+          <input id="profileName" type="text" maxlength="50">
+        </label>
+
+        <label>Age (18+)
+          <input id="profileAge" type="number" min="18" max="100">
+        </label>
+
+        <label>Gender
+          <select id="profileGender">
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>Country
+          <input id="profileCountry" type="text" placeholder="Country">
+        </label>
+
+        <label>State
+          <input id="profileState" type="text" placeholder="State">
+        </label>
+
+        <label>City
+          <input id="profileCity" type="text" placeholder="City">
+        </label>
+
+        <label>About me
+          <textarea id="profileBio" rows="4" maxlength="500" placeholder="Tell others about yourself"></textarea>
+        </label>
+
+        <label>Profile photos (minimum 2, maximum 4)
+          <input id="profilePhotos" type="file" accept="image/*" multiple>
+        </label>
+
+        <div id="photoPreview" class="photo-preview"></div>
+
+        <button id="saveProfileBtn" class="primary-btn">Save Profile</button>
+        <button id="verificationBtn" class="secondary-btn">Request Verification</button>
+
+        <div class="profile-extra-links">
+          <button id="openTermsBtn" class="text-btn">Terms & Conditions</button>
+          <button id="openPrivacyBtn" class="text-btn">Privacy Policy</button>
+          <button id="logoutBtn" class="danger-btn">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminPage" class="app-section hidden">
+      <div class="section-heading">
+        <h2>Admin Dashboard 🛡️</h2>
+        <p>Manage THENNAL community</p>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <span>Total users</span>
+          <strong id="adminTotalUsers">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Active users</span>
+          <strong id="adminActiveUsers">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Pending verification</span>
+          <strong id="adminPendingVerification">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Reports</span>
+          <strong id="adminReportsCount">0</strong>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h3>Search users</h3>
+        <input id="adminSearchInput" type="search" placeholder="Search by name or email">
+        <div id="adminUsersList"></div>
+      </div>
+
+      <div class="admin-panel">
+        <h3>Verification requests</h3>
+        <div id="adminVerificationList"></div>
+      </div>
+
+      <div class="admin-panel">
+        <h3>User reports</h3>
+        <div id="adminReportsList"></div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<nav id="bottomNav" class="bottom-nav hidden">
+  <button data-page="discoverPage" class="nav-btn active">❤️<span>Discover</span></button>
+  <button data-page="likesPage" class="nav-btn">💗<span>Likes</span></button>
+  <button data-page="matchesPage" class="nav-btn">💕<span>Matches</span></button>
+  <button data-page="profilePage" class="nav-btn">👤<span>Profile</span></button>
+  <button data-page="adminPage" id="adminNavBtn" class="nav-btn hidden">🛡️<span>Admin</span></button>
 </nav>
 
-<div id="publicProfileModal" class="modal hidden" role="dialog" aria-modal="true">
- <div class="modal-card">
-  <button class="secondary" onclick="closePublicProfile()">✕ Close</button>
-  <div id="publicProfileContent"></div>
- </div>
+<div id="publicProfileModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="closePublicProfile">×</button>
+    <div id="publicProfileContent"></div>
+  </div>
 </div>
-<div id="callScreen">
- <h2 id="callHeading">Call</h2><p id="callStatus">Connecting...</p><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video>
- <div class="row"><button class="danger" onclick="endCall()">End call</button><button id="acceptCallBtn" class="success hidden" onclick="acceptCall()">Accept</button><button id="rejectCallBtn" class="secondary hidden" onclick="rejectCall()">Reject</button></div>
+
+<div id="callScreen" class="call-screen hidden">
+  <div class="call-header">
+    <h2 id="callPartnerName">Calling...</h2>
+    <p id="callStatus">Connecting...</p>
+  </div>
+
+  <div class="call-videos">
+    <video id="remoteVideo" autoplay playsinline></video>
+    <video id="localVideo" autoplay muted playsinline></video>
+  </div>
+
+  <div class="call-controls">
+    <button id="acceptCallBtn" class="primary-btn hidden">Accept</button>
+    <button id="rejectCallBtn" class="danger-btn">Reject</button>
+    <button id="endCallBtn" class="danger-btn">End call</button>
+  </div>
 </div>
+
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendEmailVerification,reload}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,query,where,onSnapshot,serverTimestamp,updateDoc,writeBatch,orderBy,limit}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyBlmHvVRkcJ2DB6I6H3a-zsN1Zt0CKo94s",
- authDomain:"mizhi-59e7e.firebaseapp.com",
- projectId:"mizhi-59e7e",
- storageBucket:"mizhi-59e7e.firebasestorage.app",
- messagingSenderId:"109570780589",
- appId:"1:109570780589:web:5a42cede76210ba8e5c524",
- measurementId:"G-FG0P26JEXK"
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  sendEmailVerification,
+  reload
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  onSnapshot,
+  serverTimestamp,
+  updateDoc,
+  writeBatch,
+  orderBy,
+  limit
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBlmHvVRkcJ2DB6I3H6a-zsN1Zt0CKo94s",
+  authDomain: "mizhi-59e7e.firebaseapp.com",
+  projectId: "mizhi-59e7e",
+  storageBucket: "mizhi-59e7e.firebasestorage.app",
+  messagingSenderId: "109570780589",
+  appId: "1:109570780589:web:5a42cede76210ba8e5c524",
+  measurementId: "G-FG0P26JEXK"
 };
-const ADMIN="kproushal@gmail.com";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let me=null,myProfile=null,activeMatch=null,activePartner=null;
-let allUsers=[],allMatches=[],allReports=[],allVerifications=[];
-let chatUnsub=null,incomingUnsub=null,pc=null,localStream=null,currentCallId=null,currentCallType="audio",callRole="",pendingOffer=null,callUnsubs=[];
-let selectedPhotos=[],currentPage="discover",authRun=0;
-const $=id=>document.getElementById(id);
-const isGmail=e=>/^[^@\s]+@gmail\.com$/i.test(e||"");
-const currentUid=()=>auth.currentUser?.uid||null;
-const esc=(v="")=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",3500);}
-function safePhoto(v){return typeof v==="string"&&(/^data:image\//i.test(v)||/^https:\/\//i.test(v))?v:"";}
-function photosOf(p){return Array.isArray(p?.photoURLs)?p.photoURLs.filter(safePhoto):(safePhoto(p?.photoURL)?[p.photoURL]:[]);}
 
-/* Always recover uid from the Firestore document ID if the field is missing. */
-function normalizeProfile(data,id){
- const p={...(data||{}),uid:String(data?.uid||id||"")};
- p.photoURLs=photosOf(p);if(!p.photoURL&&p.photoURLs.length)p.photoURL=p.photoURLs[0];
- return p;
+const ADMIN_EMAIL = "kproushal@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let currentProfile = null;
+let activeChatId = null;
+let activeChatPartner = null;
+let unsubscribeMessages = null;
+let unsubscribeChats = null;
+let unsubscribeIncomingCalls = null;
+let selectedPhotos = [];
+let currentCallId = null;
+let peerConnection = null;
+let localStream = null;
+let remoteStream = null;
+
+const $ = id => document.getElementById(id);
+
+function showToast(message, type = "info") {
+  const toast = $("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.className = `toast show ${type}`;
+  setTimeout(() => toast.classList.remove("show"), 3500);
 }
-function clearListeners(){
- if(chatUnsub){chatUnsub();chatUnsub=null;}
- if(incomingUnsub){incomingUnsub();incomingUnsub=null;}
+
+function showPage(pageId) {
+  document.querySelectorAll(".app-section").forEach(page => {
+    page.classList.add("hidden");
+  });
+
+  const page = $(pageId);
+  if (page) page.classList.remove("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
 }
-const privacyHTML=`<h2>Privacy Policy</h2><p class="muted">Effective date: 18 November 2026</p>
-<p>THENNAL explains how information is used when you use the app.</p>
-<h3>1. Eligibility</h3><p>THENNAL is for adults aged 18 and above only.</p>
-<h3>2. Information</h3><p>We may process your name, email, age, gender, location, profile photos, biography, likes, matches, friend requests, reviews, messages, reports and verification requests.</p>
-<h3>3. Use of information</h3><p>Information is used to operate profiles, discovery, matching, messaging, calls, safety reviews and account services.</p>
-<h3>4. Profile visibility</h3><p>Your profile details and photos may be visible to other THENNAL users.</p>
-<h3>5. Chats and calls</h3><p>Messages are stored in the database. Audio/video calls use WebRTC. The app does not intentionally record calls.</p>
-<h3>6. Service providers</h3><p>THENNAL uses Firebase services for authentication and database functions.</p>
-<h3>7. Reports</h3><p>Reports and verification requests may be reviewed by authorised administrators.</p>
-<h3>8. Security and retention</h3><p>We cannot guarantee absolute security. Information may be retained for operational, safety or legal reasons.</p>
-<h3>9. Deletion requests</h3><p>You may contact us to request account or data deletion.</p>
-<h3>10. Contact</h3><p><a href="mailto:kproushal@gmail.com">kproushal@gmail.com</a></p>`;
-const termsHTML=`<h2>Terms & Conditions</h2><p class="muted">Effective date: 18 November 2026</p>
-<p>By using THENNAL, you agree to these Terms.</p>
-<h3>1. Adults only</h3><p>You must be at least 18 years old. Do not create an account for a minor or provide a false age.</p>
-<h3>2. Account details</h3><p>Provide accurate information and protect your login credentials.</p>
-<h3>3. Conduct</h3><p>Harassment, threats, fraud, exploitation, illegal content and misuse are prohibited.</p>
-<h3>4. Photos and content</h3><p>You are responsible for content you upload.</p>
-<h3>5. Interactions</h3><p>A match does not guarantee another user's identity or intentions. Use caution.</p>
-<h3>6. Reports and restrictions</h3><p>THENNAL may review reports and restrict or block accounts.</p>
-<h3>7. Verification</h3><p>A verification label is not a guarantee of identity or behaviour.</p>
-<h3>8. Calls</h3><p>Calls depend on device permissions and network connectivity. Calls are free in this version.</p>
-<h3>9. Availability</h3><p>Uninterrupted service is not guaranteed.</p>
-<h3>10. Contact</h3><p><a href="mailto:kproushal@gmail.com">kproushal@gmail.com</a></p>`;
 
-window.showLegal=which=>{
- $("authPage").classList.add("hidden");$("appPage").classList.add("hidden");$("bottomNav").classList.add("hidden");
- $("legalPage").classList.remove("hidden");$("legalContent").innerHTML=which==="privacy"?privacyHTML:termsHTML;window.scrollTo(0,0);
-};
-window.closeLegal=()=>{
- $("legalPage").classList.add("hidden");
- if(auth.currentUser){$("appPage").classList.remove("hidden");$("bottomNav").classList.remove("hidden");showPage(currentPage);}
- else $("authPage").classList.remove("hidden");
-};
-window.showAuth=which=>{
- $("loginForm").classList.toggle("hidden",which!=="login");$("registerForm").classList.toggle("hidden",which!=="register");
- $("loginTab").classList.toggle("secondary",which!=="login");$("registerTab").classList.toggle("secondary",which!=="register");
-};
-window.register=async()=>{
- const email=$("regEmail").value.trim().toLowerCase(),password=$("regPassword").value;
- if(!isGmail(email))return toast("Please use a Gmail address ending in @gmail.com");
- if(password.length<6)return toast("Password must contain at least 6 characters");
- if(!$("regAgeConfirm").checked)return toast("You must confirm that you are 18 or older");
- if(!$("regTermsConfirm").checked)return toast("Please agree to the Terms and Privacy Policy");
- try{const c=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(c.user);await signOut(auth);$("loginEmail").value=email;showAuth("login");toast("Verification email sent. Verify your Gmail, then log in.");}
- catch(e){toast("Registration failed: "+e.message);}
-};
-window.login=async()=>{
- const email=$("loginEmail").value.trim().toLowerCase(),password=$("loginPassword").value;
- if(!isGmail(email))return toast("Please use your registered Gmail address");if(!password)return toast("Enter your password");
- try{const c=await signInWithEmailAndPassword(auth,email,password);await reload(c.user);if(!c.user.emailVerified){await signOut(auth);toast("Verify your email first. Check Gmail inbox and spam.");}}
- catch(e){toast("Login failed: "+e.message);}
-};
-window.resendVerification=async()=>{
- const email=$("loginEmail").value.trim().toLowerCase(),password=$("loginPassword").value;
- if(!isGmail(email)||!password)return toast("Enter your Gmail and password first");
- try{const c=await signInWithEmailAndPassword(auth,email,password);await reload(c.user);if(c.user.emailVerified){await signOut(auth);return toast("Your email is already verified. Please log in.");}await sendEmailVerification(c.user);await signOut(auth);toast("A new verification email has been sent.");}
- catch(e){toast("Could not resend email: "+e.message);}
-};
-window.logout=async()=>{clearListeners();cleanupCall();await signOut(auth);};
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[char]));
+}
 
-/* Auth/profile loading is sequential: app data is not queried until the signed-in uid is ready. */
-onAuthStateChanged(auth,async user=>{
- const run=++authRun;me=user||null;myProfile=null;clearListeners();
- if(!user){
-  $("legalPage").classList.add("hidden");$("authPage").classList.remove("hidden");$("appPage").classList.add("hidden");$("bottomNav").classList.add("hidden");
-  $("headerUser").textContent="Connect Hearts";showAuth("login");return;
- }
- try{
-  await reload(user);if(run!==authRun)return;
-  if(!user.emailVerified||!isGmail(user.email)){await signOut(auth);toast("Verified Gmail is required to use THENNAL.");return;}
-  $("legalPage").classList.add("hidden");$("authPage").classList.add("hidden");$("appPage").classList.remove("hidden");$("bottomNav").classList.remove("hidden");
-  $("headerUser").textContent=user.email;$("navAdmin").classList.toggle("hidden",user.email!==ADMIN);
-  const snap=await getDoc(doc(db,"users",user.uid));if(run!==authRun)return;
-  if(snap.exists()){
-   myProfile=normalizeProfile(snap.data(),snap.id);
-   if(myProfile.status==="blocked"){toast("Your account is blocked. Contact support.");await signOut(auth);return;}
-   fillProfile();
-   if(photosOf(myProfile).length<2){showPage("profile");toast("Add at least 2 profile photos before using the app.");}
-   else showPage("discover");
-  }else{showPage("profile");toast("Complete your profile with at least 2 photos.");}
-  await Promise.allSettled([loadDiscover(),loadLikes(),loadMatches()]);
-  if(run!==authRun)return;listenIncoming();if(user.email===ADMIN)loadAdmin();
- }catch(e){if(run===authRun)toast("Unable to load account: "+e.message);}
+function normalizeProfile(data, uid) {
+  return {
+    uid: data.uid || uid,
+    name: data.name || "THENNAL User",
+    age: Number(data.age) || 0,
+    gender: data.gender || "",
+    country: data.country || "",
+    state: data.state || "",
+    city: data.city || "",
+    bio: data.bio || "",
+    photos: Array.isArray(data.photos) ? data.photos : [],
+    photoURL: data.photoURL || "",
+    status: data.status || "active",
+    verified: data.verified === true
+  };
+}
+
+function matchIdFor(uid1, uid2) {
+  return [uid1, uid2].sort().join("_");
+}
+
+function profilePhoto(profile) {
+  return profile.photos?.[0] || profile.photoURL || "";
+}
+
+function showEmpty(containerId, message) {
+  const container = $(containerId);
+  if (container) {
+    container.innerHTML = `<div class="empty-state">${escapeHTML(message)}</div>`;
+  }
+}
+
+function hideElement(id) {
+  $(id)?.classList.add("hidden");
+}
+
+function showElement(id) {
+  $(id)?.classList.remove("hidden");
+}
+
+function setButtonLoading(button, loading, text = "Please wait...") {
+  if (!button) return;
+  if (loading) {
+    button.dataset.originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = text;
+  } else {
+    button.disabled = false;
+    button.textContent = button.dataset.originalText || button.textContent;
+  }
+}
+
+async function getUserProfile(uid) {
+  const snapshot = await getDoc(doc(db, "users", uid));
+  if (!snapshot.exists()) return null;
+  return normalizeProfile(snapshot.data(), uid);
+}
+
+async function getPublicProfile(uid) {
+  const snapshot = await getDoc(doc(db, "publicProfiles", uid));
+  if (!snapshot.exists()) return null;
+  return normalizeProfile(snapshot.data(), uid);
+}async function saveUserProfile() {
+  if (!currentUser) return;
+
+  const name = $("profileName").value.trim();
+  const age = Number($("profileAge").value);
+  const gender = $("profileGender").value;
+  const country = $("profileCountry").value.trim();
+  const state = $("profileState").value.trim();
+  const city = $("profileCity").value.trim();
+  const bio = $("profileBio").value.trim();
+
+  if (!name || !age || age < 18 || !gender) {
+    showToast("Please complete name, age (18+) and gender.", "error");
+    return;
+  }
+
+  if (selectedPhotos.length < 2) {
+    showToast("Please upload at least 2 profile photos.", "error");
+    return;
+  }
+
+  if (selectedPhotos.length > 4) {
+    showToast("Maximum 4 photos allowed.", "error");
+    return;
+  }
+
+  const button = $("saveProfileBtn");
+  setButtonLoading(button, true, "Saving...");
+
+  try {
+    const profile = {
+      uid: currentUser.uid,
+      name,
+      age,
+      gender,
+      country,
+      state,
+      city,
+      bio,
+      photos: selectedPhotos,
+      photoURL: selectedPhotos[0] || "",
+      status: "active",
+      updatedAt: serverTimestamp()
+    };
+
+    await setDoc(doc(db, "users", currentUser.uid), profile, { merge: true });
+    await setDoc(doc(db, "publicProfiles", currentUser.uid), profile, { merge: true });
+
+    currentProfile = normalizeProfile(profile, currentUser.uid);
+    showToast("Profile saved successfully!", "success");
+    await loadDiscover();
+  } catch (error) {
+    console.error(error);
+    showToast("Could not save profile: " + error.message, "error");
+  } finally {
+    setButtonLoading(button, false);
+  }
+}
+
+async function loadMyProfile() {
+  if (!currentUser) return;
+
+  try {
+    const profile = await getUserProfile(currentUser.uid);
+    if (!profile) return;
+
+    currentProfile = profile;
+
+    $("profileName").value = profile.name || "";
+    $("profileAge").value = profile.age || "";
+    $("profileGender").value = profile.gender || "";
+    $("profileCountry").value = profile.country || "";
+    $("profileState").value = profile.state || "";
+    $("profileCity").value = profile.city || "";
+    $("profileBio").value = profile.bio || "";
+
+    selectedPhotos = [...(profile.photos || [])];
+    renderPhotoPreview();
+  } catch (error) {
+    console.error(error);
+    showToast("Unable to load your profile.", "error");
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith("image/")) {
+      reject(new Error("Please select image files only."));
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const image = new Image();
+
+      image.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxDimension = 1000;
+        const scale = Math.min(
+          1,
+          maxDimension / Math.max(image.width, image.height)
+        );
+
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+
+      image.onerror = () => reject(new Error("Could not read image."));
+      image.src = reader.result;
+    };
+
+    reader.onerror = () => reject(new Error("Could not load image."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPhotoPreview() {
+  const preview = $("photoPreview");
+  if (!preview) return;
+
+  preview.innerHTML = selectedPhotos.map((photo, index) => `
+    <div class="photo-preview-item">
+      <img src="${photo}" alt="Profile photo ${index + 1}">
+      <button type="button" data-remove-photo="${index}">×</button>
+    </div>
+  `).join("");
+}
+
+async function handlePhotoSelection(event) {
+  const files = Array.from(event.target.files || []);
+
+  if (selectedPhotos.length + files.length > 4) {
+    showToast("You can upload a maximum of 4 photos.", "error");
+    event.target.value = "";
+    return;
+  }
+
+  try {
+    for (const file of files) {
+      const compressed = await compressImage(file);
+      selectedPhotos.push(compressed);
+    }
+
+    renderPhotoPreview();
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+
+  event.target.value = "";
+}
+
+async function loadDiscover() {
+  if (!currentUser) return;
+
+  const container = $("discoverGrid");
+  container.innerHTML = `<div class="empty-state">Loading profiles...</div>`;
+
+  try {
+    const minAge = Number($("minAge")?.value || 18);
+    const maxAge = Number($("maxAge")?.value || 100);
+    const countryFilter = $("filterCountry")?.value.trim().toLowerCase() || "";
+    const cityFilter = $("filterCity")?.value.trim().toLowerCase() || "";
+
+    const snapshot = await getDocs(
+      query(collection(db, "publicProfiles"), limit(100))
+    );
+
+    const profiles = snapshot.docs
+      .map(item => normalizeProfile(item.data(), item.id))
+      .filter(profile => {
+        if (profile.uid === currentUser.uid) return false;
+        if (profile.status !== "active") return false;
+        if (profile.age < minAge || profile.age > maxAge) return false;
+
+        if (countryFilter &&
+            !profile.country.toLowerCase().includes(countryFilter)) return false;
+
+        if (cityFilter &&
+            !profile.city.toLowerCase().includes(cityFilter)) return false;
+
+        return true;
+      });
+
+    if (!profiles.length) {
+      showEmpty("discoverGrid", "No profiles found. Try changing your filters.");
+      return;
+    }
+
+    container.innerHTML = profiles.map(profile => {
+      const photo = profilePhoto(profile);
+
+      return `
+        <article class="profile-card">
+          <img
+            class="profile-card-image"
+            src="${photo || ""}"
+            alt="${escapeHTML(profile.name)}"
+          >
+          <div class="profile-card-content">
+            <h3>
+              ${escapeHTML(profile.name)}
+              ${profile.verified ? '<span class="verified-badge">✓</span>' : ""}
+            </h3>
+            <p>${profile.age} · ${escapeHTML(profile.city || profile.country)}</p>
+            <p>${escapeHTML(profile.bio.slice(0, 90))}</p>
+            <button class="primary-btn" data-view-profile="${profile.uid}">
+              View Profile
+            </button>
+            <button class="secondary-btn" data-like-user="${profile.uid}">
+              ❤️ Like
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+  } catch (error) {
+    console.error(error);
+    showEmpty("discoverGrid", "Unable to load profiles. Check Firestore rules.");
+  }
+}
+
+async function likeUser(targetUid) {
+  if (!currentUser || targetUid === currentUser.uid) return;
+
+  try {
+    const likeRef = doc(db, "likes", `${currentUser.uid}_${targetUid}`);
+
+    await setDoc(likeRef, {
+      fromUid: currentUser.uid,
+      toUid: targetUid,
+      createdAt: serverTimestamp()
+    });
+
+    const reverseRef = doc(db, "likes", `${targetUid}_${currentUser.uid}`);
+    const reverseLike = await getDoc(reverseRef);
+
+    if (reverseLike.exists()) {
+      await createMatch(targetUid);
+      showToast("It's a match! 💕", "success");
+    } else {
+      showToast("Like sent!", "success");
+    }
+  } catch (error) {
+    console.error(error);
+    showToast("Could not send like: " + error.message, "error");
+  }
+}
+
+async function createMatch(otherUid) {
+  const id = matchIdFor(currentUser.uid, otherUid);
+
+  await setDoc(doc(db, "matches", id), {
+    user1: [currentUser.uid, otherUid].sort()[0],
+    user2: [currentUser.uid, otherUid].sort()[1],
+    createdAt: serverTimestamp()
+  }, { merge: true });
+}
+
+async function loadReceivedLikes() {
+  if (!currentUser) return;
+
+  const container = $("receivedLikes");
+  container.innerHTML = `<div class="empty-state">Loading...</div>`;
+
+  try {
+    const snapshot = await getDocs(
+      query(
+        collection(db, "likes"),
+        where("toUid", "==", currentUser.uid),
+        limit(100)
+      )
+    );
+
+    const profiles = await Promise.all(
+      snapshot.docs.map(item => getPublicProfile(item.data().fromUid))
+    );
+
+    const validProfiles = profiles.filter(Boolean);
+
+    if (!validProfiles.length) {
+      showEmpty("receivedLikes", "No likes yet.");
+      return;
+    }
+
+    container.innerHTML = validProfiles.map(profile => `
+      <article class="profile-card">
+        <img class="profile-card-image" src="${profilePhoto(profile) || ""}" alt="">
+        <div class="profile-card-content">
+          <h3>${escapeHTML(profile.name)}</h3>
+          <p>${profile.age} · ${escapeHTML(profile.city)}</p>
+          <button class="primary-btn" data-like-back="${profile.uid}">
+            Like back
+          </button>
+          <button class="secondary-btn" data-view-profile="${profile.uid}">
+            View profile
+          </button>
+        </div>
+      </article>
+    `).join("");
+  } catch (error) {
+    console.error(error);
+    showEmpty("receivedLikes", "Could not load likes.");
+  }
+}
+
+async function sendFriendRequest(targetUid) {
+  if (!currentUser || targetUid === currentUser.uid) return;
+
+  try {
+    const requestId = `${currentUser.uid}_${targetUid}`;
+
+    await setDoc(doc(db, "friendRequests", requestId), {
+      fromUid: currentUser.uid,
+      toUid: targetUid,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    showToast("Friend request sent!", "success");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not send friend request.", "error");
+  }
+}
+
+async function loadFriendRequests() {
+  if (!currentUser) return;
+
+  const container = $("friendRequestsList");
+  container.innerHTML = `<div class="empty-state">Loading...</div>`;
+
+  try {
+    const snapshot = await getDocs(
+      query(
+        collection(db, "friendRequests"),
+        where("toUid", "==", currentUser.uid),
+        where("status", "==", "pending"),
+        limit(100)
+      )
+    );
+
+    const requests = await Promise.all(snapshot.docs.map(async item => {
+      const profile = await getPublicProfile(item.data().fromUid);
+      return { id: item.id, profile };
+    }));
+
+    const valid = requests.filter(item => item.profile);
+
+    if (!valid.length) {
+      showEmpty("friendRequestsList", "No pending friend requests.");
+      return;
+    }
+
+    container.innerHTML = valid.map(item => `
+      <article class="profile-card">
+        <img class="profile-card-image" src="${profilePhoto(item.profile) || ""}" alt="">
+        <div class="profile-card-content">
+          <h3>${escapeHTML(item.profile.name)}</h3>
+          <button class="primary-btn" data-accept-friend="${item.id}">
+            Accept
+          </button>
+          <button class="danger-btn" data-reject-friend="${item.id}">
+            Decline
+          </button>
+        </div>
+      </article>
+    `).join("");
+  } catch (error) {
+    console.error(error);
+    showEmpty("friendRequestsList", "Could not load friend requests.");
+  }
+}
+
+async function respondFriendRequest(requestId, accepted) {
+  try {
+    await updateDoc(doc(db, "friendRequests", requestId), {
+      status: accepted ? "accepted" : "rejected",
+      updatedAt: serverTimestamp()
+    });
+
+    showToast(accepted ? "Friend request accepted." : "Request declined.");
+    await loadFriendRequests();
+  } catch (error) {
+    console.error(error);
+    showToast("Could not update request.", "error");
+  }
+}
+
+async function loadMatches() {
+  if (!currentUser) return;
+
+  const container = $("matchesList");
+  container.innerHTML = `<div class="empty-state">Loading matches...</div>`;
+
+  try {
+    const first = await getDocs(
+      query(collection(db, "matches"),
+        where("user1", "==", currentUser.uid), limit(100))
+    );
+
+    const second = await getDocs(
+      query(collection(db, "matches"),
+        where("user2", "==", currentUser.uid), limit(100))
+    );
+
+    const docs = [...first.docs, ...second.docs];
+    const otherUids = docs.map(item => {
+      const data = item.data();
+      return data.user1 === currentUser.uid ? data.user2 : data.user1;
+    });
+
+    const profiles = await Promise.all(
+      otherUids.map(uid => getPublicProfile(uid))
+    );
+
+    const valid = profiles.filter(Boolean);
+
+    if (!valid.length) {
+      showEmpty("matchesList", "You don't have any matches yet.");
+      return;
+    }
+
+    container.innerHTML = valid.map(profile => `
+      <article class="profile-card">
+        <img class="profile-card-image" src="${profilePhoto(profile) || ""}" alt="">
+        <div class="profile-card-content">
+          <h3>${escapeHTML(profile.name)}</h3>
+          <p>${profile.age} · ${escapeHTML(profile.city)}</p>
+          <button class="primary-btn" data-open-chat="${profile.uid}">
+            Open Chat
+          </button>
+        </div>
+      </article>
+    `).join("");
+
+  } catch (error) {
+    console.error(error);
+    showEmpty("matchesList", "Could not load matches.");
+  }
+}
+
+async function openPublicProfile(uid) {
+  try {
+    const profile = await getPublicProfile(uid);
+
+    if (!profile) {
+      showToast("Profile not found.", "error");
+      return;
+    }
+
+    const photos = profile.photos.length
+      ? profile.photos
+      : [profile.photoURL].filter(Boolean);
+
+    $("publicProfileContent").innerHTML = `
+      <div class="public-profile">
+        <div class="public-profile-gallery">
+          ${photos.map(photo => `
+            <img src="${photo}" alt="${escapeHTML(profile.name)}">
+          `).join("")}
+        </div>
+
+        <h2>
+          ${escapeHTML(profile.name)}
+          ${profile.verified ? '<span class="verified-badge">✓</span>' : ""}
+        </h2>
+
+        <p>${profile.age} · ${escapeHTML(profile.gender)}</p>
+        <p>${escapeHTML([profile.city, profile.state, profile.country].filter(Boolean).join(", "))}</p>
+        <p>${escapeHTML(profile.bio)}</p>
+
+        <div class="public-profile-actions">
+          <button class="primary-btn" data-open-chat="${profile.uid}">Chat</button>
+          <button class="secondary-btn" data-send-friend="${profile.uid}">Add Friend</button>
+          <button class="secondary-btn" data-review-user="${profile.uid}">Review</button>
+          <button class="danger-btn" data-report-user="${profile.uid}">Report</button>
+        </div>
+      </div>
+    `;
+
+    showElement("publicProfileModal");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not open profile.", "error");
+  }
+}
+
+async function openChat(otherUid) {
+  if (!currentUser) return;
+
+  const id = matchIdFor(currentUser.uid, otherUid);
+
+  try {
+    const match = await getDoc(doc(db, "matches", id));
+
+    if (!match.exists()) {
+      showToast("You can chat after matching.", "error");
+      return;
+    }
+
+    activeChatId = id;
+    activeChatPartner = await getPublicProfile(otherUid);
+
+    if (!activeChatPartner) {
+      showToast("User profile unavailable.", "error");
+      return;
+    }
+
+    $("chatPartnerName").textContent = activeChatPartner.name;
+    $("chatPartnerStatus").textContent =
+      activeChatPartner.status === "active" ? "THENNAL member" : "Offline";
+
+    showPage("chatPage");
+    showElement("bottomNav");
+
+    await loadMessages();
+    listenForMessages();
+  } catch (error) {
+    console.error(error);
+    showToast("Could not open chat.", "error");
+  }
+}
+
+async function loadMessages() {
+  if (!activeChatId) return;
+
+  const container = $("messagesArea");
+  container.innerHTML = `<div class="empty-state">Loading messages...</div>`;
+
+  try {
+    const snapshot = await getDocs(
+      query(
+        collection(db, "chats", activeChatId, "messages"),
+        orderBy("createdAt", "asc"),
+        limit(200)
+      )
+    );
+
+    renderMessages(snapshot.docs);
+  } catch (error) {
+    console.error(error);
+    showEmpty("messagesArea", "Unable to load messages.");
+  }
+}
+
+function listenForMessages() {
+  if (unsubscribeMessages) unsubscribeMessages();
+  if (!activeChatId) return;
+
+  const messagesRef = query(
+    collection(db, "chats", activeChatId, "messages"),
+    orderBy("createdAt", "asc"),
+    limit(200)
+  );
+
+  unsubscribeMessages = onSnapshot(messagesRef, snapshot => {
+    renderMessages(snapshot.docs);
+  }, error => {
+    console.error(error);
+    showToast("Chat connection interrupted.", "error");
+  });
+}
+
+function renderMessages(docs) {
+  const container = $("messagesArea");
+
+  if (!docs.length) {
+    showEmpty("messagesArea", "Say hello and start your conversation!");
+    return;
+  }
+
+  container.innerHTML = docs.map(item => {
+    const message = item.data();
+    const mine = message.senderUid === currentUser.uid;
+
+    return `
+      <div class="message-row ${mine ? "mine" : "theirs"}">
+        <div class="message-bubble">${escapeHTML(message.text || "")}</div>
+      </div>
+    `;
+  }).join("");
+
+  container.scrollTop = container.scrollHeight;
+}
+
+async function sendMessage(event) {
+  event.preventDefault();
+
+  if (!activeChatId || !currentUser) return;
+
+  const input = $("messageInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  input.disabled = true;
+
+  try {
+    await addDoc(
+      collection(db, "chats", activeChatId, "messages"),
+      {
+        senderUid: currentUser.uid,
+        text,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    input.value = "";
+  } catch (error) {
+    console.error(error);
+    showToast("Message could not be sent.", "error");
+  } finally {
+    input.disabled = false;
+    input.focus();
+  }
+ }async function startCall(type) {
+  if (!activeChatId || !activeChatPartner || !currentUser) {
+    showToast("Open a chat first.", "error");
+    return;
+  }
+
+  try {
+    const callRef = await addDoc(collection(db, "calls"), {
+      matchId: activeChatId,
+      callerUid: currentUser.uid,
+      receiverUid: activeChatPartner.uid,
+      type,
+      status: "calling",
+      createdAt: serverTimestamp()
+    });
+
+    currentCallId = callRef.id;
+    $("callPartnerName").textContent = activeChatPartner.name;
+    $("callStatus").textContent = "Calling...";
+    $("callScreen").classList.remove("hidden");
+    $("acceptCallBtn").classList.add("hidden");
+    $("rejectCallBtn").classList.remove("hidden");
+    $("endCallBtn").classList.remove("hidden");
+
+    await setupPeerConnection(type);
+
+    showToast("Call request sent. Calls are free.", "success");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not start call: " + error.message, "error");
+  }
+}
+
+async function setupPeerConnection(type) {
+  peerConnection = new RTCPeerConnection({
+    iceServers: [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: "stun:stun1.l.google.com:19302" }
+    ]
+  });
+
+  localStream = await navigator.mediaDevices.getUserMedia({
+    audio: true,
+    video: type === "video"
+  });
+
+  remoteStream = new MediaStream();
+
+  $("localVideo").srcObject = localStream;
+  $("remoteVideo").srcObject = remoteStream;
+
+  localStream.getTracks().forEach(track => {
+    peerConnection.addTrack(track, localStream);
+  });
+
+  peerConnection.ontrack = event => {
+    event.streams[0].getTracks().forEach(track => {
+      remoteStream.addTrack(track);
+    });
+  };
+
+  peerConnection.onicecandidate = async event => {
+    if (event.candidate && currentCallId) {
+      await addDoc(
+        collection(db, "calls", currentCallId, "callerCandidates"),
+        event.candidate.toJSON()
+      );
+    }
+  };
+}
+
+async function endCall() {
+  try {
+    if (currentCallId) {
+      await updateDoc(doc(db, "calls", currentCallId), {
+        status: "ended",
+        endedAt: serverTimestamp()
+      }).catch(() => {});
+    }
+
+    if (peerConnection) {
+      peerConnection.close();
+      peerConnection = null;
+    }
+
+    if (localStream) {
+      localStream.getTracks().forEach(track => track.stop());
+      localStream = null;
+    }
+
+    if (remoteStream) {
+      remoteStream.getTracks().forEach(track => track.stop());
+      remoteStream = null;
+    }
+
+    $("localVideo").srcObject = null;
+    $("remoteVideo").srcObject = null;
+    $("callScreen").classList.add("hidden");
+
+    currentCallId = null;
+    showToast("Call ended.");
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function requestVerification() {
+  if (!currentUser || !currentProfile) return;
+
+  try {
+    await addDoc(collection(db, "verificationRequests"), {
+      uid: currentUser.uid,
+      name: currentProfile.name,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    showToast("Verification request submitted.", "success");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not submit verification request.", "error");
+  }
+}
+
+async function submitReport(targetUid) {
+  const reason = prompt("Please describe the reason for reporting this user:");
+
+  if (!reason || !reason.trim()) return;
+
+  try {
+    await addDoc(collection(db, "reports"), {
+      fromUid: currentUser.uid,
+      targetUid,
+      reason: reason.trim(),
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    showToast("Report submitted. Thank you.", "success");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not submit report.", "error");
+  }
+}
+
+async function submitReview(targetUid) {
+  const ratingText = prompt("Give a rating from 1 to 5:");
+  const rating = Number(ratingText);
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    showToast("Please enter a rating from 1 to 5.", "error");
+    return;
+  }
+
+  const review = prompt("Write your review:");
+
+  if (!review || !review.trim()) return;
+
+  try {
+    await addDoc(collection(db, "reviews"), {
+      fromUid: currentUser.uid,
+      toUid: targetUid,
+      rating,
+      review: review.trim(),
+      createdAt: serverTimestamp()
+    });
+
+    showToast("Review submitted.", "success");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not submit review.", "error");
+  }
+}
+
+async function loadAdminDashboard() {
+  if (currentUser?.email !== ADMIN_EMAIL) return;
+
+  try {
+    const usersSnapshot = await getDocs(
+      query(collection(db, "users"), limit(500))
+    );
+
+    $("adminTotalUsers").textContent = usersSnapshot.size;
+
+    const activeCount = usersSnapshot.docs.filter(item =>
+      item.data().status === "active"
+    ).length;
+
+    $("adminActiveUsers").textContent = activeCount;
+
+    const verificationSnapshot = await getDocs(
+      query(collection(db, "verificationRequests"),
+        where("status", "==", "pending"), limit(200))
+    );
+
+    $("adminPendingVerification").textContent = verificationSnapshot.size;
+
+    const reportsSnapshot = await getDocs(
+      query(collection(db, "reports"),
+        where("status", "==", "pending"), limit(200))
+    );
+
+    $("adminReportsCount").textContent = reportsSnapshot.size;
+
+    $("adminUsersList").innerHTML = usersSnapshot.docs.map(item => {
+      const user = item.data();
+
+      return `
+        <div class="admin-user-row">
+          <strong>${escapeHTML(user.name || "User")}</strong>
+          <span>${escapeHTML(user.status || "unknown")}</span>
+          <button data-block-user="${item.id}">
+            ${user.status === "blocked" ? "Unblock" : "Block"}
+          </button>
+        </div>
+      `;
+    }).join("");
+
+    $("adminVerificationList").innerHTML =
+      verificationSnapshot.docs.map(item => `
+        <div class="admin-user-row">
+          <span>${escapeHTML(item.data().name || item.data().uid)}</span>
+          <button data-approve-verification="${item.id}">Approve</button>
+          <button data-reject-verification="${item.id}">Reject</button>
+        </div>
+      `).join("") || "No pending requests.";
+
+    $("adminReportsList").innerHTML =
+      reportsSnapshot.docs.map(item => `
+        <div class="admin-user-row">
+          <span>${escapeHTML(item.data().reason || "Report")}</span>
+          <span>${escapeHTML(item.data().targetUid || "")}</span>
+        </div>
+      `).join("") || "No pending reports.";
+
+  } catch (error) {
+    console.error(error);
+    showToast("Admin dashboard could not load.", "error");
+  }
+}
+
+async function toggleBlockUser(uid) {
+  try {
+    const userRef = doc(db, "users", uid);
+    const publicRef = doc(db, "publicProfiles", uid);
+
+    const snapshot = await getDoc(userRef);
+    if (!snapshot.exists()) return;
+
+    const newStatus = snapshot.data().status === "blocked"
+      ? "active"
+      : "blocked";
+
+    await updateDoc(userRef, { status: newStatus });
+    await updateDoc(publicRef, { status: newStatus });
+
+    showToast(`User ${newStatus}.`, "success");
+    await loadAdminDashboard();
+  } catch (error) {
+    console.error(error);
+    showToast("Could not update user status.", "error");
+  }
+}
+
+async function updateVerification(requestId, approved) {
+  try {
+    const requestRef = doc(db, "verificationRequests", requestId);
+    const requestSnapshot = await getDoc(requestRef);
+
+    if (!requestSnapshot.exists()) return;
+
+    const uid = requestSnapshot.data().uid;
+
+    await updateDoc(requestRef, {
+      status: approved ? "approved" : "rejected",
+      reviewedAt: serverTimestamp()
+    });
+
+    if (approved) {
+      await updateDoc(doc(db, "users", uid), { verified: true });
+      await updateDoc(doc(db, "publicProfiles", uid), { verified: true });
+    }
+
+    showToast("Verification request updated.");
+    await loadAdminDashboard();
+  } catch (error) {
+    console.error(error);
+    showToast("Could not update verification.", "error");
+  }
+}
+
+function showLegalPage(type) {
+  const title = type === "privacy" ? "Privacy Policy" : "Terms & Conditions";
+
+  const content = type === "privacy"
+    ? `
+      <h2>Privacy Policy</h2>
+      <p>THENNAL respects your privacy. We collect information you provide,
+      including your profile details, photos and account information.</p>
+      <p>Your information is used to provide the service, support communication,
+      protect users and improve the community.</p>
+      <p>Do not share passwords, financial details or sensitive personal
+      information with other members.</p>
+      <p>You can request account assistance through the app administrator.</p>
+    `
+    : `
+      <h2>Terms & Conditions</h2>
+      <p>THENNAL is intended only for adults aged 18 and above.</p>
+      <p>Users must provide truthful profile information and must not impersonate
+      another person.</p>
+      <p>Harassment, threats, fraud, abusive behaviour and illegal activity
+      are prohibited.</p>
+      <p>Users are responsible for their interactions and should use caution
+      when meeting people in person.</p>
+      <p>THENNAL may restrict accounts that violate these rules.</p>
+    `;
+
+  $("legalPage").innerHTML = `
+    <div class="legal-content">
+      <button class="secondary-btn" id="legalBackBtn">← Back</button>
+      ${content}
+    </div>
+  `;
+
+  showElement("legalPage");
+  document.querySelectorAll(".app-section").forEach(page => {
+    if (page.id !== "legalPage") page.classList.add("hidden");
+  });
+
+  $("legalBackBtn").onclick = () => {
+    hideElement("legalPage");
+    showPage("profilePage");
+  };
+}
+
+async function handleRegister(event) {
+  event.preventDefault();
+
+  const name = $("registerName").value.trim();
+  const email = $("registerEmail").value.trim().toLowerCase();
+  const password = $("registerPassword").value;
+  const age = Number($("registerAge").value);
+  const agreed = $("agreeTerms").checked;
+
+  if (!email.endsWith("@gmail.com")) {
+    showToast("Please use a Gmail address.", "error");
+    return;
+  }
+
+  if (age < 18) {
+    showToast("THENNAL is only for users aged 18 or above.", "error");
+    return;
+  }
+
+  if (!agreed) {
+    showToast("Please accept the Terms & Conditions.", "error");
+    return;
+  }
+
+  try {
+    const credential = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await setDoc(doc(db, "users", credential.user.uid), {
+      uid: credential.user.uid,
+      name,
+      age,
+      email,
+      status: "active",
+      createdAt: serverTimestamp()
+    });
+
+    await sendEmailVerification(credential.user);
+
+    showToast("Verification email sent. Verify your email before logging in.", "success");
+    await signOut(auth);
+
+  } catch (error) {
+    console.error(error);
+    showToast(error.message, "error");
+  }
+}
+
+async function handleLogin(event) {
+  event.preventDefault();
+
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const password = $("loginPassword").value;
+
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+
+    await reload(credential.user);
+
+    if (!credential.user.emailVerified) {
+      await signOut(auth);
+      showToast("Please verify your email before logging in.", "error");
+      return;
+    }
+
+  } catch (error) {
+    console.error(error);
+    showToast(error.message, "error");
+  }
+}
+
+function showAuthenticatedApp(user) {
+  currentUser = user;
+
+  hideElement("authPage");
+  hideElement("legalPage");
+  showElement("appPage");
+  showElement("bottomNav");
+
+  if (user.email === ADMIN_EMAIL) {
+    showElement("adminNavBtn");
+  } else {
+    hideElement("adminNavBtn");
+  }
+
+  loadMyProfile();
+  loadDiscover();
+  loadReceivedLikes();
+  loadFriendRequests();
+  loadMatches();
+
+  if (user.email === ADMIN_EMAIL) loadAdminDashboard();
+}
+
+function showAuthentication() {
+  currentUser = null;
+  currentProfile = null;
+
+  hideElement("appPage");
+  hideElement("bottomNav");
+  showElement("authPage");
+}
+
+$("loginForm")?.addEventListener("submit", handleLogin);
+$("registerForm")?.addEventListener("submit", handleRegister);
+
+$("saveProfileBtn")?.addEventListener("click", saveUserProfile);
+$("profilePhotos")?.addEventListener("change", handlePhotoSelection);
+$("verificationBtn")?.addEventListener("click", requestVerification);
+$("messageForm")?.addEventListener("submit", sendMessage);
+
+$("applyFiltersBtn")?.addEventListener("click", loadDiscover);
+
+$("logoutBtn")?.addEventListener("click", async () => {
+  if (unsubscribeMessages) unsubscribeMessages();
+  if (unsubscribeChats) unsubscribeChats();
+  await endCall().catch(() => {});
+  await signOut(auth);
 });
 
-function fillProfile(){
- if(!myProfile)return;
- $("pName").value=myProfile.name||"";$("pAge").value=myProfile.age||"";$("pGender").value=myProfile.gender||"";
- $("pCountry").value=myProfile.country||"";$("pState").value=myProfile.state||"";$("pCity").value=myProfile.city||"";
- $("pBio").value=myProfile.bio||"";$("verifyStatus").textContent="Verification: "+(myProfile.verificationStatus||"Not requested");
- selectedPhotos=photosOf(myProfile);renderPhotoPreview(selectedPhotos);
-}
-function renderPhotoPreview(list){$("photoPreview").innerHTML=list.map(src=>`<img src="${esc(src)}" alt="Selected profile photo">`).join("");}
-async function compressImage(file){
- if(!file.type.startsWith("image/"))throw Error("Only image files are allowed");
- return await new Promise((resolve,reject)=>{
-  const reader=new FileReader(),img=new Image();reader.onerror=reject;
-  reader.onload=()=>img.src=reader.result;
-  img.onload=()=>{
-   const canvas=document.createElement("canvas"),scale=Math.min(650/img.width,650/img.height,1);
-   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-   const data=canvas.toDataURL("image/jpeg",.58);
-   if(data.length>170000)return reject(Error("One photo is too large after compression. Choose another photo."));
-   resolve(data);
-  };img.onerror=reject;reader.readAsDataURL(file);
- });
-}
-$("pPhotos").addEventListener("change",async e=>{
- const files=[...(e.target.files||[])];if(files.length<2||files.length>4){e.target.value="";return toast("Select at least 2 and no more than 4 photos.");}
- try{toast("Preparing photos...");const result=[];for(const f of files)result.push(await compressImage(f));
- if(result.join("").length>600000)throw Error("Combined photos are too large. Choose smaller photos.");
- selectedPhotos=result;renderPhotoPreview(result);toast("Photos ready. Save your profile.");
- }catch(err){e.target.value="";toast(err.message);}
+$("audioCallBtn")?.addEventListener("click", () => startCall("audio"));
+$("videoCallBtn")?.addEventListener("click", () => startCall("video"));
+$("endCallBtn")?.addEventListener("click", endCall);
+$("rejectCallBtn")?.addEventListener("click", endCall);
+
+$("closePublicProfile")?.addEventListener("click", () => {
+  hideElement("publicProfileModal");
 });
-window.saveProfile=async()=>{
- const uid=currentUid();if(!uid)return toast("Please log in again.");
- const name=$("pName").value.trim(),age=Number($("pAge").value),gender=$("pGender").value;
- if(name.length<2||age<18||age>100||!gender)return toast("Enter your name, age 18+ and gender");
- if(selectedPhotos.length<2||selectedPhotos.length>4)return toast("Please add 2 to 4 profile photos");
- if(selectedPhotos.join("").length>600000)return toast("Photos exceed the storage limit. Choose smaller photos.");
- try{
-  const data={uid,name,age,gender,country:$("pCountry").value.trim(),state:$("pState").value.trim(),city:$("pCity").value.trim(),bio:$("pBio").value.trim(),photoURLs:selectedPhotos,photoURL:selectedPhotos[0],status:"active",updatedAt:serverTimestamp()};
-  await setDoc(doc(db,"users",uid),{...data,email:auth.currentUser.email,createdAt:myProfile?.createdAt||serverTimestamp()},{merge:true});
-  await setDoc(doc(db,"publicProfiles",uid),data,{merge:true});
-  myProfile={...myProfile,...data};toast("Profile saved successfully ❤️");fillProfile();await loadDiscover();showPage("discover");
- }catch(e){toast("Profile save failed: "+e.message);}
-};
-window.requestVerification=async()=>{
- const uid=currentUid();if(!uid||!myProfile||photosOf(myProfile).length<2)return toast("Complete your profile first");
- try{
-  const data={uid,email:auth.currentUser.email,name:myProfile.name||"",note:$("verifyNote").value.trim(),status:"pending",createdAt:serverTimestamp()};
-  await setDoc(doc(db,"verificationRequests",uid),data);
-  await updateDoc(doc(db,"users",uid),{verificationStatus:"pending"});
-  await updateDoc(doc(db,"publicProfiles",uid),{verificationStatus:"pending"});
-  myProfile.verificationStatus="pending";$("verifyStatus").textContent="Verification: pending";toast("Verification request submitted");
- }catch(e){toast("Request failed: "+e.message);}
-};
-window.showPage=page=>{
- const uid=currentUid();if(!uid)return;
- if(page!=="profile"&&(!myProfile||photosOf(myProfile).length<2)){page="profile";toast("Complete your profile with at least 2 photos first.");}
- if(page==="admin"&&auth.currentUser.email!==ADMIN)return toast("Admin access only");
- if(!$(page+"Page"))return;
- currentPage=page;
- ["discover","likes","matches","chat","profile","admin"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));
- ["Discover","Likes","Matches","Profile","Admin"].forEach(p=>{const b=$("nav"+p);if(b)b.classList.toggle("active",p.toLowerCase()===page);});
- if(page==="admin")loadAdmin();
- if(page==="likes")loadFriendRequests();
-};
 
-/* DISCOVER: use document ID whenever a profile's uid field is absent. */
-window.loadDiscover=async()=>{
- const uid=currentUid();if(!uid||!myProfile||photosOf(myProfile).length<2)return;
- try{
-  const snap=await getDocs(query(collection(db,"publicProfiles"),where("status","==","active"),limit(100)));
-  let users=snap.docs.map(d=>normalizeProfile(d.data(),d.id)).filter(u=>u.uid&&u.uid!==uid&&Number(u.age)>=18&&photosOf(u).length>0);
-  const min=Math.max(18,Number($("minAge").value||18)),max=Math.max(18,Number($("maxAge").value||100));
-  const country=$("filterCountry").value.trim().toLowerCase(),city=$("filterCity").value.trim().toLowerCase();
-  users=users.filter(u=>Number(u.age)>=min&&Number(u.age)<=max);
-  if(country)users=users.filter(u=>(u.country||"").toLowerCase().includes(country));
-  if(city)users=users.filter(u=>(u.city||"").toLowerCase().includes(city));
-  const likes=await getDocs(query(collection(db,"likes"),where("fromUid","==",uid)));
-  const liked=new Set(likes.docs.map(d=>String(d.data()?.toUid||"")).filter(Boolean));
-  $("discoverList").innerHTML=users.length?users.map(u=>{
-   const pics=photosOf(u),id=esc(u.uid);
-   return `<div class="card"><div class="photo-grid">${pics.map(src=>`<img src="${esc(src)}" alt="Profile photo">`).join("")}</div>
-   <h2>${esc(u.name||"Member")}, ${esc(u.age||"")}</h2><p class="muted">${esc([u.city,u.state,u.country].filter(Boolean).join(", "))}</p><p>${esc(u.bio||"")}</p>
-   ${u.verificationStatus==="verified"?'<span class="pill">✓ Verified</span>':""}
-   <div class="row" style="margin-top:12px"><button class="secondary" onclick="viewPublicProfile('${id}')">View Profile</button><button ${liked.has(u.uid)?"disabled":""} onclick="likeUser('${id}')">${liked.has(u.uid)?"Liked ✓":"❤️ Like"}</button><button class="secondary" onclick="reportUser('${id}','${esc(u.name||"Member")}')">Report</button></div></div>`;
-  }).join(""):'<div class="card muted">No profiles found. Try changing your filters.</div>';
- }catch(e){toast("Discover error: "+e.message);}
-};
-window.likeUser=async targetUid=>{
- const uid=currentUid();if(!uid||!targetUid||targetUid===uid)return toast("Invalid profile.");
- if(!myProfile||photosOf(myProfile).length<2)return toast("Complete your profile first");
- try{
-  await setDoc(doc(db,"likes",uid+"_"+targetUid),{fromUid:uid,toUid:targetUid,createdAt:serverTimestamp()},{merge:true});
-  const reverse=await getDoc(doc(db,"likes",targetUid+"_"+uid));
-  if(reverse.exists()){
-   const ids=[uid,targetUid].sort(),matchId=ids[0]+"_"+ids[1];
-   await setDoc(doc(db,"matches",matchId),{user1:ids[0],user2:ids[1],createdAt:serverTimestamp()},{merge:true});
-   toast("It's a match! ❤️");await loadMatches();
-  }else toast("Like sent ❤️");
-  await Promise.allSettled([loadDiscover(),loadLikes()]);
- }catch(e){toast("Like failed: "+e.message);}
-};
-window.loadLikes=async()=>{
- const uid=currentUid();if(!uid)return;
- try{
-  const snap=await getDocs(query(collection(db,"likes"),where("toUid","==",uid)));
-  const list=[];
-  for(const d of snap.docs){
-   const fromUid=d.data()?.fromUid;if(typeof fromUid!=="string"||!fromUid||fromUid===uid)continue;
-   const p=await getDoc(doc(db,"publicProfiles",fromUid));
-   if(p.exists()){const user=normalizeProfile(p.data(),p.id);if(user.uid)list.push(user);}
-  }
-  $("likesList").innerHTML=list.length?list.map(u=>userRow(u,`<button onclick="likeUser('${esc(u.uid)}')">Like back</button>`)).join(""):'<p class="muted">No likes yet.</p>';
- }catch(e){toast("Could not load likes: "+e.message);}
-};
-function userRow(u,actions=""){
- const p=photosOf(u)[0]||"";
- return `<div class="userrow"><img class="small-photo" src="${esc(p)}" alt=""><div class="grow"><b>${esc(u.name||"Member")}</b><p class="muted">${esc([u.city,u.country].filter(Boolean).join(", "))}</p></div>${actions}</div>`;
-}
+$("openTermsBtn")?.addEventListener("click", () => showLegalPage("terms"));
+$("openPrivacyBtn")?.addEventListener("click", () => showLegalPage("privacy"));
 
-/* MATCHES: reject malformed match records before constructing Firestore paths. */
-window.loadMatches=async()=>{
- const uid=currentUid();if(!uid)return;
- try{
-  const [a,b]=await Promise.all([
-   getDocs(query(collection(db,"matches"),where("user1","==",uid))),
-   getDocs(query(collection(db,"matches"),where("user2","==",uid)))
-  ]);
-  const docs=[...a.docs,...b.docs],seen=new Set();allMatches=[];
-  for(const d of docs){
-   if(seen.has(d.id))continue;seen.add(d.id);
-   const m=d.data()||{},u1=typeof m.user1==="string"?m.user1:"",u2=typeof m.user2==="string"?m.user2:"";
-   if(!u1||!u2||u1===u2||!(u1===uid||u2===uid))continue;
-   const partnerUid=u1===uid?u2:u1;if(!partnerUid||partnerUid===uid)continue;
-   const p=await getDoc(doc(db,"publicProfiles",partnerUid));
-   if(!p.exists())continue;
-   const partner=normalizeProfile(p.data(),partnerUid);
-   if(!partner.uid)continue;
-   allMatches.push({id:d.id,partner});
-  }
-  $("matchesList").innerHTML=allMatches.length?allMatches.map(m=>userRow(m.partner,`
-   <button onclick="openChat('${esc(m.id)}','${esc(m.partner.uid)}','${esc(m.partner.name||"Member")}')">Chat</button>
-   <button class="secondary" onclick="reportUser('${esc(m.partner.uid)}','${esc(m.partner.name||"Member")}')">Report</button>`)).join(""):'<p class="muted">Your matches will appear here.</p>';
- }catch(e){toast("Could not load matches: "+e.message);}
-};
-window.openChat=(matchId,uid,name)=>{
- const meUid=currentUid();if(!meUid||!matchId||!uid||uid===meUid)return toast("Invalid match.");
- const match=allMatches.find(m=>m.id===matchId);
- if(!match||match.partner.uid!==uid)return toast("Match not found. Refresh Matches.");
- activeMatch=matchId;activePartner=uid;$("chatTitle").textContent="Chat with "+name;showPage("chat");
- if(chatUnsub)chatUnsub();
- const q=query(collection(db,"chats",matchId,"messages"),orderBy("createdAt","asc"),limit(200));
- chatUnsub=onSnapshot(q,snap=>{
-  $("messages").innerHTML=snap.docs.map(d=>{const m=d.data()||{};return `<div class="msg ${m.senderUid===meUid?"mine":""}">${esc(m.text||"")}</div>`;}).join("");
-  $("messages").scrollTop=$("messages").scrollHeight;
- },e=>toast("Chat error: "+e.message));
-};
-window.sendMessage=async()=>{
- const uid=currentUid(),text=$("chatInput").value.trim();
- if(!uid||!text||!activeMatch||!activePartner)return;
- if(text.length>1000)return toast("Message is too long");
- try{$("chatInput").value="";await addDoc(collection(db,"chats",activeMatch,"messages"),{senderUid:uid,text,createdAt:serverTimestamp()});}
- catch(e){toast("Message failed: "+e.message);}
-};
-window.closePublicProfile=()=>$("publicProfileModal").classList.add("hidden");
-window.viewPublicProfile=async uid=>{
- try{
-  const snap=await getDoc(doc(db,"publicProfiles",uid));if(!snap.exists())throw Error("Profile not found");
-  const p=normalizeProfile(snap.data(),uid),photos=photosOf(p);
-  const [matchA,matchB,outgoingSnap,incomingSnap,reviewsSnap]=await Promise.all([
-   getDocs(query(collection(db,"matches"),where("user1","==",currentUid()))),
-   getDocs(query(collection(db,"matches"),where("user2","==",currentUid()))),
-   getDocs(query(collection(db,"friendRequests"),where("fromUid","==",currentUid()),where("toUid","==",uid),limit(1))),
-   getDocs(query(collection(db,"friendRequests"),where("fromUid","==",uid),where("toUid","==",currentUid()),limit(1))),
-   getDocs(query(collection(db,"reviews"),where("targetUid","==",uid),limit(50)))
-  ]);
-  const matched=[...matchA.docs,...matchB.docs].some(d=>{const m=d.data();return (m.user1===currentUid()&&m.user2===uid)||(m.user2===currentUid()&&m.user1===uid)});
-  const req=outgoingSnap.empty?null:outgoingSnap.docs[0].data();
-  const incoming=incomingSnap.empty?null:incomingSnap.docs[0];
-  const incomingId=incoming?incoming.id:(uid+"_"+currentUid());
-  const reviews=reviewsSnap.docs.map(d=>d.data());
-  const avg=reviews.length?(reviews.reduce((a,r)=>a+Number(r.rating||0),0)/reviews.length).toFixed(1):"—";
-  const chatAction=matched?`<button onclick="closePublicProfile();openChatFromProfile('${esc(uid)}','${esc(p.name||"Member")}')">💬 Chat</button>`:`<button class="secondary" onclick="toast('Chat തുറക്കാൻ പരസ്പരം Like ചെയ്ത് Match ആകണം.')">💬 Chat (Match required)</button>`;
-  let friendAction=`<button onclick="sendFriendRequest('${esc(uid)}')">➕ Add Friend</button>`;
-  if(req?.status==="pending")friendAction='<button class="secondary" disabled>Request Sent</button>';
-  if(req?.status==="accepted")friendAction='<button class="success" disabled>✓ Friends</button>';
-  if(incoming&&incoming.data().status==="pending")friendAction=`<button class="success" onclick="respondFriendRequest('${esc(incomingId)}','accepted')">Accept Friend</button><button class="danger" onclick="respondFriendRequest('${esc(incomingId)}','rejected')">Decline</button>`;
-  $("publicProfileContent").innerHTML=`<h2>${esc(p.name||"THENNAL Member")}${p.age?`, ${esc(p.age)}`:""}</h2><p class="muted">${esc([p.city,p.state,p.country].filter(Boolean).join(", "))}</p><div class="photo-grid">${photos.map(x=>`<img src="${esc(x)}" alt="Profile photo">`).join("")}</div><p>${esc(p.bio||"")}</p><div class="row">${chatAction}${friendAction}<button class="secondary" onclick="writeReview('${esc(uid)}','${esc(p.name||"Member")}')">⭐ Review</button></div><hr><h3>⭐ Reviews (${reviews.length}) · Average ${avg}/5</h3>${reviews.length?reviews.map(r=>`<div class="card"><b>${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||1)))}</b><p>${esc(r.text||"")}</p><p class="muted">${esc(r.reviewerName||"THENNAL Member")}</p></div>`).join(""):'<p class="muted">No reviews yet.</p>'}<button class="secondary" onclick="reportUser('${esc(uid)}','${esc(p.name||"Member")}')">Report Profile</button>`;
-  $("publicProfileModal").classList.remove("hidden");
- }catch(e){toast("Could not open profile: "+e.message);}
-};
-window.openChatFromProfile=async(uid,name)=>{
- const [a,b]=await Promise.all([getDocs(query(collection(db,"matches"),where("user1","==",currentUid()))),getDocs(query(collection(db,"matches"),where("user2","==",currentUid())))]);
- const d=[...a.docs,...b.docs].find(x=>{const m=x.data();return (m.user1===currentUid()&&m.user2===uid)||(m.user2===currentUid()&&m.user1===uid)});
- if(!d)return toast("A mutual Match is required before chatting.");
- await loadMatches();window.openChat(d.id,uid,name);
-};
-window.sendFriendRequest=async targetUid=>{
- const uid=currentUid();if(!uid||uid===targetUid)return;
- try{await setDoc(doc(db,"friendRequests",uid+"_"+targetUid),{fromUid:uid,toUid:targetUid,status:"pending",createdAt:serverTimestamp()});toast("Friend request sent!");viewPublicProfile(targetUid);}
- catch(e){toast("Friend request failed: "+e.message);}
-};
-window.respondFriendRequest=async(id,status)=>{
- try{await updateDoc(doc(db,"friendRequests",id),{status,updatedAt:serverTimestamp()});toast(status==="accepted"?"Friend request accepted":"Request declined");loadFriendRequests();}
- catch(e){toast("Could not update request: "+e.message);}
-};
-window.loadFriendRequests=async()=>{
- const area=$("friendRequestsList");if(!area||!currentUid())return;
- try{
-  const snap=await getDocs(query(collection(db,"friendRequests"),where("toUid","==",currentUid()),where("status","==","pending")));
-  const items=[];
-  for(const d of snap.docs){const x=d.data(),u=await getDoc(doc(db,"publicProfiles",x.fromUid));if(u.exists()){const p=normalizeProfile(u.data(),x.fromUid);items.push(`<div class="userrow"><img class="small-photo" src="${esc(photosOf(p)[0]||"")}"><div class="grow"><b>${esc(p.name||"Member")}</b><p class="muted">Wants to be your friend</p></div><button class="success" onclick="respondFriendRequest('${esc(d.id)}','accepted')">Accept</button><button class="danger" onclick="respondFriendRequest('${esc(d.id)}','rejected')">Decline</button></div>`);}}
-  area.innerHTML=items.join("")||'<p class="muted">No pending friend requests.</p>';
- }catch(e){area.textContent="Friend requests error: "+e.message;}
-};
-window.writeReview=async(targetUid,targetName)=>{
- const rating=Number(prompt("Give a rating from 1 to 5:"));if(!Number.isInteger(rating)||rating<1||rating>5)return toast("Rating must be 1 to 5.");
- const text=(prompt("Write a short review (optional):")||"").trim().slice(0,500);
- try{const uid=currentUid();await setDoc(doc(db,"reviews",uid+"_"+targetUid),{reviewerUid:uid,targetUid,rating,text,reviewerName:myProfile?.name||"THENNAL Member",createdAt:serverTimestamp()});toast("Review submitted");viewPublicProfile(targetUid);}
- catch(e){toast("Review failed: "+e.message);}
-};
+$("backToChatsBtn")?.addEventListener("click", () => showPage("matchesPage"));
 
-window.reportUser=async(uid,name)=>{
- const reporter=currentUid();if(!reporter||!uid||uid===reporter)return toast("Invalid report target.");
- const reason=prompt("Why are you reporting this profile?");if(!reason)return;
- const details=prompt("Additional details (optional)")||"";
- try{await addDoc(collection(db,"reports"),{reporterUid:reporter,targetUid:uid,targetName:name,reason:reason.slice(0,100),details:details.slice(0,1000),status:"open",createdAt:serverTimestamp()});toast("Report submitted. Thank you.");}
- catch(e){toast("Report failed: "+e.message);}
-};
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const pageId = button.dataset.page;
+    if (!pageId) return;
 
-/* ADMIN */
-window.loadAdmin=async()=>{
- if(auth.currentUser?.email!==ADMIN)return toast("Admin access only");
- try{
-  const [us,ms,rs,vs]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"matches")),getDocs(query(collection(db,"reports"),orderBy("createdAt","desc"),limit(100))),getDocs(collection(db,"verificationRequests"))]);
-  allUsers=us.docs.map(d=>normalizeProfile(d.data(),d.id));allMatches=ms.docs.map(d=>({id:d.id,...d.data()}));
-  allReports=rs.docs.map(d=>({id:d.id,...d.data()}));allVerifications=vs.docs.map(d=>({id:d.id,...d.data()}));
-  $("statUsers").textContent=allUsers.length;$("statActive").textContent=allUsers.filter(u=>u.status==="active").length;
-  $("statBlocked").textContent=allUsers.filter(u=>u.status==="blocked").length;$("statMatches").textContent=allMatches.length;
-  $("statReports").textContent=allReports.filter(r=>r.status==="open").length;$("statVerify").textContent=allVerifications.filter(v=>v.status==="pending").length;
-  renderAdminUsers();renderAdminReports();renderAdminVerifications();renderAdminMatches();
- }catch(e){toast("Admin dashboard error: "+e.message);}
-};
-window.renderAdminUsers=()=>{
- const term=($("adminSearch").value||"").toLowerCase();
- const users=allUsers.filter(u=>[u.name,u.email,u.city,u.country,u.uid].join(" ").toLowerCase().includes(term));
- $("adminUsers").innerHTML=users.map(u=>`<div class="userrow"><div class="grow"><b>${esc(u.name||"Unnamed user")}</b><p class="muted">${esc(u.email||u.uid)} · ${esc(u.status||"unknown")}</p></div><button class="${u.status==="blocked"?"success":"danger"}" onclick="toggleBlock('${esc(u.uid)}','${u.status==="blocked"?"active":"blocked"}')">${u.status==="blocked"?"Unblock":"Block"}</button></div>`).join("")||'<p class="muted">No users found.</p>';
-};
-window.toggleBlock=async(uid,status)=>{
- if(auth.currentUser?.email!==ADMIN||!uid)return;
- if(!confirm(status==="blocked"?"Block this user?":"Unblock this user?"))return;
- try{const batch=writeBatch(db);batch.update(doc(db,"users",uid),{status});batch.update(doc(db,"publicProfiles",uid),{status});await batch.commit();toast("User status updated");loadAdmin();}
- catch(e){toast("Update failed: "+e.message);}
-};
-function renderAdminVerifications(){
- $("adminVerifications").innerHTML=allVerifications.length?allVerifications.map(v=>`<div class="card"><b>${esc(v.name||v.uid)}</b><p class="muted">${esc(v.email||"")}</p><p>${esc(v.note||"No note")}</p><span class="pill">${esc(v.status||"pending")}</span>${v.status==="pending"?`<div class="row" style="margin-top:10px"><button class="success" onclick="reviewVerification('${esc(v.uid)}','verified')">Approve</button><button class="danger" onclick="reviewVerification('${esc(v.uid)}','rejected')">Reject</button></div>`:""}</div>`).join(""):'<p class="muted">No verification requests.</p>';
-}
-window.reviewVerification=async(uid,status)=>{
- if(auth.currentUser?.email!==ADMIN||!uid)return;
- try{const batch=writeBatch(db);batch.update(doc(db,"verificationRequests",uid),{status,reviewedAt:serverTimestamp()});batch.update(doc(db,"users",uid),{verificationStatus:status});batch.update(doc(db,"publicProfiles",uid),{verificationStatus:status});await batch.commit();toast("Verification updated");loadAdmin();}
- catch(e){toast("Verification update failed: "+e.message);}
-};
-function renderAdminReports(){
- $("adminReports").innerHTML=allReports.length?allReports.map(r=>`<div class="card"><b>${esc(r.targetName||r.targetUid)}</b><p class="muted">Reason: ${esc(r.reason)} · Status: ${esc(r.status)}</p><p>${esc(r.details||"")}</p><p class="muted">Reporter: ${esc(r.reporterUid)}</p>${r.status!=="resolved"?`<div class="row"><button class="success" onclick="updateReport('${esc(r.id)}','resolved')">Resolve</button><button class="secondary" onclick="updateReport('${esc(r.id)}','reviewed')">Mark reviewed</button><button class="danger" onclick="toggleBlock('${esc(r.targetUid)}','blocked')">Block user</button></div>`:""}</div>`).join(""):'<p class="muted">No reports submitted.</p>';
-}
-window.updateReport=async(id,status)=>{
- if(auth.currentUser?.email!==ADMIN)return;
- try{await updateDoc(doc(db,"reports",id),{status,resolvedAt:serverTimestamp()});toast("Report updated");loadAdmin();}
- catch(e){toast("Could not update report: "+e.message);}
-};
-function renderAdminMatches(){
- $("adminMatches").innerHTML=allMatches.slice(0,100).map(m=>`<div class="userrow"><div class="grow"><b>${esc(m.user1||"")}</b><p class="muted">matched with ${esc(m.user2||"")}</p></div></div>`).join("")||'<p class="muted">No matches yet.</p>';
-}
+    showPage(pageId);
 
-/* WEBRTC */
-const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
-async function getMedia(type){return navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"});}
-function showCall(status){$("callScreen").style.display="block";$("callStatus").textContent=status;}
-async function createPeer(){
- pc=new RTCPeerConnection(rtcConfig);
- pc.ontrack=e=>{$("remoteVideo").srcObject=e.streams[0];};
- pc.onconnectionstatechange=()=>{if(pc)$("callStatus").textContent=pc.connectionState==="connected"?"Connected":"Call: "+pc.connectionState;};
- pc.onicecandidate=async e=>{
-  if(!e.candidate||!currentCallId)return;
-  const sub=callRole==="caller"?"callerCandidates":"calleeCandidates";
-  try{await addDoc(collection(db,"calls",currentCallId,sub),{ownerUid:currentUid(),candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex});}catch(err){console.warn(err);}
- };
- if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
-}
-function listenCandidates(sub){
- const uid=currentUid();if(!uid||!currentCallId)return;
- const unsub=onSnapshot(collection(db,"calls",currentCallId,sub),snap=>{
-  snap.docChanges().forEach(async change=>{
-   if(change.type!=="added"||!pc)return;const c=change.doc.data()||{};if(c.ownerUid===uid)return;
-   try{await pc.addIceCandidate(new RTCIceCandidate({candidate:c.candidate,sdpMid:c.sdpMid,sdpMLineIndex:c.sdpMLineIndex}));}catch(e){console.warn(e);}
+    if (pageId === "discoverPage") loadDiscover();
+    if (pageId === "likesPage") {
+      loadReceivedLikes();
+      loadFriendRequests();
+    }
+    if (pageId === "matchesPage") loadMatches();
+    if (pageId === "adminPage") loadAdminDashboard();
   });
- });callUnsubs.push(unsub);
-}
-window.startCall=async type=>{
- if(!activeMatch||!activePartner)return toast("Open a match first");
- if(!navigator.mediaDevices?.getUserMedia)return toast("Calls require HTTPS and browser permission");
- try{
-  currentCallType=type;callRole="caller";localStream=await getMedia(type);
-  $("localVideo").srcObject=localStream;$("remoteVideo").srcObject=null;$("callHeading").textContent=type==="video"?"Video call":"Audio call";
-  $("acceptCallBtn").classList.add("hidden");$("rejectCallBtn").classList.add("hidden");showCall("Calling...");
-  const ref=await addDoc(collection(db,"calls"),{callerUid:currentUid(),calleeUid:activePartner,matchId:activeMatch,type,status:"creating",createdAt:serverTimestamp()});
-  currentCallId=ref.id;await createPeer();const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-  await updateDoc(doc(db,"calls",currentCallId),{offer:{type:offer.type,sdp:offer.sdp},status:"ringing"});listenCandidates("calleeCandidates");
-  const unsub=onSnapshot(doc(db,"calls",currentCallId),async snap=>{
-   if(!snap.exists())return;const d=snap.data();
-   if(d.status==="accepted"&&d.answer&&pc?.signalingState==="have-local-offer"){await pc.setRemoteDescription(new RTCSessionDescription(d.answer));$("callStatus").textContent="Connected";}
-   if(["rejected","ended"].includes(d.status)){toast("Call "+d.status);cleanupCall();}
-  });callUnsubs.push(unsub);
- }catch(e){toast("Could not start call: "+e.message);cleanupCall();}
-};
-function listenIncoming(){
- const uid=currentUid();if(!uid)return;if(incomingUnsub)incomingUnsub();
- incomingUnsub=onSnapshot(query(collection(db,"calls"),where("calleeUid","==",uid),where("status","==","ringing")),snap=>{
-  snap.docChanges().forEach(change=>{
-   if(change.type!=="added"||currentCallId)return;
-   const d=change.doc.data()||{};if(!d.callerUid||!d.matchId||!d.offer)return;
-   pendingOffer={id:change.doc.id,data:d};currentCallType=d.type||"audio";callRole="callee";
-   $("callHeading").textContent=currentCallType==="video"?"Incoming video call":"Incoming audio call";
-   $("acceptCallBtn").classList.remove("hidden");$("rejectCallBtn").classList.remove("hidden");showCall("Incoming call...");
-  });
- },e=>console.warn(e));
-}
-window.acceptCall=async()=>{
- if(!pendingOffer)return;
- try{
-  currentCallId=pendingOffer.id;localStream=await getMedia(currentCallType);$("localVideo").srcObject=localStream;$("remoteVideo").srcObject=null;
-  await createPeer();await pc.setRemoteDescription(new RTCSessionDescription(pendingOffer.data.offer));
-  const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
-  await updateDoc(doc(db,"calls",currentCallId),{answer:{type:answer.type,sdp:answer.sdp},status:"accepted",answeredAt:serverTimestamp()});
-  listenCandidates("callerCandidates");$("acceptCallBtn").classList.add("hidden");$("rejectCallBtn").classList.add("hidden");$("callStatus").textContent="Connected";pendingOffer=null;
-  const unsub=onSnapshot(doc(db,"calls",currentCallId),snap=>{if(snap.exists()&&snap.data().status==="ended"){toast("Call ended");cleanupCall();}});callUnsubs.push(unsub);
- }catch(e){toast("Could not accept call: "+e.message);cleanupCall();}
-};
-window.rejectCall=async()=>{
- if(!pendingOffer)return;try{await updateDoc(doc(db,"calls",pendingOffer.id),{status:"rejected"});}catch(e){}
- pendingOffer=null;cleanupCall();
-};
-window.endCall=async()=>{
- try{if(currentCallId)await updateDoc(doc(db,"calls",currentCallId),{status:"ended",endedAt:serverTimestamp()});}catch(e){}
- cleanupCall();
-};
-function cleanupCall(){
- callUnsubs.forEach(f=>f());callUnsubs=[];
- if(pc){pc.close();pc=null;}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}
- $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("callScreen").style.display="none";
- $("acceptCallBtn").classList.add("hidden");$("rejectCallBtn").classList.add("hidden");
- currentCallId=null;pendingOffer=null;
-}
-window.addEventListener("beforeunload",()=>{clearListeners();cleanupCall();});
-showAuth("login");
+});
+
+document.addEventListener("click", async event => {
+  const target = event.target.closest("button");
+  if (!target) return;
+
+  if (target.dataset.removePhoto !== undefined) {
+    selectedPhotos.splice(Number(target.dataset.removePhoto), 1);
+    renderPhotoPreview();
+    return;
+  }
+
+  if (target.dataset.viewProfile) {
+    await openPublicProfile(target.dataset.viewProfile);
+    return;
+  }
+
+  if (target.dataset.likeUser) {
+    await likeUser(target.dataset.likeUser);
+    return;
+  }
+
+  if (target.dataset.likeBack) {
+    await likeUser(target.dataset.likeBack);
+    return;
+  }
+
+  if (target.dataset.sendFriend) {
+    await sendFriendRequest(target.dataset.sendFriend);
+    return;
+  }
+
+  if (target.dataset.openChat) {
+    await openChat(target.dataset.openChat);
+    return;
+  }
+
+  if (target.dataset.acceptFriend) {
+    await respondFriendRequest(target.dataset.acceptFriend, true);
+    return;
+  }
+
+  if (target.dataset.rejectFriend) {
+    await respondFriendRequest(target.dataset.rejectFriend, false);
+    return;
+  }
+
+  if (target.dataset.reviewUser) {
+    await submitReview(target.dataset.reviewUser);
+    return;
+  }
+
+  if (target.dataset.reportUser) {
+    await submitReport(target.dataset.reportUser);
+    return;
+  }
+
+  if (target.dataset.blockUser) {
+    await toggleBlockUser(target.dataset.blockUser);
+    return;
+  }
+
+  if (target.dataset.approveVerification) {
+    await updateVerification(target.dataset.approveVerification, true);
+    return;
+  }
+
+  if (target.dataset.rejectVerification) {
+    await updateVerification(target.dataset.rejectVerification, false);
+    return;
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    showAuthentication();
+    return;
+  }
+
+  try {
+    await reload(user);
+
+    if (!user.emailVerified) {
+      await signOut(auth);
+      showToast("Please verify your email first.", "error");
+      return;
+    }
+
+    const profile = await getUserProfile(user.uid);
+
+    if (profile?.status === "blocked") {
+      await signOut(auth);
+      showToast("Your account has been blocked.", "error");
+      return;
+    }
+
+    showAuthenticatedApp(user);
+  } catch (error) {
+    console.error(error);
+    showToast("Unable to load your account.", "error");
+  }
+});
+
+// Splash screen: keep the animated RD credit visible for 5 seconds.
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    $("splashScreen")?.classList.add("splash-hidden");
+  }, 5000);
+});
 </script>
 </body>
- </html>
+</html>
