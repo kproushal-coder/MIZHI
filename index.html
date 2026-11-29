@@ -376,6 +376,24 @@ window.login=async function(){
     toast(error.message);
   }
 };
+ // LOGIN & REGISTER BUTTON CONNECTION
+document.addEventListener("DOMContentLoaded",()=>{
+  const loginButton=document.querySelector(
+    'button[onclick="login()"]'
+  );
+
+  const registerButton=document.querySelector(
+    'button[onclick="register()"]'
+  );
+
+  if(loginButton){
+    loginButton.onclick=()=>window.login();
+  }
+
+  if(registerButton){
+    registerButton.onclick=()=>window.register();
+  }
+});
 
 window.resendVerification=async function(){
   try{
