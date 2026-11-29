@@ -14,6 +14,7 @@ button,input,select,textarea{font:inherit}
 button{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(110deg,var(--pink),var(--purple));color:white;font-weight:bold;cursor:pointer}
 button.secondary{background:#38254a}button.danger{background:#9e263c}button.success{background:#147a50}
 button:disabled{opacity:.5;cursor:not-allowed}
+body.accessible{font-size:19px}body.accessible button,body.accessible input,body.accessible textarea,body.accessible select{font-size:18px}body.low-data img{image-rendering:auto}#splash{position:fixed;inset:0;z-index:60;background:radial-gradient(circle,#3b164d,#100719 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:splashOut .8s ease 3.9s forwards;pointer-events:none}.splash-logo{font-size:clamp(38px,9vw,68px);font-weight:900;color:#ff3d9a;letter-spacing:2px;animation:logoIn 1.5s ease both;text-shadow:0 0 30px #ff3d9a88}.splash-powered{margin-top:24px;letter-spacing:5px;font-size:12px;color:#e8d9ef;animation:logoIn 1s ease 1.7s both}.splash-rd{font-size:42px;font-weight:900;color:#fff;text-shadow:0 0 10px #fff,0 0 25px #a855f7,0 0 45px #ff3d9a;animation:glow 1s ease-in-out 2s infinite alternate}@keyframes logoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}@keyframes glow{to{filter:brightness(1.8);transform:scale(1.08)}}@keyframes splashOut{to{opacity:0;visibility:hidden}}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.feature-tile{background:#291a38;border:1px solid #49345e;border-radius:12px;padding:12px}.feature-tile h3{margin:0 0 7px;color:#ff9bc9;font-size:15px}.feature-tile p{font-size:12px;color:#b9a9c8;margin:0 0 9px}
 input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#120c1b;color:white;border:1px solid #49345e;border-radius:10px}
 textarea{min-height:80px;resize:vertical}label{font-size:13px;color:var(--muted)}
 header{position:sticky;top:0;z-index:5;background:#160d20;border-bottom:1px solid #39264a;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
@@ -52,6 +53,7 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
 </style>
 </head>
 <body>
+<div id="splash"><div class="splash-logo">THENNAL ❤️</div><div class="splash-powered">POWERED BY</div><div class="splash-rd">RD</div></div>
 <header><div class="logo">THENNAL ❤️</div><div id="headerUser" class="muted">Connect Hearts</div></header>
 <div id="toast"></div>
 <main>
@@ -68,47 +70,154 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
   <div id="registerForm" class="hidden">
    <label>Gmail address only</label><input id="regEmail" type="email" placeholder="example@gmail.com">
    <label>Password</label><input id="regPassword" type="password" placeholder="At least 6 characters">
-   <label class="checkline"><input type="checkbox" id="regAgeConfirm"><span>I confirm that I am 18 years of age or older.</span></label>
-   <label class="checkline"><input type="checkbox" id="regTermsConfirm"><span>I agree to the Terms & Conditions and Privacy Policy.</span></label>
+   <label class="checkline"><input type="checkbox" id=
+"regAgeConfirm"><span>I confirm that I am 18 years of age or older.</span></label>
+   <label class="checkline"><input type="checkbox" id="regTermsConfirm"><span>I agree to the <a onclick="showLegal('terms')">Terms & Conditions</a> and <a onclick="showLegal('privacy')">Privacy Policy</a>.</span></label>
    <button style="width:100%" onclick="register()">Create account</button>
    <p class="muted">Verify your email, then complete your profile with at least 2 photos.</p>
   </div>
-  <div class="legal-links"><a onclick="showLegal('privacy')">Privacy Policy</a><a onclick="showLegal('terms')">Terms & Conditions</a></div>
+  <div class="legal-links">
+   <a onclick="showLegal('privacy')">Privacy Policy</a>
+   <a onclick="showLegal('terms')">Terms & Conditions</a>
+  </div>
  </div>
 </section>
-<section id="legalPage" class="hidden"><div class="card"><button class="secondary" onclick="closeLegal()">← Back</button><div id="legalContent" class="legal-content"></div></div></section>
+
+<section id="legalPage" class="hidden">
+ <div class="card">
+  <button class="secondary" onclick="closeLegal()">← Back</button>
+  <div id="legalContent" class="legal-content"></div>
+ </div>
+</section>
+
 <section id="appPage" class="hidden">
  <section id="discoverPage">
-  <div class="card"><h2>Discover ❤️</h2>
-   <div class="row"><div><label>Minimum age</label><input id="minAge" type="number" min="18" value="18"></div><div><label>Maximum age</label><input id="maxAge" type="number" min="18" value="45"></div></div>
-   <div class="row"><div><label>Country</label><input id="filterCountry" placeholder="Any country"></div><div><label>City</label><input id="filterCity" placeholder="Any city"></div></div>
+  <div class="card">
+   <h2>Discover ❤️</h2>
+   <div class="row">
+    <div><label>Minimum age</label><input id="minAge" type="number" min="18" value="18"></div>
+    <div><label>Maximum age</label><input id="maxAge" type="number" min="18" value="45"></div>
+   </div>
+   <div class="row">
+    <div><label>Country</label><input id="filterCountry" placeholder="Any country"></div>
+    <div><label>City</label><input id="filterCity" placeholder="Any city"></div>
+   </div>
    <button class="secondary" onclick="loadDiscover()">Apply filters</button>
-  </div><div id="discoverList"></div>
+  </div>
+  <div id="discoverList"></div>
  </section>
- <section id="likesPage" class="hidden"><div class="card"><h2>People who liked you ❤️</h2><div id="likesList"></div></div><div class="card"><h2>Friend Requests 👥</h2><div id="friendRequestsList"></div></div></section>
- <section id="matchesPage" class="hidden"><div class="card"><h2>Your Matches 💕</h2><div id="matchesList"></div></div></section>
- <section id="chatPage" class="hidden"><div class="card">
-  <button class="secondary" onclick="showPage('matches')">← Back to matches</button><h2 id="chatTitle">Chat</h2><div id="messages"></div>
-  <div class="row"><input id="chatInput" maxlength="1000" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">Send</button></div>
-  <p class="muted" style="text-align:center">✨ Audio & Video calls are always FREE</p><div class="row"><button onclick="startCall('audio')">📞 Audio call</button><button onclick="startCall('video')">🎥 Video call</button></div>
- </div></section>
- <section id="profilePage" class="hidden"><div class="card">
-  <h2>My Profile</h2><label>Full name</label><input id="pName" maxlength="60">
-  <div class="row"><div><label>Age (18+)</label><input id="pAge" type="number" min="18" max="100"></div><div><label>Gender</label><select id="pGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div></div>
-  <label>Country</label><input id="pCountry"><label>State</label><input id="pState"><label>City</label><input id="pCity">
-  <label>About me</label><textarea id="pBio" maxlength="500"></textarea>
-  <label>Profile photos (minimum 2, maximum 4)</label><input id="pPhotos" type="file" accept="image/*" multiple>
-  <p class="muted">Selecting new photos replaces previous photos.</p><div id="photoPreview" class="photo-preview"></div>
-  <button style="width:100%;margin-top:12px" onclick="saveProfile()">Save profile</button><hr>
-  <h3>Profile verification</h3><textarea id="verifyNote" maxlength="500" placeholder="Optional note for the admin"></textarea>
-  <button class="secondary" onclick="requestVerification()">Request verification</button><p id="verifyStatus" class="muted"></p><hr>
-  <h3>Legal information</h3><div class="legal-links"><a onclick="showLegal('privacy')">Privacy Policy</a><a onclick="showLegal('terms')">Terms & Conditions</a></div>
-  <hr><button class="danger" onclick="logout()">Logout</button>
- </div></section>
+
+ <section id="likesPage" class="hidden">
+  <div class="card"><h2>People who liked you ❤️</h2><div id="likesList"></div></div>
+  <div class="card"><h2>Friend Requests 👥</h2><div id="friendRequestsList"></div></div>
+ </section>
+
+ <section id="matchesPage" class="hidden">
+  <div class="card"><h2>Your Matches 💕</h2><div id="matchesList"></div></div>
+ </section>
+
+ <section id="chatPage" class="hidden">
+  <div class="card">
+   <button class="secondary" onclick="showPage('matches')">← Back to matches</button>
+   <h2 id="chatTitle">Chat</h2>
+   <div id="messages"></div>
+   <div class="row">
+    <input id="chatInput" maxlength="1000" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">Send</button>
+   </div>
+   <p class="muted" style="text-align:center">Audio & Video calls are always FREE</p>
+   <div class="row">
+    <button onclick="startCall('audio')">📞 Free audio call</button>
+    <button onclick="startCall('video')">🎥 Free video call</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="profilePage" class="hidden">
+  <div class="card">
+   <h2>My Profile</h2>
+   <label>Full name</label><input id="pName" maxlength="60">
+   <div class="row">
+    <div><label>Age (18+)</label><input id="pAge" type="number" min="18" max="100"></div>
+    <div><label>Gender</label><select id="pGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+   </div>
+   <label>Country</label><input id="pCountry">
+   <label>State</label><input id="pState">
+   <label>City</label><input id="pCity">
+   <label>About me</label><textarea id="pBio" maxlength="500"></textarea>
+   <label>Profile photos (2–4 photos)</label>
+   <input id="photoFiles" type="file" accept="image/*" multiple onchange="previewPhotos(event)">
+   <div id="photoPreview" class="photo-preview"></div>
+   <button style="width:100%" onclick="saveProfile()">Save profile</button>
+   <hr>
+   <h3>Profile Verification</h3>
+   <p class="muted">Request a manual profile verification review.</p>
+   <button class="secondary" onclick="requestVerification()">Request verification</button>
+   <p id="verificationStatus" class="muted"></p>
+   <hr>
+   <button class="danger" onclick="logout()">Log out</button>
+  </div>
+ </section>
+
+ <section id="featuresPage" class="hidden">
+  <div class="card">
+   <h2>THENNAL Features ✨</h2>
+   <div class="feature-grid">
+    <div class="feature-tile"><h3>Personality Test</h3><p>Share your personality style.</p><button onclick="runPersonalityTest()">Start test</button></div>
+    <div class="feature-tile"><h3>Relationship Goals</h3><p>Choose what you are looking for.</p><button onclick="editMatchingPrefs()">Set goals</button></div>
+    <div class="feature-tile"><h3>Interests Matching</h3><p>Add your interests.</p><button onclick="editMatchingPrefs()">Set interests</button></div>
+    <div class="feature-tile"><h3>Favorites</h3><p>Save profiles.</p><button onclick="loadFavorites()">View favorites</button></div>
+    <div class="feature-tile"><h3>Stories</h3><p>Share a short story.</p><button onclick="createStory()">Create story</button></div>
+    <div class="feature-tile"><h3>Malayali Community</h3><p>Connect with Malayalis worldwide.</p><button onclick="communityPost()">Create post</button></div>
+    <div class="feature-tile"><h3>Events & Meetups</h3><p>Share a community event.</p><button onclick="createEvent()">Create event</button></div>
+    <div class="feature-tile"><h3>Profile Completion</h3><p id="completionScore">Complete your profile.</p><button onclick="showPage('profile')">Improve profile</button></div>
+   </div>
+  </div>
+  <div class="card"><h3>My Stories</h3><div id="storiesList"></div></div>
+  <div class="card"><h3>Community Posts</h3><div id="communityList"></div></div>
+  <div class="card"><h3>Events & Meetups</h3><div id="eventsList"></div></div>
+  <div class="card"><h3>Favorites</h3><div id="favoritesList"></div></div>
+  <div class="card">
+   <h3>Private Date Plan & Safe Meet Mode</h3>
+   <textarea id="safeMeetPlan" maxlength="500" placeholder="Your private meeting plan"></textarea>
+   <textarea id="safeContact" maxlength="300" placeholder="Trusted contact / emergency plan"></textarea>
+   <button onclick="saveDatePlan()">Save private date plan</button>
+   <p class="muted">Meet in a public place, arrange your own transport and tell someone you trust.</p>
+  </div>
+  <div class="card">
+   <h3>Private Photos</h3>
+   <p class="muted">Private media delivery requires protected storage setup.</p>
+   <div id="privatePhotoStatus"></div>
+  </div>
+  <div class="card">
+   <h3>Accessibility & Account</h3>
+   <label class="checkline"><input type="checkbox" id="accessibilityToggle" onchange="toggleAccessibility(this.checked)"><span>Accessibility mode (larger text)</span></label>
+   <label class="checkline"><input type="checkbox" id="lowDataToggle" onchange="toggleLowData(this.checked)"><span>Low-data mode</span></label>
+   <button class="secondary" onclick="togglePauseAccount()">Pause / Resume account</button>
+   <p id="pauseStatus" class="muted"></p>
+   <button class="secondary" onclick="loadLoginHistory()">View login history</button>
+   <div id="loginHistory"></div>
+  </div>
+  <div class="card">
+   <h3>Help & Support</h3>
+   <textarea id="supportMessage" maxlength="1500" placeholder="Describe your issue"></textarea>
+   <button onclick="sendSupportTicket()">Send support request</button>
+  </div>
+ </section>
+
  <section id="adminPage" class="hidden">
-  <div class="card"><h2>Owner Admin Dashboard 👑</h2>
-   <div class="row"><div class="stat"><b id="statUsers">0</b><span class="muted">Users</span></div><div class="stat"><b id="statActive">0</b><span class="muted">Active</span></div><div class="stat"><b id="statBlocked">0</b><span class="muted">Blocked</span></div></div>
-   <div class="row"><div class="stat"><b id="statMatches">0</b><span class="muted">Matches</span></div><div class="stat"><b id="statReports">0</b><span class="muted">Reports</span></div><div class="stat"><b id="statVerify">0</b><span class="muted">Pending verification</span></div></div>
+  <div class="card">
+   <h2>Owner Admin Dashboard 👑</h2>
+   <div class="row">
+    <div class="stat"><b id="statUsers">0</b><span class="muted">Users</span></div>
+    <div class="stat"><b id="statActive">0</b><span class="muted">Active</span></div>
+    <div class="stat"><b id="statBlocked">0</b><span class="muted">Blocked</span></div>
+   </div>
+   <div class="row">
+    <div class="stat"><b id="statMatches">0</b><span class="muted">Matches</span></div>
+    <div class="stat"><b id="statReports">0</b><span class="muted">Reports</span></div>
+    <div class="stat"><b id="statVerify">0</b><span class="muted">Pending verification</span></div>
+   </div>
    <button class="secondary" onclick="loadAdmin()">Refresh dashboard</button>
   </div>
   <div class="card"><h3>User Management</h3><input id="adminSearch" placeholder="Search name, email or city" oninput="renderAdminUsers()"><div id="adminUsers"></div></div>
@@ -118,8 +227,14 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
  </section>
 </section>
 </main>
+
 <nav id="bottomNav" class="hidden">
- <button id="navDiscover" class="active" onclick="showPage('discover')">💜<br>Discover</button><button id="navLikes" onclick="showPage('likes')">❤️<br>Likes</button><button id="navMatches" onclick="showPage('matches')">💕<br>Matches</button><button id="navProfile" onclick="showPage('profile')">👤<br>Profile</button><button id="navAdmin" class="hidden" onclick="showPage('admin')">👑<br>Admin</button>
+ <button id="navDiscover" class="active" onclick="showPage('discover')">💜<br>Discover</button>
+ <button id="navLikes" onclick="showPage('likes')">❤️<br>Likes</button>
+ <button id="navMatches" onclick="showPage('matches')">💕<br>Matches</button>
+ <button id="navProfile" onclick="showPage('profile')">👤<br>Profile</button>
+ <button id="navFeatures" onclick="showPage('features')">✨<br>More</button>
+ <button id="navAdmin" class="hidden" onclick="showPage('admin')">👑<br>Admin</button>
 </nav>
 
 <div id="publicProfileModal" class="modal hidden" role="dialog" aria-modal="true">
@@ -128,488 +243,2099 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
   <div id="publicProfileContent"></div>
  </div>
 </div>
-<div id="callScreen">
- <h2 id="callHeading">Call</h2><p id="callStatus">Connecting...</p><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video>
- <div class="row"><button class="danger" onclick="endCall()">End call</button><button id="acceptCallBtn" class="success hidden" onclick="acceptCall()">Accept</button><button id="rejectCallBtn" class="secondary hidden" onclick="rejectCall()">Reject</button></div>
+<div id="photoViewer" class="modal hidden" onclick="closePhotoViewer()">
+ <div class="modal-card" onclick="event.stopPropagation()">
+  <button class="secondary" onclick="closePhotoViewer()">✕ Close</button>
+  <div class="row"><button class="secondary" onclick="stepPhoto(-1)">←</button><button class="secondary" onclick="stepPhoto(1)">→</button></div>
+  <img id="viewerImage" style="width:100%;max-height:70vh;object-fit:contain;border-radius:12px" alt="Profile photo">
+  <p id="viewerCount" class="muted"></p>
+ </div>
 </div>
+<div id="callScreen">
+ <h2 id="callHeading">Call</h2><p id="callStatus">Connecting...</p>
+ <video id="remoteVideo" autoplay playsinline></video>
+ <video id="localVideo" autoplay muted playsinline></video>
+ <div class="row">
+  <button class="danger" onclick="endCall()">End call</button>
+  <button id="acceptCallBtn" class="success hidden" onclick="acceptCall()">Accept</button>
+  <button id="rejectCallBtn" class="secondary hidden" onclick="rejectCall()">Reject</button>
+ </div>
+</div>              
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendEmailVerification,reload}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,query,where,onSnapshot,serverTimestamp,updateDoc,writeBatch,orderBy,limit}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendEmailVerification, reload, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyBlmHvVRkcJ2DB6I6H3a-zsN1Zt0CKo94s",
- authDomain:"mizhi-59e7e.firebaseapp.com",
- projectId:"mizhi-59e7e",
- storageBucket:"mizhi-59e7e.firebasestorage.app",
- messagingSenderId:"109570780589",
- appId:"1:109570780589:web:5a42cede76210ba8e5c524",
- measurementId:"G-FG0P26JEXK"
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+  collection, query, where, getDocs, onSnapshot, orderBy,
+  serverTimestamp, deleteDoc, limit
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "apiKey: "AIzaSyBlmHvVRkcJ2DB6I6H3a-zsN1Zt0CKo94s",
+  authDomain: "mizhi-59e7e.firebaseapp.com",
+  projectId: "mizhi-59e7e",
+  storageBucket: "mizhi-59e7e.firebasestorage.app",
+  messagingSenderId: "109570780589",
+  appId: "1:109570780589:web:5a42cede76210ba8e5c524",
+  measurementId: "G-FG0P26JEXK"
 };
-const ADMIN="kproushal@gmail.com";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let me=null,myProfile=null,activeMatch=null,activePartner=null;
-let allUsers=[],allMatches=[],allReports=[],allVerifications=[];
-let chatUnsub=null,incomingUnsub=null,pc=null,localStream=null,currentCallId=null,currentCallType="audio",callRole="",pendingOffer=null,callUnsubs=[];
-let selectedPhotos=[],currentPage="discover",authRun=0;
-const $=id=>document.getElementById(id);
-const isGmail=e=>/^[^@\s]+@gmail\.com$/i.test(e||"");
-const currentUid=()=>auth.currentUser?.uid||null;
-const esc=(v="")=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",3500);}
-function safePhoto(v){return typeof v==="string"&&(/^data:image\//i.test(v)||/^https:\/\//i.test(v))?v:"";}
-function photosOf(p){return Array.isArray(p?.photoURLs)?p.photoURLs.filter(safePhoto):(safePhoto(p?.photoURL)?[p.photoURL]:[]);}
 
-/* Always recover uid from the Firestore document ID if the field is missing. */
-function normalizeProfile(data,id){
- const p={...(data||{}),uid:String(data?.uid||id||"")};
- p.photoURLs=photosOf(p);if(!p.photoURL&&p.photoURLs.length)p.photoURL=p.photoURLs[0];
- return p;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let myProfile = null;
+let activeChatId = null;
+let activeChatUser = null;
+let chatUnsubscribe = null;
+let selectedPhotos = [];
+let discoverProfiles = [];
+let adminProfiles = [];
+let viewerPhotos = [];
+let viewerIndex = 0;
+
+const ADMIN_EMAIL = "kproushal@gmail.com";
+
+function el(id){return document.getElementById(id);}
+function toast(message){
+  const box=el("toast");
+  if(!box)return;
+  box.textContent=message;
+  box.style.display="block";
+  setTimeout(()=>box.style.display="none",3000);
 }
-function clearListeners(){
- if(chatUnsub){chatUnsub();chatUnsub=null;}
- if(incomingUnsub){incomingUnsub();incomingUnsub=null;}
+window.toast=toast;
+
+function safeText(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
-const privacyHTML=`<h2>Privacy Policy</h2><p class="muted">Effective date: 18 November 2026</p>
-<p>THENNAL explains how information is used when you use the app.</p>
-<h3>1. Eligibility</h3><p>THENNAL is for adults aged 18 and above only.</p>
-<h3>2. Information</h3><p>We may process your name, email, age, gender, location, profile photos, biography, likes, matches, friend requests, reviews, messages, reports and verification requests.</p>
-<h3>3. Use of information</h3><p>Information is used to operate profiles, discovery, matching, messaging, calls, safety reviews and account services.</p>
-<h3>4. Profile visibility</h3><p>Your profile details and photos may be visible to other THENNAL users.</p>
-<h3>5. Chats and calls</h3><p>Messages are stored in the database. Audio/video calls use WebRTC. The app does not intentionally record calls.</p>
-<h3>6. Service providers</h3><p>THENNAL uses Firebase services for authentication and database functions.</p>
-<h3>7. Reports</h3><p>Reports and verification requests may be reviewed by authorised administrators.</p>
-<h3>8. Security and retention</h3><p>We cannot guarantee absolute security. Information may be retained for operational, safety or legal reasons.</p>
-<h3>9. Deletion requests</h3><p>You may contact us to request account or data deletion.</p>
-<h3>10. Contact</h3><p><a href="mailto:kproushal@gmail.com">kproushal@gmail.com</a></p>`;
-const termsHTML=`<h2>Terms & Conditions</h2><p class="muted">Effective date: 18 November 2026</p>
-<p>By using THENNAL, you agree to these Terms.</p>
-<h3>1. Adults only</h3><p>You must be at least 18 years old. Do not create an account for a minor or provide a false age.</p>
-<h3>2. Account details</h3><p>Provide accurate information and protect your login credentials.</p>
-<h3>3. Conduct</h3><p>Harassment, threats, fraud, exploitation, illegal content and misuse are prohibited.</p>
-<h3>4. Photos and content</h3><p>You are responsible for content you upload.</p>
-<h3>5. Interactions</h3><p>A match does not guarantee another user's identity or intentions. Use caution.</p>
-<h3>6. Reports and restrictions</h3><p>THENNAL may review reports and restrict or block accounts.</p>
-<h3>7. Verification</h3><p>A verification label is not a guarantee of identity or behaviour.</p>
-<h3>8. Calls</h3><p>Calls depend on device permissions and network connectivity. Calls are free in this version.</p>
-<h3>9. Availability</h3><p>Uninterrupted service is not guaranteed.</p>
-<h3>10. Contact</h3><p><a href="mailto:kproushal@gmail.com">kproushal@gmail.com</a></p>`;
 
-window.showLegal=which=>{
- $("authPage").classList.add("hidden");$("appPage").classList.add("hidden");$("bottomNav").classList.add("hidden");
- $("legalPage").classList.remove("hidden");$("legalContent").innerHTML=which==="privacy"?privacyHTML:termsHTML;window.scrollTo(0,0);
+window.showAuth=function(mode){
+  el("loginForm").classList.toggle("hidden",mode!=="login");
+  el("registerForm").classList.toggle("hidden",mode!=="register");
 };
-window.closeLegal=()=>{
- $("legalPage").classList.add("hidden");
- if(auth.currentUser){$("appPage").classList.remove("hidden");$("bottomNav").classList.remove("hidden");showPage(currentPage);}
- else $("authPage").classList.remove("hidden");
-};
-window.showAuth=which=>{
- $("loginForm").classList.toggle("hidden",which!=="login");$("registerForm").classList.toggle("hidden",which!=="register");
- $("loginTab").classList.toggle("secondary",which!=="login");$("registerTab").classList.toggle("secondary",which!=="register");
-};
-window.register=async()=>{
- const email=$("regEmail").value.trim().toLowerCase(),password=$("regPassword").value;
- if(!isGmail(email))return toast("Please use a Gmail address ending in @gmail.com");
- if(password.length<6)return toast("Password must contain at least 6 characters");
- if(!$("regAgeConfirm").checked)return toast("You must confirm that you are 18 or older");
- if(!$("regTermsConfirm").checked)return toast("Please agree to the Terms and Privacy Policy");
- try{const c=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(c.user);await signOut(auth);$("loginEmail").value=email;showAuth("login");toast("Verification email sent. Verify your Gmail, then log in.");}
- catch(e){toast("Registration failed: "+e.message);}
-};
-window.login=async()=>{
- const email=$("loginEmail").value.trim().toLowerCase(),password=$("loginPassword").value;
- if(!isGmail(email))return toast("Please use your registered Gmail address");if(!password)return toast("Enter your password");
- try{const c=await signInWithEmailAndPassword(auth,email,password);await reload(c.user);if(!c.user.emailVerified){await signOut(auth);toast("Verify your email first. Check Gmail inbox and spam.");}}
- catch(e){toast("Login failed: "+e.message);}
-};
-window.resendVerification=async()=>{
- const email=$("loginEmail").value.trim().toLowerCase(),password=$("loginPassword").value;
- if(!isGmail(email)||!password)return toast("Enter your Gmail and password first");
- try{const c=await signInWithEmailAndPassword(auth,email,password);await reload(c.user);if(c.user.emailVerified){await signOut(auth);return toast("Your email is already verified. Please log in.");}await sendEmailVerification(c.user);await signOut(auth);toast("A new verification email has been sent.");}
- catch(e){toast("Could not resend email: "+e.message);}
-};
-window.logout=async()=>{clearListeners();cleanupCall();await signOut(auth);};
 
-/* Auth/profile loading is sequential: app data is not queried until the signed-in uid is ready. */
+window.showLegal=function(type){
+  const privacy=`
+    <h2>Privacy Policy</h2>
+    <p>THENNAL is a platform for adults aged 18 and above.</p>
+    <p>We use account, profile and conversation information to provide matching and communication features.</p>
+    <p>Do not share passwords, financial details or sensitive personal information in public profiles.</p>
+    <p>You may request account support through the Help & Support section.</p>`;
+  const terms=`
+    <h2>Terms & Conditions</h2>
+    <p>THENNAL is strictly for users aged 18 and above.</p>
+    <p>Users must provide accurate information and must not harass, threaten, scam or impersonate others.</p>
+    <p>Users are responsible for their own decisions when communicating or meeting other members.</p>
+    <p>Audio and video calling features are intended to be free. Availability depends on network and device compatibility.</p>`;
+  el("legalContent").innerHTML=type==="privacy"?privacy:terms;
+  el("authPage").classList.add("hidden");
+  el("legalPage").classList.remove("hidden");
+};
+
+window.closeLegal=function(){
+  el("legalPage").classList.add("hidden");
+  el("authPage").classList.remove("hidden");
+};
+
+window.register=async function(){
+  const email=el("regEmail").value.trim().toLowerCase();
+  const password=el("regPassword").value;
+  if(!email.endsWith("@gmail.com"))return toast("Gmail address only.");
+  if(password.length<6)return toast("Password must be at least 6 characters.");
+  if(!el("regAgeConfirm").checked)return toast("18+ confirmation is required.");
+  if(!el("regTermsConfirm").checked)return toast("Please accept the Terms and Privacy Policy.");
+  try{
+    const credential=await createUserWithEmailAndPassword(auth,email,password);
+    await sendEmailVerification(credential.user);
+    toast("Verification email sent. Please verify your Gmail.");
+  }catch(error){
+    toast(error.message);
+  }
+};
+
+window.login=async function(){
+  const email=el("loginEmail").value.trim().toLowerCase();
+  const password=el("loginPassword").value;
+  if(!email.endsWith("@gmail.com"))return toast("Please use your Gmail address.");
+  try{
+    const credential=await signInWithEmailAndPassword(auth,email,password);
+    await reload(credential.user);
+    if(!credential.user.emailVerified){
+      await signOut(auth);
+      return toast("Verify your email before logging in.");
+    }
+  }catch(error){
+    toast(error.message);
+  }
+};
+
+window.resendVerification=async function(){
+  try{
+    const email=el("loginEmail").value.trim().toLowerCase();
+    const password=el("loginPassword").value;
+    const credential=await signInWithEmailAndPassword(auth,email,password);
+    await sendEmailVerification(credential.user);
+    await signOut(auth);
+    toast("Verification email sent.");
+  }catch(error){
+    toast(error.message);
+  }
+};
+
+window.logout=async function(){
+  if(chatUnsubscribe)chatUnsubscribe();
+  await signOut(auth);
+  toast("Logged out.");
+};
+
 onAuthStateChanged(auth,async user=>{
- const run=++authRun;me=user||null;myProfile=null;clearListeners();
- if(!user){
-  $("legalPage").classList.add("hidden");$("authPage").classList.remove("hidden");$("appPage").classList.add("hidden");$("bottomNav").classList.add("hidden");
-  $("headerUser").textContent="Connect Hearts";showAuth("login");return;
- }
- try{
-  await reload(user);if(run!==authRun)return;
-  if(!user.emailVerified||!isGmail(user.email)){await signOut(auth);toast("Verified Gmail is required to use THENNAL.");return;}
-  $("legalPage").classList.add("hidden");$("authPage").classList.add("hidden");$("appPage").classList.remove("hidden");$("bottomNav").classList.remove("hidden");
-  $("headerUser").textContent=user.email;$("navAdmin").classList.toggle("hidden",user.email!==ADMIN);
-  const snap=await getDoc(doc(db,"users",user.uid));if(run!==authRun)return;
-  if(snap.exists()){
-   myProfile=normalizeProfile(snap.data(),snap.id);
-   if(myProfile.status==="blocked"){toast("Your account is blocked. Contact support.");await signOut(auth);return;}
-   fillProfile();
-   if(photosOf(myProfile).length<2){showPage("profile");toast("Add at least 2 profile photos before using the app.");}
-   else showPage("discover");
-  }else{showPage("profile");toast("Complete your profile with at least 2 photos.");}
-  await Promise.allSettled([loadDiscover(),loadLikes(),loadMatches()]);
-  if(run!==authRun)return;listenIncoming();if(user.email===ADMIN)loadAdmin();
- }catch(e){if(run===authRun)toast("Unable to load account: "+e.message);}
+  if(!user){
+    currentUser=null;
+    myProfile=null;
+    el("authPage").classList.remove("hidden");
+    el("appPage").classList.add("hidden");
+    el("bottomNav").classList.add("hidden");
+    el("headerUser").textContent="Connect Hearts";
+    return;
+  }
+  await reload(user);
+  if(!user.emailVerified){
+    await signOut(auth);
+    return toast("Please verify your email first.");
+  }
+  currentUser=user;
+  el("authPage").classList.add("hidden");
+  el("legalPage").classList.add("hidden");
+  el("appPage").classList.remove("hidden");
+  el("bottomNav").classList.remove("hidden");
+  el("headerUser").textContent=user.email;
+  el("navAdmin").classList.toggle("hidden",user.email!==ADMIN_EMAIL);
+  await loadMyProfile();
+  await loadDiscover();
+  await loadLikes();
+  await loadMatches();
+  await loadFeatureData();
+  if(user.email===ADMIN_EMAIL)await loadAdmin();
 });
 
-function fillProfile(){
- if(!myProfile)return;
- $("pName").value=myProfile.name||"";$("pAge").value=myProfile.age||"";$("pGender").value=myProfile.gender||"";
- $("pCountry").value=myProfile.country||"";$("pState").value=myProfile.state||"";$("pCity").value=myProfile.city||"";
- $("pBio").value=myProfile.bio||"";$("verifyStatus").textContent="Verification: "+(myProfile.verificationStatus||"Not requested");
- selectedPhotos=photosOf(myProfile);renderPhotoPreview(selectedPhotos);
+window.showPage=function(page){
+  const pages=["discover","likes","matches","chat","profile","features","admin"];
+  pages.forEach(name=>{
+    const section=el(name+"Page");
+    if(section)section.classList.toggle("hidden",name!==page);
+    const nav=el("nav"+name.charAt(0).toUpperCase()+name.slice(1));
+    if(nav)nav.classList.toggle("active",name===page);
+  });
+  if(page==="discover")loadDiscover();
+  if(page==="likes")loadLikes();
+  if(page==="matches")loadMatches();
+  if(page==="features")loadFeatureData();
+  if(page==="admin"&&currentUser?.email===ADMIN_EMAIL)loadAdmin();
+}; 
+ function photoList(profile){
+  if(Array.isArray(profile?.photoURLs))return profile.photoURLs.filter(Boolean);
+  if(profile?.photoURL)return [profile.photoURL];
+  return [];
 }
-function renderPhotoPreview(list){$("photoPreview").innerHTML=list.map(src=>`<img src="${esc(src)}" alt="Selected profile photo">`).join("");}
-async function compressImage(file){
- if(!file.type.startsWith("image/"))throw Error("Only image files are allowed");
- return await new Promise((resolve,reject)=>{
-  const reader=new FileReader(),img=new Image();reader.onerror=reject;
-  reader.onload=()=>img.src=reader.result;
-  img.onload=()=>{
-   const canvas=document.createElement("canvas"),scale=Math.min(650/img.width,650/img.height,1);
-   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-   const data=canvas.toDataURL("image/jpeg",.58);
-   if(data.length>170000)return reject(Error("One photo is too large after compression. Choose another photo."));
-   resolve(data);
-  };img.onerror=reject;reader.readAsDataURL(file);
- });
+
+function profileCard(profile,uid,showLike=true){
+  const photos=photoList(profile);
+  const photo=photos[0]||"";
+  return `
+    <div class="profile-card">
+      <img class="profile-card-photo"
+        src="${safeText(photo)}"
+        alt="Profile photo"
+        onclick="openPhotoViewer('${safeText(uid)}',0)">
+      <div class="profile-card-info">
+        <h3>${safeText(profile.name||"THENNAL Member")}, ${safeText(profile.age||"")}</h3>
+        <p>${safeText(profile.city||"")}${profile.city&&profile.country?", ":""}${safeText(profile.country||"")}</p>
+        <p>${safeText(profile.bio||"")}</p>
+        <div class="profile-card-actions">
+          <button onclick="viewPublicProfile('${safeText(uid)}')">View Profile</button>
+          ${showLike?`<button onclick="sendLike('${safeText(uid)}')">❤️ Like</button>`:""}
+        </div>
+      </div>
+    </div>`;
 }
-$("pPhotos").addEventListener("change",async e=>{
- const files=[...(e.target.files||[])];if(files.length<2||files.length>4){e.target.value="";return toast("Select at least 2 and no more than 4 photos.");}
- try{toast("Preparing photos...");const result=[];for(const f of files)result.push(await compressImage(f));
- if(result.join("").length>600000)throw Error("Combined photos are too large. Choose smaller photos.");
- selectedPhotos=result;renderPhotoPreview(result);toast("Photos ready. Save your profile.");
- }catch(err){e.target.value="";toast(err.message);}
+
+window.loadMyProfile=async function(){
+  if(!currentUser)return;
+
+  try{
+    const ref=doc(db,"users",currentUser.uid);
+    const snap=await getDoc(ref);
+
+    if(snap.exists()){
+      myProfile=snap.data();
+    }else{
+      myProfile={
+        name:currentUser.displayName||"",
+        email:currentUser.email,
+        age:"",
+        gender:"",
+        country:"",
+        state:"",
+        city:"",
+        bio:"",
+        photoURLs:[]
+      };
+    }
+
+    const fields={
+      profileName:myProfile.name,
+      profileAge:myProfile.age,
+      profileGender:myProfile.gender,
+      profileCountry:myProfile.country,
+      profileState:myProfile.state,
+      profileCity:myProfile.city,
+      profileBio:myProfile.bio
+    };
+
+    Object.entries(fields).forEach(([id,value])=>{
+      const field=el(id);
+      if(field&&value!==undefined&&value!==null)field.value=value;
+    });
+
+    const preview=el("profilePhotoPreview");
+    if(preview){
+      preview.innerHTML=photoList(myProfile).map((url,index)=>`
+        <img src="${safeText(url)}"
+          class="small-profile-photo"
+          onclick="openPhotoViewer('${currentUser.uid}',${index})">
+      `).join("");
+    }
+
+    const name=el("headerUser");
+    if(name)name.textContent=myProfile.name||currentUser.email;
+
+  }catch(error){
+    console.error("Profile loading error:",error);
+    toast("Could not load your profile.");
+  }
+};
+
+// DISCOVER PROFILES
+window.loadDiscover=async function(){
+  if(!currentUser)return;
+
+  const container=el("discoverList");
+  if(!container)return;
+
+  container.innerHTML="<p>Loading profiles...</p>";
+
+  try{
+    const snap=await getDocs(
+      query(collection(db,"publicProfiles"),limit(50))
+    );
+
+    discoverProfiles=[];
+
+    snap.forEach(item=>{
+      if(item.id!==currentUser.uid){
+        const data=item.data();
+        if(data.accountStatus!=="paused"&&data.isBlocked!==true){
+          discoverProfiles.push({uid:item.id,...data});
+        }
+      }
+    });
+
+    if(!discoverProfiles.length){
+      container.innerHTML="<p>No profiles available right now.</p>";
+      return;
+    }
+
+    container.innerHTML=discoverProfiles.map(profile=>
+      profileCard(profile,profile.uid,true)
+    ).join("");
+
+  }catch(error){
+    console.error("Discover error:",error);
+    container.innerHTML="<p>Unable to load profiles. Please try again.</p>";
+  }
+};
+
+// SEND LIKE
+window.sendLike=async function(targetUid){
+  if(!currentUser||!targetUid||targetUid===currentUser.uid)return;
+
+  try{
+    const likeId=currentUser.uid+"_"+targetUid;
+    const likeRef=doc(db,"likes",likeId);
+
+    await setDoc(likeRef,{
+      fromUid:currentUser.uid,
+      toUid:targetUid,
+      createdAt:serverTimestamp()
+    });
+
+    // Check whether the other person has liked you
+    const reverseId=targetUid+"_"+currentUser.uid;
+    const reverseSnap=await getDoc(doc(db,"likes",reverseId));
+
+    if(reverseSnap.exists()){
+      const matchId=[currentUser.uid,targetUid].sort().join("_");
+
+      await setDoc(doc(db,"matches",matchId),{
+        users:[currentUser.uid,targetUid],
+        createdAt:serverTimestamp(),
+        status:"active"
+      });
+
+      toast("It's a match! ❤️");
+      await loadMatches();
+    }else{
+      toast("Like sent ❤️");
+    }
+
+    await loadLikes();
+
+  }catch(error){
+    console.error("Like error:",error);
+    toast("Could not send like. Check Firestore rules.");
+  }
+};
+
+// LIKES RECEIVED
+window.loadLikes=async function(){
+  if(!currentUser)return;
+
+  const container=el("likesList");
+  if(!container)return;
+
+  try{
+    const snap=await getDocs(
+      query(
+        collection(db,"likes"),
+        where("toUid","==",currentUser.uid),
+        limit(50)
+      )
+    );
+
+    if(snap.empty){
+      container.innerHTML="<p>No likes yet.</p>";
+      return;
+    }
+
+    let html="";
+
+    for(const item of snap.docs){
+      const data=item.data();
+      if(!data.fromUid)continue;
+
+      const profileSnap=await getDoc(
+        doc(db,"publicProfiles",data.fromUid)
+      );
+
+      if(profileSnap.exists()){
+        html+=profileCard(profileSnap.data(),data.fromUid,false);
+      }
+    }
+
+    container.innerHTML=html||"<p>No likes yet.</p>";
+
+  }catch(error){
+    console.error("Likes error:",error);
+    container.innerHTML="<p>Unable to load likes.</p>";
+  }
+};
+
+// MATCHES
+window.loadMatches=async function(){
+  if(!currentUser)return;
+
+  const container=el("matchesList");
+  if(!container)return;
+
+  try{
+    const snap=await getDocs(
+      query(
+        collection(db,"matches"),
+        where("users","array-contains",currentUser.uid),
+        limit(50)
+      )
+    );
+
+    if(snap.empty){
+      container.innerHTML="<p>No matches yet. Start discovering!</p>";
+      return;
+    }
+
+    let html="";
+
+    for(const item of snap.docs){
+      const data=item.data();
+      const otherUid=(data.users||[]).find(
+        uid=>uid!==currentUser.uid
+      );
+
+      if(!otherUid)continue;
+
+      const profileSnap=await getDoc(
+        doc(db,"publicProfiles",otherUid)
+      );
+
+      if(profileSnap.exists()){
+        const profile=profileSnap.data();
+        html+=`
+          <div class="match-card">
+            <img src="${safeText(photoList(profile)[0]||"")}"
+              alt="Profile photo">
+            <div>
+              <strong>${safeText(profile.name||"THENNAL Member")}</strong>
+              <p>${safeText(profile.city||"")}</p>
+              <button onclick="openChat('${safeText(item.id)}','${safeText(otherUid)}')">
+                Open Chat
+              </button>
+            </div>
+          </div>`;
+      }
+    }
+
+    container.innerHTML=html||"<p>No matches available.</p>";
+
+  }catch(error){
+    console.error("Matches error:",error);
+    container.innerHTML="<p>Unable to load matches.</p>";
+  }
+};
+
+// PUBLIC PROFILE
+window.viewPublicProfile=async function(uid){
+  try{
+    const snap=await getDoc(doc(db,"publicProfiles",uid));
+    if(!snap.exists())return toast("Profile not found.");
+
+    const profile=snap.data();
+    const modal=el("publicProfileModal");
+    const content=el("publicProfileContent");
+
+    if(!modal||!content)return toast("Profile viewer is unavailable.");
+
+    const photos=photoList(profile);
+
+    content.innerHTML=`
+      <h2>${safeText(profile.name||"THENNAL Member")}, ${safeText(profile.age||"")}</h2>
+      <div class="public-profile-photos">
+        ${photos.map((url,index)=>`
+          <img src="${safeText(url)}"
+            onclick="openPhotoViewer('${safeText(uid)}',${index})">
+        `).join("")}
+      </div>
+      <p>${safeText(profile.city||"")}, ${safeText(profile.country||"")}</p>
+      <p>${safeText(profile.bio||"")}</p>
+      <button onclick="sendLike('${safeText(uid)}')">❤️ Like</button>
+      <button onclick="sendFriendRequest('${safeText(uid)}')">Add Friend</button>
+      <button onclick="sendReview('${safeText(uid)}')">Review</button>
+      <button onclick="closePublicProfile()">Close</button>
+    `;
+
+    modal.classList.remove("hidden");
+
+  }catch(error){
+    console.error("Public profile error:",error);
+    toast("Could not open profile.");
+  }
+};
+
+window.closePublicProfile=function(){
+  const modal=el("publicProfileModal");
+  if(modal)modal.classList.add("hidden");
+};
+
+// ===============================
+// PART 5 - PROFILE SAVE & CHAT
+// ===============================
+
+// SAVE PROFILE
+window.saveProfile=async function(){
+  if(!currentUser)return;
+
+  try{
+    const name=el("profileName")?.value.trim()||"";
+    const age=Number(el("profileAge")?.value||0);
+    const gender=el("profileGender")?.value||"";
+    const country=el("profileCountry")?.value.trim()||"";
+    const state=el("profileState")?.value.trim()||"";
+    const city=el("profileCity")?.value.trim()||"";
+    const bio=el("profileBio")?.value.trim()||"";
+
+    if(!name)return toast("Enter your name.");
+    if(age<18||age>100)return toast("THENNAL is only for adults aged 18+.");
+
+    const oldPhotos=photoList(myProfile);
+    const photos=selectedPhotos.length?selectedPhotos:oldPhotos;
+
+    if(photos.length<2)return toast("Upload at least 2 profile photos.");
+    if(photos.length>4)return toast("Maximum 4 photos allowed.");
+
+    const profileData={
+      name,age,gender,country,state,city,bio,
+      photoURLs:photos,
+      photoURL:photos[0],
+      updatedAt:serverTimestamp()
+    };
+
+    await setDoc(doc(db,"users",currentUser.uid),profileData,{merge:true});
+    await setDoc(doc(db,"publicProfiles",currentUser.uid),profileData,{merge:true});
+
+    myProfile={...myProfile,...profileData};
+    selectedPhotos=[];
+
+    toast("Profile saved successfully ❤️");
+    await loadMyProfile();
+    await loadDiscover();
+
+  }catch(error){
+    console.error("Profile save error:",error);
+    toast("Profile save failed. Check Firestore rules.");
+  }
+};
+
+// PHOTO SELECTION
+window.handlePhotoSelection=async function(event){
+  const files=Array.from(event.target.files||[]);
+
+  if(files.length<2||files.length>4){
+    toast("Select 2 to 4 photos together.");
+    event.target.value="";
+    return;
+  }
+
+  try{
+    const converted=[];
+
+    for(const file of files){
+      if(!file.type.startsWith("image/")){
+        throw new Error("Only image files are allowed.");
+      }
+
+      const data=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=()=>reject(new Error("Could not read image."));
+        reader.readAsDataURL(file);
+      });
+
+      const image=await new Promise((resolve,reject)=>{
+        const img=new Image();
+        img.onload=()=>resolve(img);
+        img.onerror=()=>reject(new Error("Invalid image."));
+        img.src=data;
+      });
+
+      const canvas=document.createElement("canvas");
+      const scale=Math.min(1,650/Math.max(image.width,image.height));
+      canvas.width=Math.round(image.width*scale);
+      canvas.height=Math.round(image.height*scale);
+
+      const context=canvas.getContext("2d");
+      context.drawImage(image,0,0,canvas.width,canvas.height);
+
+      const compressed=canvas.toDataURL("image/jpeg",0.58);
+
+      if(compressed.length>230000){
+        throw new Error("A photo is too large. Choose smaller photos.");
+      }
+
+      converted.push(compressed);
+    }
+
+    selectedPhotos=converted;
+
+    const preview=el("profilePhotoPreview");
+    if(preview){
+      preview.innerHTML=selectedPhotos.map((photo,index)=>`
+        <img src="${photo}" class="small-profile-photo"
+          onclick="openPhotoViewer('${currentUser.uid}',${index})">
+      `).join("");
+    }
+
+    toast("Photos selected. Save your profile.");
+
+  }catch(error){
+    console.error(error);
+    toast(error.message||"Photo selection failed.");
+  }
+};
+
+// PHOTO VIEWER
+window.openPhotoViewer=async function(uid,index){
+  try{
+    let photos=[];
+
+    if(uid===currentUser?.uid){
+      photos=photoList(myProfile);
+      if(selectedPhotos.length)photos=selectedPhotos;
+    }else{
+      const snap=await getDoc(doc(db,"publicProfiles",uid));
+      if(!snap.exists())return toast("Profile not found.");
+      photos=photoList(snap.data());
+    }
+
+    if(!photos.length)return toast("No photos available.");
+
+    viewerPhotos=photos;
+    viewerIndex=Math.max(0,Math.min(index,photos.length-1));
+
+    const modal=el("photoViewerModal");
+    if(!modal)return toast("Photo viewer is unavailable.");
+
+    modal.classList.remove("hidden");
+    window.renderPhotoViewer();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not open photos.");
+  }
+};
+
+window.renderPhotoViewer=function(){
+  const image=el("photoViewerImage");
+  const count=el("photoViewerCount");
+
+  if(image)image.src=viewerPhotos[viewerIndex]||"";
+  if(count)count.textContent=(viewerIndex+1)+" / "+viewerPhotos.length;
+};
+
+window.nextPhoto=function(){
+  if(!viewerPhotos.length)return;
+  viewerIndex=(viewerIndex+1)%viewerPhotos.length;
+  renderPhotoViewer();
+};
+
+window.previousPhoto=function(){
+  if(!viewerPhotos.length)return;
+  viewerIndex=(viewerIndex-1+viewerPhotos.length)%viewerPhotos.length;
+  renderPhotoViewer();
+};
+
+window.closePhotoViewer=function(){
+  const modal=el("photoViewerModal");
+  if(modal)modal.classList.add("hidden");
+};
+
+// FRIEND REQUEST
+window.sendFriendRequest=async function(targetUid){
+  if(!currentUser||!targetUid||targetUid===currentUser.uid)return;
+
+  try{
+    const requestId=currentUser.uid+"_"+targetUid;
+
+    await setDoc(doc(db,"friendRequests",requestId),{
+      fromUid:currentUser.uid,
+      toUid:targetUid,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    toast("Friend request sent.");
+  }catch(error){
+    console.error(error);
+    toast("Could not send friend request.");
+  }
+};
+
+// REVIEW
+window.sendReview=async function(targetUid){
+  if(!currentUser||!targetUid)return;
+
+  const review=prompt("Write your review:");
+
+  if(!review||!review.trim())return;
+
+  try{
+    await addDoc(collection(db,"reviews"),{
+      fromUid:currentUser.uid,
+      toUid:targetUid,
+      review:review.trim().slice(0,500),
+      createdAt:serverTimestamp()
+    });
+
+    toast("Review submitted.");
+  }catch(error){
+    console.error(error);
+    toast("Could not submit review.");
+  }
+};
+
+// CHAT OPEN
+window.openChat=async function(matchId,otherUid){
+  if(!currentUser)return;
+
+  try{
+    const matchSnap=await getDoc(doc(db,"matches",matchId));
+
+    if(!matchSnap.exists()){
+      return toast("Chat is available after matching.");
+    }
+
+    const matchUsers=matchSnap.data().users||[];
+
+    if(!matchUsers.includes(currentUser.uid)||!matchUsers.includes(otherUid)){
+      return toast("You cannot access this chat.");
+    }
+
+    activeChatId=matchId;
+    activeChatUser=otherUid;
+
+    const profileSnap=await getDoc(doc(db,"publicProfiles",otherUid));
+    const profile=profileSnap.exists()?profileSnap.data():{};
+
+    if(el("chatUserName")){
+      el("chatUserName").textContent=profile.name||"THENNAL Member";
+    }
+
+    showPage("chat");
+    listenToMessages();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not open chat.");
+  }
+};
+
+// LISTEN TO CHAT MESSAGES
+window.listenToMessages=function(){
+  if(!activeChatId)return;
+
+  if(chatUnsubscribe)chatUnsubscribe();
+
+  const messagesRef=collection(db,"chats",activeChatId,"messages");
+
+  chatUnsubscribe=onSnapshot(
+    query(messagesRef,orderBy("createdAt","asc"),limit(100)),
+    snapshot=>{
+      const container=el("chatMessages");
+      if(!container)return;
+
+      container.innerHTML="";
+
+      snapshot.forEach(item=>{
+        const message=item.data();
+        const own=message.senderUid===currentUser.uid;
+
+        const bubble=document.createElement("div");
+        bubble.className=own?"message-bubble own-message":"message-bubble";
+        bubble.textContent=message.text||"";
+        container.appendChild(bubble);
+      });
+
+      container.scrollTop=container.scrollHeight;
+    },
+    error=>{
+      console.error("Chat listener error:",error);
+      toast("Unable to load messages.");
+    }
+  );
+};
+
+// SEND CHAT MESSAGE
+window.sendMessage=async function(){
+  if(!currentUser||!activeChatId)return;
+
+  const input=el("chatInput");
+  const message=input?.value.trim();
+
+  if(!message)return;
+
+  try{
+    await addDoc(
+      collection(db,"chats",activeChatId,"messages"),
+      {
+        senderUid:currentUser.uid,
+        text:message.slice(0,3000),
+        createdAt:serverTimestamp()
+      }
+    );
+
+    input.value="";
+
+  }catch(error){
+    console.error("Send message error:",error);
+    toast("Message could not be sent. Check chat rules.");
+  }
+};
+
+// CLOSE CHAT
+window.closeChat=function(){
+  if(chatUnsubscribe){
+    chatUnsubscribe();
+    chatUnsubscribe=null;
+  }
+
+  activeChatId=null;
+  activeChatUser=null;
+  showPage("matches");
+};
+
+// ===============================
+// PART 6 - CALLS & SAFETY FEATURES
+// ===============================
+
+// FREE AUDIO / VIDEO CALLS
+let activeCall = null;
+let localCallStream = null;
+let remoteCallStream = null;
+let peerConnection = null;
+let callUnsubscribe = null;
+
+const rtcConfiguration = {
+  iceServers: [
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"stun:stun1.l.google.com:19302"}
+  ]
+};
+
+window.startCall=async function(type){
+  if(!currentUser||!activeChatId||!activeChatUser){
+    return toast("Open a matched chat first.");
+  }
+
+  if(type!=="audio"&&type!=="video")return;
+
+  try{
+    localCallStream=await navigator.mediaDevices.getUserMedia({
+      audio:true,
+      video:type==="video"
+    });
+
+    peerConnection=new RTCPeerConnection(rtcConfiguration);
+    remoteCallStream=new MediaStream();
+
+    localCallStream.getTracks().forEach(track=>{
+      peerConnection.addTrack(track,localCallStream);
+    });
+
+    peerConnection.ontrack=event=>{
+      event.streams[0].getTracks().forEach(track=>{
+        remoteCallStream.addTrack(track);
+      });
+      const remoteVideo=el("remoteCallVideo");
+      if(remoteVideo)remoteVideo.srcObject=remoteCallStream;
+    };
+
+    const callRef=doc(collection(db,"calls"));
+    activeCall=callRef.id;
+
+    const offer=await peerConnection.createOffer();
+    await peerConnection.setLocalDescription(offer);
+
+    await setDoc(callRef,{
+      callerUid:currentUser.uid,
+      receiverUid:activeChatUser,
+      matchId:activeChatId,
+      type,
+      offer:{
+        type:offer.type,
+        sdp:offer.sdp
+      },
+      status:"ringing",
+      createdAt:serverTimestamp()
+    });
+
+    const localVideo=el("localCallVideo");
+    if(localVideo)localVideo.srcObject=localCallStream;
+
+    if(el("callScreen"))el("callScreen").classList.remove("hidden");
+    if(el("callTypeLabel")){
+      el("callTypeLabel").textContent=
+        type==="audio"?"Free audio call":"Free video call";
+    }
+
+    listenForCallAnswer(callRef);
+
+    toast("Free call started. Waiting for answer.");
+
+  }catch(error){
+    console.error("Call error:",error);
+    stopCallMedia();
+    toast("Call could not start. Check camera and microphone permission.");
+  }
+};
+
+function listenForCallAnswer(callRef){
+  if(callUnsubscribe)callUnsubscribe();
+
+  callUnsubscribe=onSnapshot(callRef,async snapshot=>{
+    if(!snapshot.exists())return;
+
+    const data=snapshot.data();
+
+    if(data.status==="rejected"){
+      toast("Call declined.");
+      window.endCall();
+      return;
+    }
+
+    if(data.status==="ended"){
+      window.endCall();
+      return;
+    }
+
+    if(data.answer&&peerConnection&&
+       !peerConnection.currentRemoteDescription){
+      await peerConnection.setRemoteDescription(
+        new RTCSessionDescription(data.answer)
+      );
+    }
+  });
+}
+
+window.acceptCall=async function(callId){
+  if(!currentUser)return;
+
+  try{
+    const callRef=doc(db,"calls",callId);
+    const snap=await getDoc(callRef);
+
+    if(!snap.exists())return toast("Call not found.");
+
+    const data=snap.data();
+
+    if(data.receiverUid!==currentUser.uid){
+      return toast("This call is not for your account.");
+    }
+
+    localCallStream=await navigator.mediaDevices.getUserMedia({
+      audio:true,
+      video:data.type==="video"
+    });
+
+    peerConnection=new RTCPeerConnection(rtcConfiguration);
+    remoteCallStream=new MediaStream();
+
+    localCallStream.getTracks().forEach(track=>{
+      peerConnection.addTrack(track,localCallStream);
+    });
+
+    peerConnection.ontrack=event=>{
+      event.streams[0].getTracks().forEach(track=>{
+        remoteCallStream.addTrack(track);
+      });
+      const video=el("remoteCallVideo");
+      if(video)video.srcObject=remoteCallStream;
+    };
+
+    await peerConnection.setRemoteDescription(
+      new RTCSessionDescription(data.offer)
+    );
+
+    const answer=await peerConnection.createAnswer();
+    await peerConnection.setLocalDescription(answer);
+
+    await updateDoc(callRef,{
+      answer:{
+        type:answer.type,
+        sdp:answer.sdp
+      },
+      status:"accepted"
+    });
+
+    activeCall=callId;
+
+    const localVideo=el("localCallVideo");
+    if(localVideo)localVideo.srcObject=localCallStream;
+
+    if(el("callScreen"))el("callScreen").classList.remove("hidden");
+
+    listenForCallAnswer(callRef);
+    toast("Call connected.");
+
+  }catch(error){
+    console.error("Accept call error:",error);
+    stopCallMedia();
+    toast("Could not accept call.");
+  }
+};
+
+function stopCallMedia(){
+  if(localCallStream){
+    localCallStream.getTracks().forEach(track=>track.stop());
+    localCallStream=null;
+  }
+
+  if(remoteCallStream){
+    remoteCallStream.getTracks().forEach(track=>track.stop());
+    remoteCallStream=null;
+  }
+
+  if(peerConnection){
+    peerConnection.close();
+    peerConnection=null;
+  }
+
+  if(callUnsubscribe){
+    callUnsubscribe();
+    callUnsubscribe=null;
+  }
+
+  const localVideo=el("localCallVideo");
+  const remoteVideo=el("remoteCallVideo");
+
+  if(localVideo)localVideo.srcObject=null;
+  if(remoteVideo)remoteVideo.srcObject=null;
+}
+
+window.endCall=async function(){
+  try{
+    if(activeCall){
+      await updateDoc(doc(db,"calls",activeCall),{
+        status:"ended",
+        endedAt:serverTimestamp()
+      });
+    }
+  }catch(error){
+    console.warn("Call end update:",error);
+  }
+
+  stopCallMedia();
+  activeCall=null;
+
+  if(el("callScreen"))el("callScreen").classList.add("hidden");
+  toast("Call ended.");
+};
+
+// FEATURE DATA
+window.loadFeatureData=async function(){
+  if(!currentUser)return;
+
+  try{
+    const featureNames=[
+      "favorites",
+      "personality",
+      "interests",
+      "relationshipGoals",
+      "stories",
+      "visitors",
+      "community",
+      "events",
+      "datePlanner",
+      "profileQuestions",
+      "accessibility",
+      "notifications"
+    ];
+
+    for(const feature of featureNames){
+      const output=el(feature+"Data");
+      if(!output)continue;
+
+      const snap=await getDocs(
+        query(
+          collection(db,"userPrivate",currentUser.uid,feature),
+          limit(30)
+        )
+      );
+
+      output.textContent=snap.empty
+        ?"No saved items yet."
+        :snap.size+" saved item(s)";
+    }
+
+    const score=el("profileCompletionScore");
+    if(score){
+      const fields=[
+        myProfile?.name,
+        myProfile?.age,
+        myProfile?.gender,
+        myProfile?.country,
+        myProfile?.city,
+        myProfile?.bio
+      ];
+
+      const completed=fields.filter(value=>
+        value!==undefined&&value!==null&&String(value).trim()!==""
+      ).length;
+
+      const photoCount=photoList(myProfile).length;
+      const total=fields.length+1;
+      const percentage=Math.round(
+        ((completed+(photoCount>=2?1:0))/total)*100
+      );
+
+      score.textContent="Profile completion: "+percentage+"%";
+    }
+
+  }catch(error){
+    console.error("Feature data error:",error);
+  }
+};
+
+// SAVE PRIVATE FEATURE ITEM
+window.savePrivateFeature=async function(feature,data){
+  if(!currentUser)return;
+
+  const allowed=[
+    "favorites","personality","interests",
+    "relationshipGoals","datePlanner",
+    "profileQuestions","accessibility",
+    "notifications","safeMeet","stories"
+  ];
+
+  if(!allowed.includes(feature)){
+    return toast("Invalid feature.");
+  }
+
+  try{
+    await addDoc(
+      collection(db,"userPrivate",currentUser.uid,feature),
+      {
+        ...data,
+        createdAt:serverTimestamp()
+      }
+    );
+
+    toast("Saved successfully.");
+    await loadFeatureData();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not save. Check Firestore rules.");
+  }
+};
+
+// FAVORITE PROFILE
+window.addFavorite=async function(targetUid){
+  if(!currentUser||!targetUid)return;
+
+  await savePrivateFeature("favorites",{
+    targetUid
+  });
+};
+
+// PAUSE ACCOUNT
+window.pauseAccount=async function(){
+  if(!currentUser)return;
+
+  const confirmPause=confirm(
+    "Pause your THENNAL account? Your profile may be hidden while paused."
+  );
+
+  if(!confirmPause)return;
+
+  try{
+    await savePrivateFeature("accessibility",{
+      setting:"accountPauseRequested",
+      value:true
+    });
+
+    toast("Pause request saved. Profile visibility rules must also be configured.");
+  }catch(error){
+    toast("Could not save pause request.");
+  }
+};
+
+// SAFE MEET PLAN
+window.saveSafeMeetPlan=async function(){
+  if(!currentUser)return;
+
+  const place=el("safeMeetPlace")?.value.trim()||"";
+  const time=el("safeMeetTime")?.value||"";
+  const contact=el("safeMeetContact")?.value.trim()||"";
+
+  if(!place)return toast("Enter your meeting place.");
+
+  await savePrivateFeature("safeMeet",{
+    place,
+    time,
+    emergencyContact:contact
+  });
+};
+
+// REPORT A PROFILE
+window.reportProfile=async function(targetUid){
+  if(!currentUser||!targetUid)return;
+
+  const reason=prompt(
+    "Why are you reporting this profile?"
+  );
+
+  if(!reason||!reason.trim())return;
+
+  try{
+    await addDoc(collection(db,"reports"),{
+      reporterUid:currentUser.uid,
+      reportedUid:targetUid,
+      reason:reason.trim().slice(0,1000),
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    toast("Report submitted.");
+  }catch(error){
+    console.error(error);
+    toast("Could not submit report.");
+  }
+};
+
+// BLOCK A USER
+window.blockUser=async function(targetUid){
+  if(!currentUser||!targetUid)return;
+
+  if(!confirm("Block this user?"))return;
+
+  try{
+    await setDoc(
+      doc(db,"blocks",currentUser.uid+"_"+targetUid),
+      {
+        blockerUid:currentUser.uid,
+        blockedUid:targetUid,
+        createdAt:serverTimestamp()
+      }
+    );
+
+    toast("User blocked.");
+    await loadDiscover();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not block user. Check Firestore rules.");
+  }
+};
+
+// SUPPORT TICKET
+window.submitSupportTicket=async function(){
+  if(!currentUser)return;
+
+  const message=el("supportMessage")?.value.trim()||"";
+
+  if(!message)return toast("Write your support message.");
+
+  try{
+    await addDoc(collection(db,"supportTickets"),{
+      uid:currentUser.uid,
+      email:currentUser.email,
+      message:message.slice(0,2000),
+      status:"open",
+      createdAt:serverTimestamp()
+    });
+
+    el("supportMessage").value="";
+    toast("Support request submitted.");
+
+  }catch(error){
+    console.error(error);
+    toast("Could not submit support request.");
+  }
+};
+
+// ===============================
+// PART 7 - COMMUNITY & ADMIN
+// ===============================
+
+// PROFILE VERIFICATION REQUEST
+window.requestVerification=async function(){
+  if(!currentUser)return;
+
+  try{
+    await setDoc(
+      doc(db,"verificationRequests",currentUser.uid),
+      {
+        uid:currentUser.uid,
+        email:currentUser.email,
+        status:"pending",
+        createdAt:serverTimestamp()
+      }
+    );
+
+    toast("Verification request submitted.");
+
+  }catch(error){
+    console.error(error);
+    toast("Could not submit verification request.");
+  }
+};
+
+// CREATE STORY
+window.createStory=async function(){
+  if(!currentUser)return;
+
+  const text=el("storyText")?.value.trim()||"";
+  if(!text)return toast("Write something for your story.");
+
+  try{
+    await addDoc(collection(db,"stories"),{
+      uid:currentUser.uid,
+      text:text.slice(0,500),
+      createdAt:serverTimestamp(),
+      expiresAt:Date.now()+24*60*60*1000
+    });
+
+    el("storyText").value="";
+    toast("Story published.");
+    await loadStories();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not publish story.");
+  }
+};
+
+// LOAD STORIES
+window.loadStories=async function(){
+  const container=el("storiesList");
+  if(!container)return;
+
+  try{
+    const snap=await getDocs(
+      query(collection(db,"stories"),limit(50))
+    );
+
+    const stories=snap.docs
+      .map(item=>({id:item.id,...item.data()}))
+      .filter(item=>!item.expiresAt||item.expiresAt>Date.now());
+
+    container.innerHTML=stories.length
+      ?stories.map(story=>`
+        <div class="feature-card">
+          <strong>${safeText(story.uid===currentUser?.uid?"Your Story":"THENNAL Member")}</strong>
+          <p>${safeText(story.text||"")}</p>
+        </div>
+      `).join("")
+      :"<p>No stories available.</p>";
+
+  }catch(error){
+    console.error(error);
+    container.innerHTML="<p>Could not load stories.</p>";
+  }
+};
+
+// CREATE COMMUNITY POST
+window.createCommunityPost=async function(){
+  if(!currentUser)return;
+
+  const text=el("communityPostText")?.value.trim()||"";
+  if(!text)return toast("Write your community post.");
+
+  try{
+    await addDoc(collection(db,"communities","malayali","posts"),{
+      authorUid:currentUser.uid,
+      text:text.slice(0,2000),
+      createdAt:serverTimestamp()
+    });
+
+    el("communityPostText").value="";
+    toast("Community post published.");
+    await loadCommunityPosts();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not publish post.");
+  }
+};
+
+// LOAD COMMUNITY POSTS
+window.loadCommunityPosts=async function(){
+  const container=el("communityPosts");
+  if(!container)return;
+
+  try{
+    const snap=await getDocs(
+      query(
+        collection(db,"communities","malayali","posts"),
+        limit(50)
+      )
+    );
+
+    container.innerHTML=snap.empty
+      ?"<p>No community posts yet.</p>"
+      :snap.docs.map(item=>{
+        const post=item.data();
+        return `
+          <div class="feature-card">
+            <strong>THENNAL Member</strong>
+            <p>${safeText(post.text||"")}</p>
+          </div>`;
+      }).join("");
+
+  }catch(error){
+    console.error(error);
+    container.innerHTML="<p>Could not load community posts.</p>";
+  }
+};
+
+// CREATE EVENT
+window.createEvent=async function(){
+  if(!currentUser)return;
+
+  const title=el("eventTitle")?.value.trim()||"";
+  const place=el("eventPlace")?.value.trim()||"";
+  const date=el("eventDate")?.value||"";
+  const description=el("eventDescription")?.value.trim()||"";
+
+  if(!title||!place||!date){
+    return toast("Enter event title, place and date.");
+  }
+
+  try{
+    await addDoc(collection(db,"events"),{
+      ownerUid:currentUser.uid,
+      title:title.slice(0,120),
+      place:place.slice(0,200),
+      date,
+      description:description.slice(0,1000),
+      createdAt:serverTimestamp()
+    });
+
+    toast("Event submitted.");
+    await loadEvents();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not create event.");
+  }
+};
+
+// LOAD EVENTS
+window.loadEvents=async function(){
+  const container=el("eventsList");
+  if(!container)return;
+
+  try{
+    const snap=await getDocs(
+      query(collection(db,"events"),limit(50))
+    );
+
+    container.innerHTML=snap.empty
+      ?"<p>No events available.</p>"
+      :snap.docs.map(item=>{
+        const event=item.data();
+        return `
+          <div class="feature-card">
+            <h3>${safeText(event.title||"Event")}</h3>
+            <p>${safeText(event.description||"")}</p>
+            <p>📍 ${safeText(event.place||"")}</p>
+            <p>📅 ${safeText(event.date||"")}</p>
+          </div>`;
+      }).join("");
+
+  }catch(error){
+    console.error(error);
+    container.innerHTML="<p>Could not load events.</p>";
+  }
+};
+
+// ADMIN DASHBOARD
+window.loadAdmin=async function(){
+  if(!currentUser||currentUser.email!==ADMIN_EMAIL)return;
+
+  const container=el("adminContent");
+  if(!container)return;
+
+  container.innerHTML="<p>Loading admin dashboard...</p>";
+
+  try{
+    const [usersSnap,likesSnap,matchesSnap,reportsSnap,verifySnap]=
+      await Promise.all([
+        getDocs(query(collection(db,"users"),limit(500))),
+        getDocs(query(collection(db,"likes"),limit(500))),
+        getDocs(query(collection(db,"matches"),limit(500))),
+        getDocs(query(collection(db,"reports"),limit(500))),
+        getDocs(query(collection(db,"verificationRequests"),limit(500)))
+      ]);
+
+    container.innerHTML=`
+      <div class="admin-stats">
+        <div class="feature-card">
+          <h3>Total Users</h3>
+          <strong>${usersSnap.size}</strong>
+        </div>
+        <div class="feature-card">
+          <h3>Likes</h3>
+          <strong>${likesSnap.size}</strong>
+        </div>
+        <div class="feature-card">
+          <h3>Matches</h3>
+          <strong>${matchesSnap.size}</strong>
+        </div>
+        <div class="feature-card">
+          <h3>Reports</h3>
+          <strong>${reportsSnap.size}</strong>
+        </div>
+        <div class="feature-card">
+          <h3>Verification Requests</h3>
+          <strong>${verifySnap.size}</strong>
+        </div>
+      </div>
+      <h3>Pending Verification</h3>
+      <div id="adminVerificationList"></div>
+      <h3>Recent Reports</h3>
+      <div id="adminReportsList"></div>
+    `;
+
+    const verifyContainer=el("adminVerificationList");
+
+    if(verifyContainer){
+      verifyContainer.innerHTML=verifySnap.empty
+        ?"<p>No verification requests.</p>"
+        :verifySnap.docs.map(item=>{
+          const request=item.data();
+          return `
+            <div class="feature-card">
+              <p>${safeText(request.email||request.uid||"User")}</p>
+              <p>Status: ${safeText(request.status||"pending")}</p>
+              <button onclick="reviewVerification('${safeText(item.id)}','approved')">
+                Approve
+              </button>
+              <button onclick="reviewVerification('${safeText(item.id)}','rejected')">
+                Reject
+              </button>
+            </div>`;
+        }).join("");
+    }
+
+    const reportsContainer=el("adminReportsList");
+
+    if(reportsContainer){
+      reportsContainer.innerHTML=reportsSnap.empty
+        ?"<p>No reports.</p>"
+        :reportsSnap.docs.map(item=>{
+          const report=item.data();
+          return `
+            <div class="feature-card">
+              <p>Reported user: ${safeText(report.reportedUid||"")}</p>
+              <p>Reason: ${safeText(report.reason||"")}</p>
+              <p>Status: ${safeText(report.status||"pending")}</p>
+            </div>`;
+        }).join("");
+    }
+
+  }catch(error){
+    console.error("Admin dashboard error:",error);
+    container.innerHTML=
+      "<p>Admin data unavailable. Check admin Firestore permissions.</p>";
+  }
+};
+
+// ADMIN APPROVE / REJECT VERIFICATION
+window.reviewVerification=async function(uid,status){
+  if(!currentUser||currentUser.email!==ADMIN_EMAIL)return;
+  if(!["approved","rejected"].includes(status))return;
+
+  try{
+    await updateDoc(doc(db,"verificationRequests",uid),{
+      status,
+      reviewedAt:serverTimestamp(),
+      reviewedBy:currentUser.email
+    });
+
+    await setDoc(doc(db,"users",uid),{
+      verificationStatus:status
+    },{merge:true});
+
+    await setDoc(doc(db,"publicProfiles",uid),{
+      verificationStatus:status
+    },{merge:true});
+
+    toast("Verification "+status+".");
+    await loadAdmin();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not update verification. Check Firestore rules.");
+  }
+};
+
+// ADMIN BLOCK USER
+window.adminBlockUser=async function(uid){
+  if(!currentUser||currentUser.email!==ADMIN_EMAIL)return;
+
+  try{
+    await setDoc(doc(db,"users",uid),{
+      accountStatus:"blocked"
+    },{merge:true});
+
+    await setDoc(doc(db,"publicProfiles",uid),{
+      accountStatus:"blocked"
+    },{merge:true});
+
+    toast("Account block update submitted.");
+    await loadAdmin();
+
+  }catch(error){
+    console.error(error);
+    toast("Could not block account. Check Firestore rules.");
+  }
+};
+
+// LOAD ALL COMMUNITY FEATURES
+window.loadCommunityFeatures=async function(){
+  await Promise.all([
+    loadStories(),
+    loadCommunityPosts(),
+    loadEvents()
+  ]);
+};
+
+// ===============================
+// PART 8 - ADVANCED FEATURES
+// ===============================
+
+// PERSONALITY TEST
+window.savePersonalityTest=async function(){
+  const answers={
+    social:el("personalitySocial")?.value||"",
+    lifestyle:el("personalityLifestyle")?.value||"",
+    relationship:el("personalityRelationship")?.value||"",
+    communication:el("personalityCommunication")?.value||""
+  };
+
+  if(Object.values(answers).some(value=>!value)){
+    return toast("Complete all personality questions.");
+  }
+
+  await savePrivateFeature("personality",answers);
+};
+
+// RELATIONSHIP GOALS
+window.saveRelationshipGoals=async function(){
+  const goal=el("relationshipGoal")?.value||"";
+  if(!goal)return toast("Choose your relationship goal.");
+
+  await savePrivateFeature("relationshipGoals",{goal});
+};
+
+// INTERESTS
+window.saveInterests=async function(){
+  const value=el("profileInterests")?.value||"";
+  const interests=value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,20);
+
+  if(!interests.length)return toast("Enter your interests.");
+
+  await savePrivateFeature("interests",{interests});
+};
+
+// PROFILE QUESTIONS
+window.saveProfileQuestion=async function(){
+  const question=el("profileQuestion")?.value.trim()||"";
+  const answer=el("profileAnswer")?.value.trim()||"";
+
+  if(!question||!answer)return toast("Enter question and answer.");
+
+  await savePrivateFeature("profileQuestions",{
+    question:question.slice(0,200),
+    answer:answer.slice(0,500)
+  });
+};
+
+// DAILY 5 RECOMMENDATIONS
+window.loadDailyFive=async function(){
+  const container=el("dailyFiveList");
+  if(!container)return;
+
+  try{
+    const snap=await getDocs(
+      query(collection(db,"publicProfiles"),limit(100))
+    );
+
+    const candidates=snap.docs
+      .filter(item=>item.id!==currentUser.uid)
+      .map(item=>({uid:item.id,...item.data()}))
+      .filter(item=>item.accountStatus!=="paused"&&item.accountStatus!=="blocked");
+
+    const today=new Date().toISOString().slice(0,10);
+    const seed=currentUser.uid+today;
+
+    candidates.sort((a,b)=>{
+      const hash=value=>{
+        let result=0;
+        for(let i=0;i<value.length;i++){
+          result=(result*31+value.charCodeAt(i))>>>0;
+        }
+        return result;
+      };
+      return hash(seed+a.uid)-hash(seed+b.uid);
+    });
+
+    const selected=candidates.slice(0,5);
+
+    container.innerHTML=selected.length
+      ?selected.map(profile=>profileCard(profile,profile.uid,true)).join("")
+      :"<p>No recommendations available.</p>";
+
+  }catch(error){
+    console.error(error);
+    container.innerHTML="<p>Could not load recommendations.</p>";
+  }
+};
+
+// SMART RECOMMENDATIONS
+window.loadSmartRecommendations=async function(){
+  const container=el("smartRecommendations");
+  if(!container)return;
+
+  try{
+    const snap=await getDocs(
+      query(collection(db,"publicProfiles"),limit(100))
+    );
+
+    const myInterests=(myProfile?.interests||[]).map(x=>String(x).toLowerCase());
+
+    const candidates=snap.docs
+      .filter(item=>item.id!==currentUser.uid)
+      .map(item=>({uid:item.id,...item.data()}))
+      .filter(item=>item.accountStatus!=="paused"&&item.accountStatus!=="blocked");
+
+    candidates.sort((a,b)=>{
+      const score=profile=>{
+        const interests=(profile.interests||[]).map(x=>String(x).toLowerCase());
+        return interests.filter(x=>myInterests.includes(x)).length;
+      };
+      return score(b)-score(a);
+    });
+
+    container.innerHTML=candidates.slice(0,10).map(profile=>
+      profileCard(profile,profile.uid,true)
+    ).join("")||"<p>No recommendations yet.</p>";
+
+  }catch(error){
+    console.error(error);
+    container.innerHTML="<p>Recommendations unavailable.</p>";
+  }
+};
+
+// SWIPE ACTIONS
+window.swipeProfile=async function(targetUid,direction){
+  if(!currentUser||!targetUid)return;
+
+  if(direction==="right"){
+    await sendLike(targetUid);
+  }else if(direction==="left"){
+    toast("Profile skipped.");
+  }
+};
+
+// SUPER LIKE
+window.superLike=async function(targetUid){
+  if(!currentUser||!targetUid)return;
+
+  try{
+    await addDoc(collection(db,"likes"),{
+      fromUid:currentUser.uid,
+      toUid:targetUid,
+      type:"super",
+      createdAt:serverTimestamp()
+    });
+
+    toast("Super Like sent ⭐");
+
+  }catch(error){
+    console.error(error);
+    toast("Could not send Super Like.");
+  }
+};
+
+// UNDO LAST SWIPE
+window.undoLastSwipe=function(){
+  toast("Undo is not available until swipe history is implemented.");
+};
+
+// COMPATIBILITY SCORE
+window.calculateCompatibility=function(profile){
+  const mine=(myProfile?.interests||[]).map(x=>String(x).toLowerCase());
+  const theirs=(profile?.interests||[]).map(x=>String(x).toLowerCase());
+
+  if(!mine.length||!theirs.length)return null;
+
+  const common=mine.filter(x=>theirs.includes(x)).length;
+  const total=new Set([...mine,...theirs]).size;
+
+  return total?Math.round(common/total*100):0;
+};
+
+// CHAT REACTIONS
+window.sendChatReaction=async function(reaction){
+  if(!currentUser||!activeChatId)return;
+
+  try{
+    await addDoc(
+      collection(db,"chats",activeChatId,"messages"),
+      {
+        senderUid:currentUser.uid,
+        text:reaction,
+        type:"reaction",
+        createdAt:serverTimestamp()
+      }
+    );
+  }catch(error){
+    console.error(error);
+    toast("Could not send reaction.");
+  }
+};
+
+// VOICE MESSAGE RECORDING
+let voiceRecorder=null;
+let voiceChunks=[];
+
+window.startVoiceMessage=async function(){
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+
+    voiceChunks=[];
+    voiceRecorder=new MediaRecorder(stream);
+
+    voiceRecorder.ondataavailable=event=>{
+      if(event.data.size)voiceChunks.push(event.data);
+    };
+
+    voiceRecorder.onstop=async()=>{
+      stream.getTracks().forEach(track=>track.stop());
+
+      const blob=new Blob(voiceChunks,{type:"audio/webm"});
+
+      if(blob.size>900000){
+        return toast("Voice message is too large.");
+      }
+
+      const reader=new FileReader();
+
+      reader.onload=async()=>{
+        try{
+          await addDoc(
+            collection(db,"chats",activeChatId,"messages"),
+            {
+              senderUid:currentUser.uid,
+              type:"voice",
+              audioData:reader.result,
+              createdAt:serverTimestamp()
+            }
+          );
+          toast("Voice message sent.");
+        }catch(error){
+          console.error(error);
+          toast("Could not save voice message.");
+        }
+      };
+
+      reader.readAsDataURL(blob);
+    };
+
+    voiceRecorder.start();
+    toast("Recording started.");
+
+  }catch(error){
+    console.error(error);
+    toast("Microphone permission required.");
+  }
+};
+
+window.stopVoiceMessage=function(){
+  if(voiceRecorder&&voiceRecorder.state!=="inactive"){
+    voiceRecorder.stop();
+    voiceRecorder=null;
+  }
+};
+
+// ACCESSIBILITY MODE
+window.toggleAccessibility=async function(enabled){
+  document.body.classList.toggle("large-text-mode",!!enabled);
+
+  await savePrivateFeature("accessibility",{
+    setting:"largeText",
+    value:!!enabled
+  });
+
+  toast(enabled?"Large text enabled.":"Large text disabled.");
+};
+
+// LOW DATA MODE
+window.toggleLowData=async function(enabled){
+  document.body.classList.toggle("low-data-mode",!!enabled);
+
+  await savePrivateFeature("accessibility",{
+    setting:"lowData",
+    value:!!enabled
+  });
+
+  toast(enabled?"Low data mode enabled.":"Low data mode disabled.");
+};
+
+// CHAT TRANSLATION PLACEHOLDER
+window.translateMessage=function(){
+  toast("Translation service needs an external translation API.");
+};
+
+// SMART NOTIFICATION PREFERENCE
+window.saveNotificationPreference=async function(enabled){
+  await savePrivateFeature("notifications",{
+    enabled:!!enabled
+  });
+
+  toast("Notification preference saved.");
+};
+
+// PRIVATE PHOTO ACCESS REQUEST
+window.requestPrivatePhotoAccess=async function(targetUid){
+  if(!currentUser||!targetUid)return;
+
+  try{
+    await addDoc(collection(db,"privatePhotoRequests"),{
+      requesterUid:currentUser.uid,
+      ownerUid:targetUid,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    toast("Private photo access request sent.");
+
+  }catch(error){
+    console.error(error);
+    toast("Could not send private photo request.");
+  }
+};
+
+// DATE PLANNER
+window.saveDatePlan=async function(){
+  const idea=el("datePlanIdea")?.value.trim()||"";
+  const place=el("datePlanPlace")?.value.trim()||"";
+
+  if(!idea||!place)return toast("Enter date idea and place.");
+
+  await savePrivateFeature("datePlanner",{
+    idea:idea.slice(0,300),
+    place:place.slice(0,200)
+  });
+};
+
+// VISITOR TRACKING
+window.recordProfileVisit=async function(ownerUid){
+  if(!currentUser||!ownerUid||ownerUid===currentUser.uid)return;
+
+  try{
+    await addDoc(
+      collection(db,"userPrivate",ownerUid,"visitors"),
+      {
+        visitorUid:currentUser.uid,
+        visitedAt:serverTimestamp()
+      }
+    );
+  }catch(error){
+    console.warn("Visitor record unavailable:",error);
+  }
+};
+
+// LOGIN HISTORY
+window.recordLoginHistory=async function(){
+  if(!currentUser)return;
+
+  try{
+    await addDoc(
+      collection(db,"userPrivate",currentUser.uid,"loginHistory"),
+      {
+        loginAt:serverTimestamp(),
+        userAgent:navigator.userAgent.slice(0,250)
+      }
+    );
+  }catch(error){
+    console.warn("Login history unavailable:",error);
+  }
+};
+
+// ADVANCED ADMIN ANALYTICS
+window.loadAdvancedAnalytics=async function(){
+  if(!currentUser||currentUser.email!==ADMIN_EMAIL)return;
+
+  const output=el("advancedAnalytics");
+  if(!output)return;
+
+  try{
+    const [users,matches,reports,events]=await Promise.all([
+      getDocs(query(collection(db,"users"),limit(500))),
+      getDocs(query(collection(db,"matches"),limit(500))),
+      getDocs(query(collection(db,"reports"),limit(500))),
+      getDocs(query(collection(db,"events"),limit(500)))
+    ]);
+
+    output.innerHTML=`
+      <div class="feature-card">Users: ${users.size}</div>
+      <div class="feature-card">Matches: ${matches.size}</div>
+      <div class="feature-card">Reports: ${reports.size}</div>
+      <div class="feature-card">Events: ${events.size}</div>
+    `;
+  }catch(error){
+    console.error(error);
+    output.textContent="Analytics unavailable.";
+  }
+};
+
+// ===============================
+// PART 9 - FINAL SETUP
+// ===============================
+
+// LOAD ALL FEATURE SECTIONS
+window.refreshAllFeatures=async function(){
+  if(!currentUser)return;
+
+  await Promise.allSettled([
+    loadFeatureData(),
+    loadCommunityFeatures(),
+    loadDailyFive(),
+    loadSmartRecommendations(),
+    loadAdvancedAnalytics()
+  ]);
+};
+
+// REFRESH BUTTON
+window.refreshApp=async function(){
+  if(!currentUser)return;
+
+  await loadMyProfile();
+  await loadDiscover();
+  await loadLikes();
+  await loadMatches();
+
+  toast("THENNAL refreshed.");
+};
+
+// PROFILE PHOTO INPUT
+document.addEventListener("DOMContentLoaded",()=>{
+  const photoInput=el("profilePhotos");
+
+  if(photoInput){
+    photoInput.addEventListener("change",handlePhotoSelection);
+  }
+
+  const chatInput=el("chatInput");
+
+  if(chatInput){
+    chatInput.addEventListener("keydown",event=>{
+      if(event.key==="Enter"&&!event.shiftKey){
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+  }
+
+  const storyButton=el("storiesPage");
+  if(storyButton){
+    storyButton.addEventListener("click",()=>{
+      loadStories();
+    });
+  }
 });
-window.saveProfile=async()=>{
- const uid=currentUid();if(!uid)return toast("Please log in again.");
- const name=$("pName").value.trim(),age=Number($("pAge").value),gender=$("pGender").value;
- if(name.length<2||age<18||age>100||!gender)return toast("Enter your name, age 18+ and gender");
- if(selectedPhotos.length<2||selectedPhotos.length>4)return toast("Please add 2 to 4 profile photos");
- if(selectedPhotos.join("").length>600000)return toast("Photos exceed the storage limit. Choose smaller photos.");
- try{
-  const data={uid,name,age,gender,country:$("pCountry").value.trim(),state:$("pState").value.trim(),city:$("pCity").value.trim(),bio:$("pBio").value.trim(),photoURLs:selectedPhotos,photoURL:selectedPhotos[0],status:"active",updatedAt:serverTimestamp()};
-  await setDoc(doc(db,"users",uid),{...data,email:auth.currentUser.email,createdAt:myProfile?.createdAt||serverTimestamp()},{merge:true});
-  await setDoc(doc(db,"publicProfiles",uid),data,{merge:true});
-  myProfile={...myProfile,...data};toast("Profile saved successfully ❤️");fillProfile();await loadDiscover();showPage("discover");
- }catch(e){toast("Profile save failed: "+e.message);}
-};
-window.requestVerification=async()=>{
- const uid=currentUid();if(!uid||!myProfile||photosOf(myProfile).length<2)return toast("Complete your profile first");
- try{
-  const data={uid,email:auth.currentUser.email,name:myProfile.name||"",note:$("verifyNote").value.trim(),status:"pending",createdAt:serverTimestamp()};
-  await setDoc(doc(db,"verificationRequests",uid),data);
-  await updateDoc(doc(db,"users",uid),{verificationStatus:"pending"});
-  await updateDoc(doc(db,"publicProfiles",uid),{verificationStatus:"pending"});
-  myProfile.verificationStatus="pending";$("verifyStatus").textContent="Verification: pending";toast("Verification request submitted");
- }catch(e){toast("Request failed: "+e.message);}
-};
-window.showPage=page=>{
- const uid=currentUid();if(!uid)return;
- if(page!=="profile"&&(!myProfile||photosOf(myProfile).length<2)){page="profile";toast("Complete your profile with at least 2 photos first.");}
- if(page==="admin"&&auth.currentUser.email!==ADMIN)return toast("Admin access only");
- if(!$(page+"Page"))return;
- currentPage=page;
- ["discover","likes","matches","chat","profile","admin"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));
- ["Discover","Likes","Matches","Profile","Admin"].forEach(p=>{const b=$("nav"+p);if(b)b.classList.toggle("active",p.toLowerCase()===page);});
- if(page==="admin")loadAdmin();
- if(page==="likes")loadFriendRequests();
-};
 
-/* DISCOVER: use document ID whenever a profile's uid field is absent. */
-window.loadDiscover=async()=>{
- const uid=currentUid();if(!uid||!myProfile||photosOf(myProfile).length<2)return;
- try{
-  const snap=await getDocs(query(collection(db,"publicProfiles"),where("status","==","active"),limit(100)));
-  let users=snap.docs.map(d=>normalizeProfile(d.data(),d.id)).filter(u=>u.uid&&u.uid!==uid&&Number(u.age)>=18&&photosOf(u).length>0);
-  const min=Math.max(18,Number($("minAge").value||18)),max=Math.max(18,Number($("maxAge").value||100));
-  const country=$("filterCountry").value.trim().toLowerCase(),city=$("filterCity").value.trim().toLowerCase();
-  users=users.filter(u=>Number(u.age)>=min&&Number(u.age)<=max);
-  if(country)users=users.filter(u=>(u.country||"").toLowerCase().includes(country));
-  if(city)users=users.filter(u=>(u.city||"").toLowerCase().includes(city));
-  const likes=await getDocs(query(collection(db,"likes"),where("fromUid","==",uid)));
-  const liked=new Set(likes.docs.map(d=>String(d.data()?.toUid||"")).filter(Boolean));
-  $("discoverList").innerHTML=users.length?users.map(u=>{
-   const pics=photosOf(u),id=esc(u.uid);
-   return `<div class="card"><div class="photo-grid">${pics.map(src=>`<img src="${esc(src)}" alt="Profile photo">`).join("")}</div>
-   <h2>${esc(u.name||"Member")}, ${esc(u.age||"")}</h2><p class="muted">${esc([u.city,u.state,u.country].filter(Boolean).join(", "))}</p><p>${esc(u.bio||"")}</p>
-   ${u.verificationStatus==="verified"?'<span class="pill">✓ Verified</span>':""}
-   <div class="row" style="margin-top:12px"><button class="secondary" onclick="viewPublicProfile('${id}')">View Profile</button><button ${liked.has(u.uid)?"disabled":""} onclick="likeUser('${id}')">${liked.has(u.uid)?"Liked ✓":"❤️ Like"}</button><button class="secondary" onclick="reportUser('${id}','${esc(u.name||"Member")}')">Report</button></div></div>`;
-  }).join(""):'<div class="card muted">No profiles found. Try changing your filters.</div>';
- }catch(e){toast("Discover error: "+e.message);}
-};
-window.likeUser=async targetUid=>{
- const uid=currentUid();if(!uid||!targetUid||targetUid===uid)return toast("Invalid profile.");
- if(!myProfile||photosOf(myProfile).length<2)return toast("Complete your profile first");
- try{
-  await setDoc(doc(db,"likes",uid+"_"+targetUid),{fromUid:uid,toUid:targetUid,createdAt:serverTimestamp()},{merge:true});
-  const reverse=await getDoc(doc(db,"likes",targetUid+"_"+uid));
-  if(reverse.exists()){
-   const ids=[uid,targetUid].sort(),matchId=ids[0]+"_"+ids[1];
-   await setDoc(doc(db,"matches",matchId),{user1:ids[0],user2:ids[1],createdAt:serverTimestamp()},{merge:true});
-   toast("It's a match! ❤️");await loadMatches();
-  }else toast("Like sent ❤️");
-  await Promise.allSettled([loadDiscover(),loadLikes()]);
- }catch(e){toast("Like failed: "+e.message);}
-};
-window.loadLikes=async()=>{
- const uid=currentUid();if(!uid)return;
- try{
-  const snap=await getDocs(query(collection(db,"likes"),where("toUid","==",uid)));
-  const list=[];
-  for(const d of snap.docs){
-   const fromUid=d.data()?.fromUid;if(typeof fromUid!=="string"||!fromUid||fromUid===uid)continue;
-   const p=await getDoc(doc(db,"publicProfiles",fromUid));
-   if(p.exists()){const user=normalizeProfile(p.data(),p.id);if(user.uid)list.push(user);}
-  }
-  $("likesList").innerHTML=list.length?list.map(u=>userRow(u,`<button onclick="likeUser('${esc(u.uid)}')">Like back</button>`)).join(""):'<p class="muted">No likes yet.</p>';
- }catch(e){toast("Could not load likes: "+e.message);}
-};
-function userRow(u,actions=""){
- const p=photosOf(u)[0]||"";
- return `<div class="userrow"><img class="small-photo" src="${esc(p)}" alt=""><div class="grow"><b>${esc(u.name||"Member")}</b><p class="muted">${esc([u.city,u.country].filter(Boolean).join(", "))}</p></div>${actions}</div>`;
-}
+// PHOTO VIEWER KEYBOARD CONTROLS
+document.addEventListener("keydown",event=>{
+  const modal=el("photoViewerModal");
 
-/* MATCHES: reject malformed match records before constructing Firestore paths. */
-window.loadMatches=async()=>{
- const uid=currentUid();if(!uid)return;
- try{
-  const [a,b]=await Promise.all([
-   getDocs(query(collection(db,"matches"),where("user1","==",uid))),
-   getDocs(query(collection(db,"matches"),where("user2","==",uid)))
-  ]);
-  const docs=[...a.docs,...b.docs],seen=new Set();allMatches=[];
-  for(const d of docs){
-   if(seen.has(d.id))continue;seen.add(d.id);
-   const m=d.data()||{},u1=typeof m.user1==="string"?m.user1:"",u2=typeof m.user2==="string"?m.user2:"";
-   if(!u1||!u2||u1===u2||!(u1===uid||u2===uid))continue;
-   const partnerUid=u1===uid?u2:u1;if(!partnerUid||partnerUid===uid)continue;
-   const p=await getDoc(doc(db,"publicProfiles",partnerUid));
-   if(!p.exists())continue;
-   const partner=normalizeProfile(p.data(),partnerUid);
-   if(!partner.uid)continue;
-   allMatches.push({id:d.id,partner});
-  }
-  $("matchesList").innerHTML=allMatches.length?allMatches.map(m=>userRow(m.partner,`
-   <button onclick="openChat('${esc(m.id)}','${esc(m.partner.uid)}','${esc(m.partner.name||"Member")}')">Chat</button>
-   <button class="secondary" onclick="reportUser('${esc(m.partner.uid)}','${esc(m.partner.name||"Member")}')">Report</button>`)).join(""):'<p class="muted">Your matches will appear here.</p>';
- }catch(e){toast("Could not load matches: "+e.message);}
-};
-window.openChat=(matchId,uid,name)=>{
- const meUid=currentUid();if(!meUid||!matchId||!uid||uid===meUid)return toast("Invalid match.");
- const match=allMatches.find(m=>m.id===matchId);
- if(!match||match.partner.uid!==uid)return toast("Match not found. Refresh Matches.");
- activeMatch=matchId;activePartner=uid;$("chatTitle").textContent="Chat with "+name;showPage("chat");
- if(chatUnsub)chatUnsub();
- const q=query(collection(db,"chats",matchId,"messages"),orderBy("createdAt","asc"),limit(200));
- chatUnsub=onSnapshot(q,snap=>{
-  $("messages").innerHTML=snap.docs.map(d=>{const m=d.data()||{};return `<div class="msg ${m.senderUid===meUid?"mine":""}">${esc(m.text||"")}</div>`;}).join("");
-  $("messages").scrollTop=$("messages").scrollHeight;
- },e=>toast("Chat error: "+e.message));
-};
-window.sendMessage=async()=>{
- const uid=currentUid(),text=$("chatInput").value.trim();
- if(!uid||!text||!activeMatch||!activePartner)return;
- if(text.length>1000)return toast("Message is too long");
- try{$("chatInput").value="";await addDoc(collection(db,"chats",activeMatch,"messages"),{senderUid:uid,text,createdAt:serverTimestamp()});}
- catch(e){toast("Message failed: "+e.message);}
-};
-window.closePublicProfile=()=>$("publicProfileModal").classList.add("hidden");
-window.viewPublicProfile=async uid=>{
- try{
-  const snap=await getDoc(doc(db,"publicProfiles",uid));if(!snap.exists())throw Error("Profile not found");
-  const p=normalizeProfile(snap.data(),uid),photos=photosOf(p);
-  const [matchA,matchB,outgoingSnap,incomingSnap,reviewsSnap]=await Promise.all([
-   getDocs(query(collection(db,"matches"),where("user1","==",currentUid()))),
-   getDocs(query(collection(db,"matches"),where("user2","==",currentUid()))),
-   getDocs(query(collection(db,"friendRequests"),where("fromUid","==",currentUid()),where("toUid","==",uid),limit(1))),
-   getDocs(query(collection(db,"friendRequests"),where("fromUid","==",uid),where("toUid","==",currentUid()),limit(1))),
-   getDocs(query(collection(db,"reviews"),where("targetUid","==",uid),limit(50)))
-  ]);
-  const matched=[...matchA.docs,...matchB.docs].some(d=>{const m=d.data();return (m.user1===currentUid()&&m.user2===uid)||(m.user2===currentUid()&&m.user1===uid)});
-  const req=outgoingSnap.empty?null:outgoingSnap.docs[0].data();
-  const incoming=incomingSnap.empty?null:incomingSnap.docs[0];
-  const incomingId=incoming?incoming.id:(uid+"_"+currentUid());
-  const reviews=reviewsSnap.docs.map(d=>d.data());
-  const avg=reviews.length?(reviews.reduce((a,r)=>a+Number(r.rating||0),0)/reviews.length).toFixed(1):"—";
-  const chatAction=matched?`<button onclick="closePublicProfile();openChatFromProfile('${esc(uid)}','${esc(p.name||"Member")}')">💬 Chat</button>`:`<button class="secondary" onclick="toast('Chat തുറക്കാൻ പരസ്പരം Like ചെയ്ത് Match ആകണം.')">💬 Chat (Match required)</button>`;
-  let friendAction=`<button onclick="sendFriendRequest('${esc(uid)}')">➕ Add Friend</button>`;
-  if(req?.status==="pending")friendAction='<button class="secondary" disabled>Request Sent</button>';
-  if(req?.status==="accepted")friendAction='<button class="success" disabled>✓ Friends</button>';
-  if(incoming&&incoming.data().status==="pending")friendAction=`<button class="success" onclick="respondFriendRequest('${esc(incomingId)}','accepted')">Accept Friend</button><button class="danger" onclick="respondFriendRequest('${esc(incomingId)}','rejected')">Decline</button>`;
-  $("publicProfileContent").innerHTML=`<h2>${esc(p.name||"THENNAL Member")}${p.age?`, ${esc(p.age)}`:""}</h2><p class="muted">${esc([p.city,p.state,p.country].filter(Boolean).join(", "))}</p><div class="photo-grid">${photos.map(x=>`<img src="${esc(x)}" alt="Profile photo">`).join("")}</div><p>${esc(p.bio||"")}</p><div class="row">${chatAction}${friendAction}<button class="secondary" onclick="writeReview('${esc(uid)}','${esc(p.name||"Member")}')">⭐ Review</button></div><hr><h3>⭐ Reviews (${reviews.length}) · Average ${avg}/5</h3>${reviews.length?reviews.map(r=>`<div class="card"><b>${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||1)))}</b><p>${esc(r.text||"")}</p><p class="muted">${esc(r.reviewerName||"THENNAL Member")}</p></div>`).join(""):'<p class="muted">No reviews yet.</p>'}<button class="secondary" onclick="reportUser('${esc(uid)}','${esc(p.name||"Member")}')">Report Profile</button>`;
-  $("publicProfileModal").classList.remove("hidden");
- }catch(e){toast("Could not open profile: "+e.message);}
-};
-window.openChatFromProfile=async(uid,name)=>{
- const [a,b]=await Promise.all([getDocs(query(collection(db,"matches"),where("user1","==",currentUid()))),getDocs(query(collection(db,"matches"),where("user2","==",currentUid())))]);
- const d=[...a.docs,...b.docs].find(x=>{const m=x.data();return (m.user1===currentUid()&&m.user2===uid)||(m.user2===currentUid()&&m.user1===uid)});
- if(!d)return toast("A mutual Match is required before chatting.");
- await loadMatches();window.openChat(d.id,uid,name);
-};
-window.sendFriendRequest=async targetUid=>{
- const uid=currentUid();if(!uid||uid===targetUid)return;
- try{await setDoc(doc(db,"friendRequests",uid+"_"+targetUid),{fromUid:uid,toUid:targetUid,status:"pending",createdAt:serverTimestamp()});toast("Friend request sent!");viewPublicProfile(targetUid);}
- catch(e){toast("Friend request failed: "+e.message);}
-};
-window.respondFriendRequest=async(id,status)=>{
- try{await updateDoc(doc(db,"friendRequests",id),{status,updatedAt:serverTimestamp()});toast(status==="accepted"?"Friend request accepted":"Request declined");loadFriendRequests();}
- catch(e){toast("Could not update request: "+e.message);}
-};
-window.loadFriendRequests=async()=>{
- const area=$("friendRequestsList");if(!area||!currentUid())return;
- try{
-  const snap=await getDocs(query(collection(db,"friendRequests"),where("toUid","==",currentUid()),where("status","==","pending")));
-  const items=[];
-  for(const d of snap.docs){const x=d.data(),u=await getDoc(doc(db,"publicProfiles",x.fromUid));if(u.exists()){const p=normalizeProfile(u.data(),x.fromUid);items.push(`<div class="userrow"><img class="small-photo" src="${esc(photosOf(p)[0]||"")}"><div class="grow"><b>${esc(p.name||"Member")}</b><p class="muted">Wants to be your friend</p></div><button class="success" onclick="respondFriendRequest('${esc(d.id)}','accepted')">Accept</button><button class="danger" onclick="respondFriendRequest('${esc(d.id)}','rejected')">Decline</button></div>`);}}
-  area.innerHTML=items.join("")||'<p class="muted">No pending friend requests.</p>';
- }catch(e){area.textContent="Friend requests error: "+e.message;}
-};
-window.writeReview=async(targetUid,targetName)=>{
- const rating=Number(prompt("Give a rating from 1 to 5:"));if(!Number.isInteger(rating)||rating<1||rating>5)return toast("Rating must be 1 to 5.");
- const text=(prompt("Write a short review (optional):")||"").trim().slice(0,500);
- try{const uid=currentUid();await setDoc(doc(db,"reviews",uid+"_"+targetUid),{reviewerUid:uid,targetUid,rating,text,reviewerName:myProfile?.name||"THENNAL Member",createdAt:serverTimestamp()});toast("Review submitted");viewPublicProfile(targetUid);}
- catch(e){toast("Review failed: "+e.message);}
-};
+  if(!modal||modal.classList.contains("hidden"))return;
 
-window.reportUser=async(uid,name)=>{
- const reporter=currentUid();if(!reporter||!uid||uid===reporter)return toast("Invalid report target.");
- const reason=prompt("Why are you reporting this profile?");if(!reason)return;
- const details=prompt("Additional details (optional)")||"";
- try{await addDoc(collection(db,"reports"),{reporterUid:reporter,targetUid:uid,targetName:name,reason:reason.slice(0,100),details:details.slice(0,1000),status:"open",createdAt:serverTimestamp()});toast("Report submitted. Thank you.");}
- catch(e){toast("Report failed: "+e.message);}
-};
+  if(event.key==="ArrowRight")nextPhoto();
+  if(event.key==="ArrowLeft")previousPhoto();
+  if(event.key==="Escape")closePhotoViewer();
+});
 
-/* ADMIN */
-window.loadAdmin=async()=>{
- if(auth.currentUser?.email!==ADMIN)return toast("Admin access only");
- try{
-  const [us,ms,rs,vs]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"matches")),getDocs(query(collection(db,"reports"),orderBy("createdAt","desc"),limit(100))),getDocs(collection(db,"verificationRequests"))]);
-  allUsers=us.docs.map(d=>normalizeProfile(d.data(),d.id));allMatches=ms.docs.map(d=>({id:d.id,...d.data()}));
-  allReports=rs.docs.map(d=>({id:d.id,...d.data()}));allVerifications=vs.docs.map(d=>({id:d.id,...d.data()}));
-  $("statUsers").textContent=allUsers.length;$("statActive").textContent=allUsers.filter(u=>u.status==="active").length;
-  $("statBlocked").textContent=allUsers.filter(u=>u.status==="blocked").length;$("statMatches").textContent=allMatches.length;
-  $("statReports").textContent=allReports.filter(r=>r.status==="open").length;$("statVerify").textContent=allVerifications.filter(v=>v.status==="pending").length;
-  renderAdminUsers();renderAdminReports();renderAdminVerifications();renderAdminMatches();
- }catch(e){toast("Admin dashboard error: "+e.message);}
-};
-window.renderAdminUsers=()=>{
- const term=($("adminSearch").value||"").toLowerCase();
- const users=allUsers.filter(u=>[u.name,u.email,u.city,u.country,u.uid].join(" ").toLowerCase().includes(term));
- $("adminUsers").innerHTML=users.map(u=>`<div class="userrow"><div class="grow"><b>${esc(u.name||"Unnamed user")}</b><p class="muted">${esc(u.email||u.uid)} · ${esc(u.status||"unknown")}</p></div><button class="${u.status==="blocked"?"success":"danger"}" onclick="toggleBlock('${esc(u.uid)}','${u.status==="blocked"?"active":"blocked"}')">${u.status==="blocked"?"Unblock":"Block"}</button></div>`).join("")||'<p class="muted">No users found.</p>';
-};
-window.toggleBlock=async(uid,status)=>{
- if(auth.currentUser?.email!==ADMIN||!uid)return;
- if(!confirm(status==="blocked"?"Block this user?":"Unblock this user?"))return;
- try{const batch=writeBatch(db);batch.update(doc(db,"users",uid),{status});batch.update(doc(db,"publicProfiles",uid),{status});await batch.commit();toast("User status updated");loadAdmin();}
- catch(e){toast("Update failed: "+e.message);}
-};
-function renderAdminVerifications(){
- $("adminVerifications").innerHTML=allVerifications.length?allVerifications.map(v=>`<div class="card"><b>${esc(v.name||v.uid)}</b><p class="muted">${esc(v.email||"")}</p><p>${esc(v.note||"No note")}</p><span class="pill">${esc(v.status||"pending")}</span>${v.status==="pending"?`<div class="row" style="margin-top:10px"><button class="success" onclick="reviewVerification('${esc(v.uid)}','verified')">Approve</button><button class="danger" onclick="reviewVerification('${esc(v.uid)}','rejected')">Reject</button></div>`:""}</div>`).join(""):'<p class="muted">No verification requests.</p>';
-}
-window.reviewVerification=async(uid,status)=>{
- if(auth.currentUser?.email!==ADMIN||!uid)return;
- try{const batch=writeBatch(db);batch.update(doc(db,"verificationRequests",uid),{status,reviewedAt:serverTimestamp()});batch.update(doc(db,"users",uid),{verificationStatus:status});batch.update(doc(db,"publicProfiles",uid),{verificationStatus:status});await batch.commit();toast("Verification updated");loadAdmin();}
- catch(e){toast("Verification update failed: "+e.message);}
-};
-function renderAdminReports(){
- $("adminReports").innerHTML=allReports.length?allReports.map(r=>`<div class="card"><b>${esc(r.targetName||r.targetUid)}</b><p class="muted">Reason: ${esc(r.reason)} · Status: ${esc(r.status)}</p><p>${esc(r.details||"")}</p><p class="muted">Reporter: ${esc(r.reporterUid)}</p>${r.status!=="resolved"?`<div class="row"><button class="success" onclick="updateReport('${esc(r.id)}','resolved')">Resolve</button><button class="secondary" onclick="updateReport('${esc(r.id)}','reviewed')">Mark reviewed</button><button class="danger" onclick="toggleBlock('${esc(r.targetUid)}','blocked')">Block user</button></div>`:""}</div>`).join(""):'<p class="muted">No reports submitted.</p>';
-}
-window.updateReport=async(id,status)=>{
- if(auth.currentUser?.email!==ADMIN)return;
- try{await updateDoc(doc(db,"reports",id),{status,resolvedAt:serverTimestamp()});toast("Report updated");loadAdmin();}
- catch(e){toast("Could not update report: "+e.message);}
-};
-function renderAdminMatches(){
- $("adminMatches").innerHTML=allMatches.slice(0,100).map(m=>`<div class="userrow"><div class="grow"><b>${esc(m.user1||"")}</b><p class="muted">matched with ${esc(m.user2||"")}</p></div></div>`).join("")||'<p class="muted">No matches yet.</p>';
-}
+// INITIAL APP STATE
+if(el("authPage"))el("authPage").classList.remove("hidden");
+if(el("appPage"))el("appPage").classList.add("hidden");
+if(el("bottomNav"))el("bottomNav").classList.add("hidden");
 
-/* WEBRTC */
-const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
-async function getMedia(type){return navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"});}
-function showCall(status){$("callScreen").style.display="block";$("callStatus").textContent=status;}
-async function createPeer(){
- pc=new RTCPeerConnection(rtcConfig);
- pc.ontrack=e=>{$("remoteVideo").srcObject=e.streams[0];};
- pc.onconnectionstatechange=()=>{if(pc)$("callStatus").textContent=pc.connectionState==="connected"?"Connected":"Call: "+pc.connectionState;};
- pc.onicecandidate=async e=>{
-  if(!e.candidate||!currentCallId)return;
-  const sub=callRole==="caller"?"callerCandidates":"calleeCandidates";
-  try{await addDoc(collection(db,"calls",currentCallId,sub),{ownerUid:currentUid(),candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex});}catch(err){console.warn(err);}
- };
- if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
-}
-function listenCandidates(sub){
- const uid=currentUid();if(!uid||!currentCallId)return;
- const unsub=onSnapshot(collection(db,"calls",currentCallId,sub),snap=>{
-  snap.docChanges().forEach(async change=>{
-   if(change.type!=="added"||!pc)return;const c=change.doc.data()||{};if(c.ownerUid===uid)return;
-   try{await pc.addIceCandidate(new RTCIceCandidate({candidate:c.candidate,sdpMid:c.sdpMid,sdpMLineIndex:c.sdpMLineIndex}));}catch(e){console.warn(e);}
-  });
- });callUnsubs.push(unsub);
-}
-window.startCall=async type=>{
- if(!activeMatch||!activePartner)return toast("Open a match first");
- if(!navigator.mediaDevices?.getUserMedia)return toast("Calls require HTTPS and browser permission");
- try{
-  currentCallType=type;callRole="caller";localStream=await getMedia(type);
-  $("localVideo").srcObject=localStream;$("remoteVideo").srcObject=null;$("callHeading").textContent=type==="video"?"Video call":"Audio call";
-  $("acceptCallBtn").classList.add("hidden");$("rejectCallBtn").classList.add("hidden");showCall("Calling...");
-  const ref=await addDoc(collection(db,"calls"),{callerUid:currentUid(),calleeUid:activePartner,matchId:activeMatch,type,status:"creating",createdAt:serverTimestamp()});
-  currentCallId=ref.id;await createPeer();const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-  await updateDoc(doc(db,"calls",currentCallId),{offer:{type:offer.type,sdp:offer.sdp},status:"ringing"});listenCandidates("calleeCandidates");
-  const unsub=onSnapshot(doc(db,"calls",currentCallId),async snap=>{
-   if(!snap.exists())return;const d=snap.data();
-   if(d.status==="accepted"&&d.answer&&pc?.signalingState==="have-local-offer"){await pc.setRemoteDescription(new RTCSessionDescription(d.answer));$("callStatus").textContent="Connected";}
-   if(["rejected","ended"].includes(d.status)){toast("Call "+d.status);cleanupCall();}
-  });callUnsubs.push(unsub);
- }catch(e){toast("Could not start call: "+e.message);cleanupCall();}
-};
-function listenIncoming(){
- const uid=currentUid();if(!uid)return;if(incomingUnsub)incomingUnsub();
- incomingUnsub=onSnapshot(query(collection(db,"calls"),where("calleeUid","==",uid),where("status","==","ringing")),snap=>{
-  snap.docChanges().forEach(change=>{
-   if(change.type!=="added"||currentCallId)return;
-   const d=change.doc.data()||{};if(!d.callerUid||!d.matchId||!d.offer)return;
-   pendingOffer={id:change.doc.id,data:d};currentCallType=d.type||"audio";callRole="callee";
-   $("callHeading").textContent=currentCallType==="video"?"Incoming video call":"Incoming audio call";
-   $("acceptCallBtn").classList.remove("hidden");$("rejectCallBtn").classList.remove("hidden");showCall("Incoming call...");
-  });
- },e=>console.warn(e));
-}
-window.acceptCall=async()=>{
- if(!pendingOffer)return;
- try{
-  currentCallId=pendingOffer.id;localStream=await getMedia(currentCallType);$("localVideo").srcObject=localStream;$("remoteVideo").srcObject=null;
-  await createPeer();await pc.setRemoteDescription(new RTCSessionDescription(pendingOffer.data.offer));
-  const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
-  await updateDoc(doc(db,"calls",currentCallId),{answer:{type:answer.type,sdp:answer.sdp},status:"accepted",answeredAt:serverTimestamp()});
-  listenCandidates("callerCandidates");$("acceptCallBtn").classList.add("hidden");$("rejectCallBtn").classList.add("hidden");$("callStatus").textContent="Connected";pendingOffer=null;
-  const unsub=onSnapshot(doc(db,"calls",currentCallId),snap=>{if(snap.exists()&&snap.data().status==="ended"){toast("Call ended");cleanupCall();}});callUnsubs.push(unsub);
- }catch(e){toast("Could not accept call: "+e.message);cleanupCall();}
-};
-window.rejectCall=async()=>{
- if(!pendingOffer)return;try{await updateDoc(doc(db,"calls",pendingOffer.id),{status:"rejected"});}catch(e){}
- pendingOffer=null;cleanupCall();
-};
-window.endCall=async()=>{
- try{if(currentCallId)await updateDoc(doc(db,"calls",currentCallId),{status:"ended",endedAt:serverTimestamp()});}catch(e){}
- cleanupCall();
-};
-function cleanupCall(){
- callUnsubs.forEach(f=>f());callUnsubs=[];
- if(pc){pc.close();pc=null;}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}
- $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("callScreen").style.display="none";
- $("acceptCallBtn").classList.add("hidden");$("rejectCallBtn").classList.add("hidden");
- currentCallId=null;pendingOffer=null;
-}
-window.addEventListener("beforeunload",()=>{clearListeners();cleanupCall();});
-showAuth("login");
-</script>
-</body>
- </html>
+console.log("THENNAL ❤️ Connect Hearts initialized.");
