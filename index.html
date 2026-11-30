@@ -14,7 +14,7 @@ button,input,select,textarea{font:inherit}
 button{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(110deg,var(--pink),var(--purple));color:white;font-weight:bold;cursor:pointer}
 button.secondary{background:#38254a}button.danger{background:#9e263c}button.success{background:#147a50}
 button:disabled{opacity:.5;cursor:not-allowed}
-body.accessible{font-size:19px}body.accessible button,body.accessible input,body.accessible textarea,body.accessible select{font-size:18px}body.low-data img{image-rendering:auto}#splash{position:fixed;inset:0;z-index:60;background:radial-gradient(circle,#3b164d,#100719 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:splashOut .8s ease 3.9s forwards;pointer-events:none}.splash-logo{font-size:clamp(38px,9vw,68px);font-weight:900;color:#ff3d9a;letter-spacing:2px;animation:logoIn 1.5s ease both;text-shadow:0 0 30px #ff3d9a88}.splash-powered{margin-top:24px;letter-spacing:5px;font-size:12px;color:#e8d9ef;animation:logoIn 1s ease 1.7s both}.splash-rd{font-size:42px;font-weight:900;color:#fff;text-shadow:0 0 10px #fff,0 0 25px #a855f7,0 0 45px #ff3d9a;animation:glow 1s ease-in-out 2s infinite alternate}@keyframes logoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}@keyframes glow{to{filter:brightness(1.8);transform:scale(1.08)}}@keyframes splashOut{to{opacity:0;visibility:hidden}}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.feature-tile{background:#291a38;border:1px solid #49345e;border-radius:12px;padding:12px}.feature-tile h3{margin:0 0 7px;color:#ff9bc9;font-size:15px}.feature-tile p{font-size:12px;color:#b9a9c8;margin:0 0 9px}
+body.large-text-mode{font-size:19px}body.large-text-mode button,body.large-text-mode input,body.large-text-mode textarea,body.large-text-mode select{font-size:18px}body.low-data-mode img{image-rendering:auto}#splash{position:fixed;inset:0;z-index:60;background:radial-gradient(circle,#3b164d,#100719 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:splashOut .8s ease 3.9s forwards;pointer-events:none}.splash-logo{font-size:clamp(38px,9vw,68px);font-weight:900;color:#ff3d9a;letter-spacing:2px;animation:logoIn 1.5s ease both;text-shadow:0 0 30px #ff3d9a88}.splash-powered{margin-top:24px;letter-spacing:5px;font-size:12px;color:#e8d9ef;animation:logoIn 1s ease 1.7s both}.splash-rd{font-size:42px;font-weight:900;color:#fff;text-shadow:0 0 10px #fff,0 0 25px #a855f7,0 0 45px #ff3d9a;animation:glow 1s ease-in-out 2s infinite alternate}@keyframes logoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}@keyframes glow{to{filter:brightness(1.8);transform:scale(1.08)}}@keyframes splashOut{to{opacity:0;visibility:hidden}}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.feature-tile{background:#291a38;border:1px solid #49345e;border-radius:12px;padding:12px}.feature-tile h3{margin:0 0 7px;color:#ff9bc9;font-size:15px}.feature-tile p{font-size:12px;color:#b9a9c8;margin:0 0 9px}
 input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#120c1b;color:white;border:1px solid #49345e;border-radius:10px}
 textarea{min-height:80px;resize:vertical}label{font-size:13px;color:var(--muted)}
 header{position:sticky;top:0;z-index:5;background:#160d20;border-bottom:1px solid #39264a;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
@@ -38,7 +38,7 @@ nav button.active{color:var(--pink);background:#2a1738}
 .msg{max-width:82%;padding:10px 12px;border-radius:13px;margin:8px 0;background:#382448;overflow-wrap:anywhere}
 .msg.mine{margin-left:auto;background:#803a8e}
 .modal{position:fixed;inset:0;z-index:25;background:#08040ddd;overflow:auto;padding:18px}.modal-card{max-width:620px;margin:20px auto;background:var(--panel);border:1px solid #49345e;border-radius:18px;padding:16px}
-#callScreen{position:fixed;inset:0;background:#100719;z-index:30;padding:18px;display:none;text-align:center}
+#callScreen{position:fixed;inset:0;background:#100719;z-index:30;padding:18px;display:none;text-align:center}#callScreen:not(.hidden){display:block}
 video{width:100%;max-height:38vh;background:#241532;border-radius:15px;object-fit:cover}
 .stat{background:#291a38;border-radius:12px;padding:13px;flex:1;min-width:100px}
 .stat b{font-size:23px;color:var(--pink);display:block}
@@ -49,7 +49,7 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
 .checkline{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:#e8d9ef;font-size:13px;line-height:1.5}
 .checkline input{width:18px;height:18px;flex:0 0 18px;margin:1px 0}
 .photo-preview{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.photo-preview img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+.photo-preview img{width:100%;height:130px;object-fit:cover;border-radius:10px}.profile-card,.match-card,.feature-card{background:#291a38;border:1px solid #49345e;border-radius:14px;padding:12px;margin:10px 0}.profile-card-photo{width:100%;height:260px;object-fit:cover;border-radius:12px}.profile-card-info p{color:var(--muted);font-size:13px}.profile-card-actions{display:flex;gap:8px;flex-wrap:wrap}.match-card{display:flex;gap:12px;align-items:center}.match-card img{width:72px;height:72px;object-fit:cover;border-radius:12px}.public-profile-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.public-profile-photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -104,6 +104,7 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
    </div>
    <button class="secondary" onclick="loadDiscover()">Apply filters</button>
   </div>
+  <div class="row" style="margin:10px 0"><button class="secondary" onclick="undoLastSwipe()">↶ Undo last swipe</button></div>
   <div id="discoverList"></div>
  </section>
 
@@ -146,7 +147,7 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
    <label>City</label><input id="pCity">
    <label>About me</label><textarea id="pBio" maxlength="500"></textarea>
    <label>Profile photos (2–4 photos)</label>
-   <input id="photoFiles" type="file" accept="image/*" multiple onchange="previewPhotos(event)">
+   <input id="photoFiles" type="file" accept="image/*" multiple onchange="handlePhotoSelection(event)">
    <div id="photoPreview" class="photo-preview"></div>
    <button style="width:100%" onclick="saveProfile()">Save profile</button>
    <hr>
@@ -295,6 +296,7 @@ let activeChatUser = null;
 let chatUnsubscribe = null;
 let selectedPhotos = [];
 let discoverProfiles = [];
+let lastSwipeRecord = null;
 let adminProfiles = [];
 let viewerPhotos = [];
 let viewerIndex = 0;
@@ -376,25 +378,7 @@ window.login=async function(){
     toast(error.message);
   }
 };
- // LOGIN & REGISTER BUTTON CONNECTION
-document.addEventListener("DOMContentLoaded",()=>{
-  const loginButton=document.querySelector(
-    'button[onclick="login()"]'
-  );
-
-  const registerButton=document.querySelector(
-    'button[onclick="register()"]'
-  );
-
-  if(loginButton){
-    loginButton.onclick=()=>window.login();
-  }
-
-  if(registerButton){
-    registerButton.onclick=()=>window.register();
-  }
-});
-
+ // Inline handlers are used; module executes after HTML parsing.
 window.resendVerification=async function(){
   try{
     const email=el("loginEmail").value.trim().toLowerCase();
@@ -453,7 +437,7 @@ window.showPage=function(page){
     if(nav)nav.classList.toggle("active",name===page);
   });
   if(page==="discover")loadDiscover();
-  if(page==="likes")loadLikes();
+  if(page==="likes"){loadLikes();loadFriendRequests();}
   if(page==="matches")loadMatches();
   if(page==="features")loadFeatureData();
   if(page==="admin"&&currentUser?.email===ADMIN_EMAIL)loadAdmin();
@@ -479,7 +463,7 @@ function profileCard(profile,uid,showLike=true){
         <p>${safeText(profile.bio||"")}</p>
         <div class="profile-card-actions">
           <button onclick="viewPublicProfile('${safeText(uid)}')">View Profile</button>
-          ${showLike?`<button onclick="sendLike('${safeText(uid)}')">❤️ Like</button>`:""}
+          ${showLike?`<button onclick="swipeProfile('${safeText(uid)}','right')">❤️ Like</button><button class="secondary" onclick="swipeProfile('${safeText(uid)}','left')">Skip</button>`:""}
         </div>
       </div>
     </div>`;
@@ -508,22 +492,14 @@ window.loadMyProfile=async function(){
       };
     }
 
-    const fields={
-      profileName:myProfile.name,
-      profileAge:myProfile.age,
-      profileGender:myProfile.gender,
-      profileCountry:myProfile.country,
-      profileState:myProfile.state,
-      profileCity:myProfile.city,
-      profileBio:myProfile.bio
-    };
+    const fields={pName:myProfile.name,pAge:myProfile.age,pGender:myProfile.gender,pCountry:myProfile.country,pState:myProfile.state,pCity:myProfile.city,pBio:myProfile.bio};
 
     Object.entries(fields).forEach(([id,value])=>{
       const field=el(id);
       if(field&&value!==undefined&&value!==null)field.value=value;
     });
 
-    const preview=el("profilePhotoPreview");
+    const preview=el("photoPreview");
     if(preview){
       preview.innerHTML=photoList(myProfile).map((url,index)=>`
         <img src="${safeText(url)}"
@@ -557,8 +533,12 @@ window.loadDiscover=async function(){
 
     discoverProfiles=[];
 
+    // Exclude profiles already swiped by this user; history remains private.
+    const historySnap=await getDocs(collection(db,"userPrivate",currentUser.uid,"swipeHistory"));
+    const swipedUids=new Set(historySnap.docs.map(d=>d.id));
+
     snap.forEach(item=>{
-      if(item.id!==currentUser.uid){
+      if(item.id!==currentUser.uid&&!swipedUids.has(item.id)){
         const data=item.data();
         if(data.accountStatus!=="paused"&&data.isBlocked!==true){
           discoverProfiles.push({uid:item.id,...data});
@@ -566,14 +546,13 @@ window.loadDiscover=async function(){
       }
     });
 
-    if(!discoverProfiles.length){
-      container.innerHTML="<p>No profiles available right now.</p>";
-      return;
-    }
-
-    container.innerHTML=discoverProfiles.map(profile=>
-      profileCard(profile,profile.uid,true)
-    ).join("");
+    const min=Math.max(18,Number(el("minAge")?.value||18));
+    const max=Math.max(min,Number(el("maxAge")?.value||100));
+    const country=(el("filterCountry")?.value||"").trim().toLowerCase();
+    const city=(el("filterCity")?.value||"").trim().toLowerCase();
+    discoverProfiles=discoverProfiles.filter(p=>Number(p.age)>=min&&Number(p.age)<=max&&(!country||String(p.country||"").toLowerCase().includes(country))&&(!city||String(p.city||"").toLowerCase().includes(city)));
+    if(!discoverProfiles.length){container.innerHTML="<p>No profiles match these filters.</p>";return;}
+    container.innerHTML=discoverProfiles.map(profile=>profileCard(profile,profile.uid,true)).join("");
 
   }catch(error){
     console.error("Discover error:",error);
@@ -666,6 +645,20 @@ window.loadLikes=async function(){
   }
 };
 
+// FRIEND REQUESTS RECEIVED
+window.loadFriendRequests=async function(){
+ if(!currentUser)return;const box=el("friendRequestsList");if(!box)return;
+ try{const snap=await getDocs(query(collection(db,"friendRequests"),where("toUid","==",currentUser.uid),limit(50)));
+ if(snap.empty){box.innerHTML="<p>No friend requests.</p>";return;}
+ box.innerHTML=snap.docs.map(d=>{const r=d.data();return `<div class="feature-card"><p>Request from ${safeText(r.fromUid||"Member")}</p><button onclick="respondFriendRequest('${safeText(d.id)}','accepted')">Accept</button> <button class="secondary" onclick="respondFriendRequest('${safeText(d.id)}','rejected')">Decline</button></div>`}).join("");
+ }catch(e){console.error(e);box.textContent="Friend requests unavailable.";}
+};
+window.respondFriendRequest=async function(id,status){
+ if(!currentUser||!["accepted","rejected"].includes(status))return;
+ try{const ref=doc(db,"friendRequests",id);const snap=await getDoc(ref);if(!snap.exists()||snap.data().toUid!==currentUser.uid)return toast("Request unavailable.");await updateDoc(ref,{status,respondedAt:serverTimestamp()});toast("Friend request "+status+".");await loadFriendRequests();}
+ catch(e){console.error(e);toast("Could not update request.");}
+};
+
 // MATCHES
 window.loadMatches=async function(){
   if(!currentUser)return;
@@ -733,6 +726,7 @@ window.viewPublicProfile=async function(uid){
     if(!snap.exists())return toast("Profile not found.");
 
     const profile=snap.data();
+    recordProfileVisit(uid);
     const modal=el("publicProfileModal");
     const content=el("publicProfileContent");
 
@@ -778,13 +772,13 @@ window.saveProfile=async function(){
   if(!currentUser)return;
 
   try{
-    const name=el("profileName")?.value.trim()||"";
-    const age=Number(el("profileAge")?.value||0);
-    const gender=el("profileGender")?.value||"";
-    const country=el("profileCountry")?.value.trim()||"";
-    const state=el("profileState")?.value.trim()||"";
-    const city=el("profileCity")?.value.trim()||"";
-    const bio=el("profileBio")?.value.trim()||"";
+    const name=el("pName")?.value.trim()||"";
+    const age=Number(el("pAge")?.value||0);
+    const gender=el("pGender")?.value||"";
+    const country=el("pCountry")?.value.trim()||"";
+    const state=el("pState")?.value.trim()||"";
+    const city=el("pCity")?.value.trim()||"";
+    const bio=el("pBio")?.value.trim()||"";
 
     if(!name)return toast("Enter your name.");
     if(age<18||age>100)return toast("THENNAL is only for adults aged 18+.");
@@ -799,6 +793,7 @@ window.saveProfile=async function(){
       name,age,gender,country,state,city,bio,
       photoURLs:photos,
       photoURL:photos[0],
+      accountStatus:myProfile?.accountStatus||"active",
       updatedAt:serverTimestamp()
     };
 
@@ -851,17 +846,17 @@ window.handlePhotoSelection=async function(event){
       });
 
       const canvas=document.createElement("canvas");
-      const scale=Math.min(1,650/Math.max(image.width,image.height));
+      const scale=Math.min(1,550/Math.max(image.width,image.height));
       canvas.width=Math.round(image.width*scale);
       canvas.height=Math.round(image.height*scale);
 
       const context=canvas.getContext("2d");
       context.drawImage(image,0,0,canvas.width,canvas.height);
 
-      const compressed=canvas.toDataURL("image/jpeg",0.58);
+      const compressed=canvas.toDataURL("image/jpeg",0.5);
 
-      if(compressed.length>230000){
-        throw new Error("A photo is too large. Choose smaller photos.");
+      if(compressed.length>160000){
+        throw new Error("A photo is too large. Choose a smaller image.");
       }
 
       converted.push(compressed);
@@ -869,7 +864,7 @@ window.handlePhotoSelection=async function(event){
 
     selectedPhotos=converted;
 
-    const preview=el("profilePhotoPreview");
+    const preview=el("photoPreview");
     if(preview){
       preview.innerHTML=selectedPhotos.map((photo,index)=>`
         <img src="${photo}" class="small-profile-photo"
@@ -904,7 +899,7 @@ window.openPhotoViewer=async function(uid,index){
     viewerPhotos=photos;
     viewerIndex=Math.max(0,Math.min(index,photos.length-1));
 
-    const modal=el("photoViewerModal");
+    const modal=el("photoViewer");
     if(!modal)return toast("Photo viewer is unavailable.");
 
     modal.classList.remove("hidden");
@@ -917,8 +912,8 @@ window.openPhotoViewer=async function(uid,index){
 };
 
 window.renderPhotoViewer=function(){
-  const image=el("photoViewerImage");
-  const count=el("photoViewerCount");
+  const image=el("viewerImage");
+  const count=el("viewerCount");
 
   if(image)image.src=viewerPhotos[viewerIndex]||"";
   if(count)count.textContent=(viewerIndex+1)+" / "+viewerPhotos.length;
@@ -936,8 +931,10 @@ window.previousPhoto=function(){
   renderPhotoViewer();
 };
 
+window.stepPhoto=function(direction){ if(direction<0)previousPhoto(); else nextPhoto(); };
+
 window.closePhotoViewer=function(){
-  const modal=el("photoViewerModal");
+  const modal=el("photoViewer");
   if(modal)modal.classList.add("hidden");
 };
 
@@ -1008,8 +1005,8 @@ window.openChat=async function(matchId,otherUid){
     const profileSnap=await getDoc(doc(db,"publicProfiles",otherUid));
     const profile=profileSnap.exists()?profileSnap.data():{};
 
-    if(el("chatUserName")){
-      el("chatUserName").textContent=profile.name||"THENNAL Member";
+    if(el("chatTitle")){
+      el("chatTitle").textContent=profile.name||"THENNAL Member";
     }
 
     showPage("chat");
@@ -1032,7 +1029,7 @@ window.listenToMessages=function(){
   chatUnsubscribe=onSnapshot(
     query(messagesRef,orderBy("createdAt","asc"),limit(100)),
     snapshot=>{
-      const container=el("chatMessages");
+      const container=el("messages");
       if(!container)return;
 
       container.innerHTML="";
@@ -1105,6 +1102,14 @@ let localCallStream = null;
 let remoteCallStream = null;
 let peerConnection = null;
 let callUnsubscribe = null;
+let incomingCallUnsubscribe = null;
+let pendingCallId = null;
+let iceUnsubscribers = [];
+let pendingRemoteIce = [];
+let localIceQueue = [];
+let callDocumentReady = false;
+let remoteDescriptionReady = false;
+let seenRemoteIceIds = new Set();
 
 const rtcConfiguration = {
   iceServers: [
@@ -1113,212 +1118,144 @@ const rtcConfiguration = {
   ]
 };
 
+function resetIceState(){
+  iceUnsubscribers.forEach(unsubscribe=>{try{unsubscribe();}catch(e){}});
+  iceUnsubscribers=[]; pendingRemoteIce=[]; localIceQueue=[];
+  callDocumentReady=false; remoteDescriptionReady=false; seenRemoteIceIds=new Set();
+}
+
+function setupIceExchange(callRef, localName, remoteName){
+  if(!peerConnection)return;
+  peerConnection.onicecandidate=async event=>{
+    if(!event.candidate)return;
+    const candidate=event.candidate.toJSON();
+    if(!callDocumentReady){localIceQueue.push(candidate);return;}
+    try{await addDoc(collection(db,"calls",callRef.id,localName),candidate);}
+    catch(error){console.error("ICE candidate upload failed:",error);toast("Network setup issue. Check call permissions.");}
+  };
+  const unsubscribe=onSnapshot(collection(db,"calls",callRef.id,remoteName),snapshot=>{
+    snapshot.docChanges().forEach(change=>{
+      if(change.type!=="added"||seenRemoteIceIds.has(change.doc.id))return;
+      seenRemoteIceIds.add(change.doc.id);
+      const candidate=new RTCIceCandidate(change.doc.data());
+      if(remoteDescriptionReady){
+        peerConnection?.addIceCandidate(candidate).catch(error=>console.warn("Could not add remote ICE candidate:",error));
+      }else pendingRemoteIce.push(candidate);
+    });
+  },error=>console.error("ICE listener failed:",error));
+  iceUnsubscribers.push(unsubscribe);
+}
+
+async function flushLocalIce(callRef, localName){
+  callDocumentReady=true;
+  const queued=localIceQueue.splice(0);
+  for(const candidate of queued)await addDoc(collection(db,"calls",callRef.id,localName),candidate);
+}
+
+async function markRemoteDescriptionReady(){
+  remoteDescriptionReady=true;
+  const queued=pendingRemoteIce.splice(0);
+  for(const candidate of queued){try{await peerConnection?.addIceCandidate(candidate);}catch(error){console.warn("Queued ICE candidate failed:",error);}}
+}
+
+function showCallScreen(){
+  if(el("callScreen")){el("callScreen").classList.remove("hidden");el("callScreen").style.display="block";}
+}
+
+window.listenForIncomingCalls=function(){
+ if(!currentUser)return;
+ if(incomingCallUnsubscribe)incomingCallUnsubscribe();
+ incomingCallUnsubscribe=onSnapshot(query(collection(db,"calls"),where("receiverUid","==",currentUser.uid),where("status","==","ringing"),limit(5)),snapshot=>{
+  if(snapshot.empty)return;
+  const item=snapshot.docs[0];pendingCallId=item.id;const call=item.data();
+  if(el("callHeading"))el("callHeading").textContent=call.type==="video"?"Incoming free video call":"Incoming free audio call";
+  if(el("callStatus"))el("callStatus").textContent="Incoming call";
+  if(el("acceptCallBtn"))el("acceptCallBtn").classList.remove("hidden");
+  if(el("rejectCallBtn"))el("rejectCallBtn").classList.remove("hidden");
+  showCallScreen();
+ });
+};
+window.rejectCall=async function(){
+ if(!pendingCallId)return;
+ try{await updateDoc(doc(db,"calls",pendingCallId),{status:"rejected",endedAt:serverTimestamp()});}catch(e){console.warn(e);}
+ pendingCallId=null;stopCallMedia();
+ if(el("callScreen")){el("callScreen").classList.add("hidden");el("callScreen").style.display="none";}
+};
+
 window.startCall=async function(type){
-  if(!currentUser||!activeChatId||!activeChatUser){
-    return toast("Open a matched chat first.");
-  }
-
+  if(!currentUser||!activeChatId||!activeChatUser)return toast("Open a matched chat first.");
   if(type!=="audio"&&type!=="video")return;
-
+  if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)return toast("This browser does not support secure audio/video calling.");
   try{
-    localCallStream=await navigator.mediaDevices.getUserMedia({
-      audio:true,
-      video:type==="video"
-    });
-
-    peerConnection=new RTCPeerConnection(rtcConfiguration);
-    remoteCallStream=new MediaStream();
-
-    localCallStream.getTracks().forEach(track=>{
-      peerConnection.addTrack(track,localCallStream);
-    });
-
-    peerConnection.ontrack=event=>{
-      event.streams[0].getTracks().forEach(track=>{
-        remoteCallStream.addTrack(track);
-      });
-      const remoteVideo=el("remoteCallVideo");
-      if(remoteVideo)remoteVideo.srcObject=remoteCallStream;
-    };
-
-    const callRef=doc(collection(db,"calls"));
-    activeCall=callRef.id;
-
-    const offer=await peerConnection.createOffer();
-    await peerConnection.setLocalDescription(offer);
-
-    await setDoc(callRef,{
-      callerUid:currentUser.uid,
-      receiverUid:activeChatUser,
-      matchId:activeChatId,
-      type,
-      offer:{
-        type:offer.type,
-        sdp:offer.sdp
-      },
-      status:"ringing",
-      createdAt:serverTimestamp()
-    });
-
-    const localVideo=el("localCallVideo");
-    if(localVideo)localVideo.srcObject=localCallStream;
-
-    if(el("callScreen"))el("callScreen").classList.remove("hidden");
-    if(el("callTypeLabel")){
-      el("callTypeLabel").textContent=
-        type==="audio"?"Free audio call":"Free video call";
-    }
-
-    listenForCallAnswer(callRef);
-
-    toast("Free call started. Waiting for answer.");
-
-  }catch(error){
-    console.error("Call error:",error);
-    stopCallMedia();
-    toast("Call could not start. Check camera and microphone permission.");
-  }
+    resetIceState();
+    localCallStream=await navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"});
+    peerConnection=new RTCPeerConnection(rtcConfiguration);remoteCallStream=new MediaStream();
+    localCallStream.getTracks().forEach(track=>peerConnection.addTrack(track,localCallStream));
+    peerConnection.ontrack=event=>{event.streams[0].getTracks().forEach(track=>remoteCallStream.addTrack(track));const v=el("remoteVideo");if(v)v.srcObject=remoteCallStream;};
+    const callRef=doc(collection(db,"calls"));activeCall=callRef.id;
+    setupIceExchange(callRef,"callerCandidates","calleeCandidates");
+    const offer=await peerConnection.createOffer();await peerConnection.setLocalDescription(offer);
+    await setDoc(callRef,{callerUid:currentUser.uid,receiverUid:activeChatUser,matchId:activeChatId,type,offer:{type:offer.type,sdp:offer.sdp},status:"ringing",createdAt:serverTimestamp()});
+    await flushLocalIce(callRef,"callerCandidates");
+    const localVideo=el("localVideo");if(localVideo)localVideo.srcObject=localCallStream;
+    showCallScreen();if(el("callHeading"))el("callHeading").textContent=type==="audio"?"Free audio call":"Free video call";
+    if(el("callStatus"))el("callStatus").textContent="Calling…";
+    listenForCallAnswer(callRef);toast("Free call started. Waiting for answer.");
+  }catch(error){console.error("Call error:",error);stopCallMedia();activeCall=null;toast("Call could not start. Check camera/microphone permission and connection.");}
 };
 
 function listenForCallAnswer(callRef){
   if(callUnsubscribe)callUnsubscribe();
-
   callUnsubscribe=onSnapshot(callRef,async snapshot=>{
-    if(!snapshot.exists())return;
-
-    const data=snapshot.data();
-
-    if(data.status==="rejected"){
-      toast("Call declined.");
-      window.endCall();
-      return;
+    if(!snapshot.exists())return;const data=snapshot.data();
+    if(data.status==="rejected"){toast("Call declined.");window.endCall();return;}
+    if(data.status==="ended"){stopCallMedia();activeCall=null;if(el("callScreen")){el("callScreen").classList.add("hidden");el("callScreen").style.display="none";}toast("Call ended.");return;}
+    if(data.answer&&peerConnection&&!peerConnection.currentRemoteDescription){
+      try{await peerConnection.setRemoteDescription(new RTCSessionDescription(data.answer));await markRemoteDescriptionReady();if(el("callStatus"))el("callStatus").textContent="Connected";}
+      catch(error){console.error("Remote answer error:",error);}
     }
-
-    if(data.status==="ended"){
-      window.endCall();
-      return;
-    }
-
-    if(data.answer&&peerConnection&&
-       !peerConnection.currentRemoteDescription){
-      await peerConnection.setRemoteDescription(
-        new RTCSessionDescription(data.answer)
-      );
-    }
-  });
+  },error=>console.error("Call listener failed:",error));
 }
 
-window.acceptCall=async function(callId){
-  if(!currentUser)return;
-
+window.acceptCall=async function(callId=pendingCallId){
+  if(!currentUser||!callId)return;
   try{
-    const callRef=doc(db,"calls",callId);
-    const snap=await getDoc(callRef);
-
-    if(!snap.exists())return toast("Call not found.");
-
-    const data=snap.data();
-
-    if(data.receiverUid!==currentUser.uid){
-      return toast("This call is not for your account.");
-    }
-
-    localCallStream=await navigator.mediaDevices.getUserMedia({
-      audio:true,
-      video:data.type==="video"
-    });
-
-    peerConnection=new RTCPeerConnection(rtcConfiguration);
-    remoteCallStream=new MediaStream();
-
-    localCallStream.getTracks().forEach(track=>{
-      peerConnection.addTrack(track,localCallStream);
-    });
-
-    peerConnection.ontrack=event=>{
-      event.streams[0].getTracks().forEach(track=>{
-        remoteCallStream.addTrack(track);
-      });
-      const video=el("remoteCallVideo");
-      if(video)video.srcObject=remoteCallStream;
-    };
-
-    await peerConnection.setRemoteDescription(
-      new RTCSessionDescription(data.offer)
-    );
-
-    const answer=await peerConnection.createAnswer();
-    await peerConnection.setLocalDescription(answer);
-
-    await updateDoc(callRef,{
-      answer:{
-        type:answer.type,
-        sdp:answer.sdp
-      },
-      status:"accepted"
-    });
-
-    activeCall=callId;
-
-    const localVideo=el("localCallVideo");
-    if(localVideo)localVideo.srcObject=localCallStream;
-
-    if(el("callScreen"))el("callScreen").classList.remove("hidden");
-
-    listenForCallAnswer(callRef);
-    toast("Call connected.");
-
-  }catch(error){
-    console.error("Accept call error:",error);
-    stopCallMedia();
-    toast("Could not accept call.");
-  }
+    resetIceState();const callRef=doc(db,"calls",callId);const snap=await getDoc(callRef);
+    if(!snap.exists())return toast("Call not found.");const data=snap.data();
+    if(data.receiverUid!==currentUser.uid)return toast("This call is not for your account.");
+    if(data.status!=="ringing")return toast("This call is no longer available.");
+    localCallStream=await navigator.mediaDevices.getUserMedia({audio:true,video:data.type==="video"});
+    peerConnection=new RTCPeerConnection(rtcConfiguration);remoteCallStream=new MediaStream();
+    localCallStream.getTracks().forEach(track=>peerConnection.addTrack(track,localCallStream));
+    peerConnection.ontrack=event=>{event.streams[0].getTracks().forEach(track=>remoteCallStream.addTrack(track));const v=el("remoteVideo");if(v)v.srcObject=remoteCallStream;};
+    setupIceExchange(callRef,"calleeCandidates","callerCandidates");
+    await peerConnection.setRemoteDescription(new RTCSessionDescription(data.offer));await markRemoteDescriptionReady();
+    const answer=await peerConnection.createAnswer();await peerConnection.setLocalDescription(answer);
+    await updateDoc(callRef,{answer:{type:answer.type,sdp:answer.sdp},status:"accepted",answeredAt:serverTimestamp()});
+    await flushLocalIce(callRef,"calleeCandidates");
+    activeCall=callId;pendingCallId=null;
+    if(el("acceptCallBtn"))el("acceptCallBtn").classList.add("hidden");if(el("rejectCallBtn"))el("rejectCallBtn").classList.add("hidden");
+    const localVideo=el("localVideo");if(localVideo)localVideo.srcObject=localCallStream;
+    showCallScreen();if(el("callStatus"))el("callStatus").textContent="Connecting…";
+    listenForCallAnswer(callRef);toast("Call accepted. Connecting…");
+  }catch(error){console.error("Accept call error:",error);stopCallMedia();toast("Could not accept call. Check permissions and connection.");}
 };
 
 function stopCallMedia(){
-  if(localCallStream){
-    localCallStream.getTracks().forEach(track=>track.stop());
-    localCallStream=null;
-  }
-
-  if(remoteCallStream){
-    remoteCallStream.getTracks().forEach(track=>track.stop());
-    remoteCallStream=null;
-  }
-
-  if(peerConnection){
-    peerConnection.close();
-    peerConnection=null;
-  }
-
-  if(callUnsubscribe){
-    callUnsubscribe();
-    callUnsubscribe=null;
-  }
-
-  const localVideo=el("localCallVideo");
-  const remoteVideo=el("remoteCallVideo");
-
-  if(localVideo)localVideo.srcObject=null;
-  if(remoteVideo)remoteVideo.srcObject=null;
+  resetIceState();
+  if(localCallStream){localCallStream.getTracks().forEach(track=>track.stop());localCallStream=null;}
+  if(remoteCallStream){remoteCallStream.getTracks().forEach(track=>track.stop());remoteCallStream=null;}
+  if(peerConnection){peerConnection.onicecandidate=null;peerConnection.close();peerConnection=null;}
+  if(callUnsubscribe){callUnsubscribe();callUnsubscribe=null;}
+  const localVideo=el("localVideo"),remoteVideo=el("remoteVideo");
+  if(localVideo)localVideo.srcObject=null;if(remoteVideo)remoteVideo.srcObject=null;
 }
-
 window.endCall=async function(){
-  try{
-    if(activeCall){
-      await updateDoc(doc(db,"calls",activeCall),{
-        status:"ended",
-        endedAt:serverTimestamp()
-      });
-    }
-  }catch(error){
-    console.warn("Call end update:",error);
-  }
-
-  stopCallMedia();
-  activeCall=null;
-
-  if(el("callScreen"))el("callScreen").classList.add("hidden");
+  const callToEnd=activeCall;
+  try{if(callToEnd)await updateDoc(doc(db,"calls",callToEnd),{status:"ended",endedAt:serverTimestamp()});}
+  catch(error){console.warn("Call end update:",error);}
+  stopCallMedia();activeCall=null;
+  if(el("callScreen")){el("callScreen").classList.add("hidden");el("callScreen").style.display="none";}
   toast("Call ended.");
 };
 
@@ -1358,7 +1295,7 @@ window.loadFeatureData=async function(){
         :snap.size+" saved item(s)";
     }
 
-    const score=el("profileCompletionScore");
+    const score=el("completionScore");
     if(score){
       const fields=[
         myProfile?.name,
@@ -1652,7 +1589,7 @@ window.createCommunityPost=async function(){
 
 // LOAD COMMUNITY POSTS
 window.loadCommunityPosts=async function(){
-  const container=el("communityPosts");
+  const container=el("communityList");
   if(!container)return;
 
   try{
@@ -1742,10 +1679,18 @@ window.loadEvents=async function(){
 };
 
 // ADMIN DASHBOARD
+
+window.renderAdminUsers=function(){
+ const box=el("adminUsers");if(!box)return;
+ const term=(el("adminSearch")?.value||"").trim().toLowerCase();
+ const rows=adminProfiles.filter(p=>[p.name,p.email,p.city,p.country,p.uid].some(v=>String(v||"").toLowerCase().includes(term)));
+ box.innerHTML=rows.length?rows.map(p=>`<div class="feature-card"><strong>${safeText(p.name||"Member")}</strong><p>${safeText(p.email||"")} · ${safeText(p.city||"")}</p><p>Status: ${safeText(p.accountStatus||"active")}</p><button class="danger" onclick="adminBlockUser('${safeText(p.uid)}')">Block account</button></div>`).join(""):"<p>No matching users.</p>";
+};
+
 window.loadAdmin=async function(){
   if(!currentUser||currentUser.email!==ADMIN_EMAIL)return;
 
-  const container=el("adminContent");
+  const container=el("adminUsers");
   if(!container)return;
 
   container.innerHTML="<p>Loading admin dashboard...</p>";
@@ -1760,6 +1705,13 @@ window.loadAdmin=async function(){
         getDocs(query(collection(db,"verificationRequests"),limit(500)))
       ]);
 
+    el("statUsers").textContent=usersSnap.size;
+    el("statActive").textContent=usersSnap.docs.filter(d=>d.data().accountStatus!=="paused"&&d.data().accountStatus!=="blocked").length;
+    el("statBlocked").textContent=usersSnap.docs.filter(d=>d.data().accountStatus==="blocked").length;
+    el("statMatches").textContent=matchesSnap.size;
+    el("statReports").textContent=reportsSnap.size;
+    el("statVerify").textContent=verifySnap.docs.filter(d=>d.data().status==="pending").length;
+    adminProfiles=usersSnap.docs.map(d=>({uid:d.id,...d.data()}));
     container.innerHTML=`
       <div class="admin-stats">
         <div class="feature-card">
@@ -1783,13 +1735,10 @@ window.loadAdmin=async function(){
           <strong>${verifySnap.size}</strong>
         </div>
       </div>
-      <h3>Pending Verification</h3>
-      <div id="adminVerificationList"></div>
-      <h3>Recent Reports</h3>
-      <div id="adminReportsList"></div>
     `;
 
-    const verifyContainer=el("adminVerificationList");
+    renderAdminUsers();
+    const verifyContainer=el("adminVerifications");
 
     if(verifyContainer){
       verifyContainer.innerHTML=verifySnap.empty
@@ -1810,7 +1759,7 @@ window.loadAdmin=async function(){
         }).join("");
     }
 
-    const reportsContainer=el("adminReportsList");
+    const reportsContainer=el("adminReports");
 
     if(reportsContainer){
       reportsContainer.innerHTML=reportsSnap.empty
@@ -2022,12 +1971,33 @@ window.loadSmartRecommendations=async function(){
 
 // SWIPE ACTIONS
 window.swipeProfile=async function(targetUid,direction){
-  if(!currentUser||!targetUid)return;
+  if(!currentUser||!targetUid||targetUid===currentUser.uid)return;
+  if(!["left","right"].includes(direction))return;
 
-  if(direction==="right"){
-    await sendLike(targetUid);
-  }else if(direction==="left"){
-    toast("Profile skipped.");
+  try{
+    const historyRef=doc(db,"userPrivate",currentUser.uid,"swipeHistory",targetUid);
+    const likeRef=doc(db,"likes",currentUser.uid+"_"+targetUid);
+    const previousLikeSnap=await getDoc(likeRef);
+    const previousLike=previousLikeSnap.exists();
+
+    await setDoc(historyRef,{
+      uid:currentUser.uid,
+      targetUid,
+      direction,
+      previousLike,
+      createdAt:serverTimestamp()
+    });
+
+    lastSwipeRecord={targetUid,direction,previousLike};
+    if(direction==="right"){
+      await sendLike(targetUid);
+    }else{
+      toast("Skipped. You can undo your last swipe.");
+    }
+    await loadDiscover();
+  }catch(error){
+    console.error("Swipe error:",error);
+    toast("Could not save this swipe. Check Firestore permissions.");
   }
 };
 
@@ -2036,12 +2006,12 @@ window.superLike=async function(targetUid){
   if(!currentUser||!targetUid)return;
 
   try{
-    await addDoc(collection(db,"likes"),{
+    await setDoc(doc(db,"likes",currentUser.uid+"_"+targetUid),{
       fromUid:currentUser.uid,
       toUid:targetUid,
       type:"super",
       createdAt:serverTimestamp()
-    });
+    },{merge:true});
 
     toast("Super Like sent ⭐");
 
@@ -2052,8 +2022,39 @@ window.superLike=async function(targetUid){
 };
 
 // UNDO LAST SWIPE
-window.undoLastSwipe=function(){
-  toast("Undo is not available until swipe history is implemented.");
+window.undoLastSwipe=async function(){
+  if(!currentUser)return;
+  try{
+    const historyRef=collection(db,"userPrivate",currentUser.uid,"swipeHistory");
+    const snap=await getDocs(historyRef);
+    if(snap.empty){toast("There is no swipe to undo.");return;}
+
+    const entries=snap.docs.map(d=>({ref:d.ref,id:d.id,data:d.data()}));
+    entries.sort((a,b)=>{
+      const at=a.data.createdAt?.toMillis?.()||0;
+      const bt=b.data.createdAt?.toMillis?.()||0;
+      return bt-at;
+    });
+    const latest=entries[0];
+    const targetUid=latest.data.targetUid||latest.id;
+    const direction=latest.data.direction;
+
+    // Never remove an established match as a side effect of Undo.
+    const matchId=[currentUser.uid,targetUid].sort().join("_");
+    const matchSnap=await getDoc(doc(db,"matches",matchId));
+    if(direction==="right"&&!latest.data.previousLike&&!matchSnap.exists()){
+      await deleteDoc(doc(db,"likes",currentUser.uid+"_"+targetUid));
+    }
+    await deleteDoc(latest.ref);
+    lastSwipeRecord=null;
+    toast(matchSnap.exists()&&direction==="right"
+      ?"Swipe undone. Existing match was kept; unmatch it separately if needed."
+      :"Last swipe undone.");
+    await loadDiscover();
+  }catch(error){
+    console.error("Undo swipe error:",error);
+    toast("Could not undo swipe. Check Firestore permissions.");
+  }
 };
 
 // COMPATIBILITY SCORE
@@ -2212,15 +2213,10 @@ window.requestPrivatePhotoAccess=async function(targetUid){
 
 // DATE PLANNER
 window.saveDatePlan=async function(){
-  const idea=el("datePlanIdea")?.value.trim()||"";
-  const place=el("datePlanPlace")?.value.trim()||"";
-
-  if(!idea||!place)return toast("Enter date idea and place.");
-
-  await savePrivateFeature("datePlanner",{
-    idea:idea.slice(0,300),
-    place:place.slice(0,200)
-  });
+  const idea=el("safeMeetPlan")?.value.trim()||"";
+  const place=el("safeContact")?.value.trim()||"";
+  if(!idea)return toast("Enter your private meeting plan.");
+  await savePrivateFeature("datePlanner",{idea:idea.slice(0,300),trustedContact:place.slice(0,300)});
 };
 
 // VISITOR TRACKING
@@ -2284,6 +2280,57 @@ window.loadAdvancedAnalytics=async function(){
   }
 };
 
+
+// COMPATIBILITY HANDLERS FOR VISIBLE FEATURE TILES
+window.runPersonalityTest=async function(){
+ const social=prompt("Personality: Social, Balanced, or Quiet?"); if(!social)return;
+ const lifestyle=prompt("Lifestyle: Active, Relaxed, or Mixed?"); if(!lifestyle)return;
+ const relationship=prompt("Relationship goal: Serious, Friendship, or Exploring?"); if(!relationship)return;
+ const communication=prompt("Communication: Calls, Messages, or Both?"); if(!communication)return;
+ await savePrivateFeature("personality",{social,lifestyle,relationship,communication});
+};
+window.editMatchingPrefs=async function(){
+ const goal=prompt("Relationship goal:",myProfile?.relationshipGoal||""); if(goal===null)return;
+ const interests=prompt("Interests separated by commas:",(myProfile?.interests||[]).join(", ")); if(interests===null)return;
+ const values=interests.split(",").map(x=>x.trim()).filter(Boolean).slice(0,20);
+ try{await setDoc(doc(db,"users",currentUser.uid),{relationshipGoal:goal.slice(0,100),interests:values},{merge:true});await setDoc(doc(db,"publicProfiles",currentUser.uid),{relationshipGoal:goal.slice(0,100),interests:values},{merge:true});myProfile={...myProfile,relationshipGoal:goal,interests:values};toast("Matching preferences saved.");}
+ catch(e){console.error(e);toast("Could not save preferences. Check Firestore rules.");}
+};
+window.loadFavorites=async function(){
+ const box=el("favoritesList");if(!box||!currentUser)return;
+ try{const snap=await getDocs(query(collection(db,"userPrivate",currentUser.uid,"favorites"),limit(50)));if(snap.empty){box.innerHTML="<p>No favorites saved yet.</p>";return;}let html="";
+ for(const item of snap.docs){const uid=item.data().targetUid;if(!uid)continue;const p=await getDoc(doc(db,"publicProfiles",uid));if(p.exists())html+=profileCard(p.data(),uid,false);}
+ box.innerHTML=html||"<p>No available favorites.</p>";}catch(e){console.error(e);toast("Could not load favorites.");}
+};
+window.communityPost=async function(){
+ const text=prompt("Write your Malayali community post:");if(!text?.trim())return;
+ try{await addDoc(collection(db,"communities","malayali","posts"),{authorUid:currentUser.uid,text:text.trim().slice(0,1500),createdAt:serverTimestamp()});toast("Community post published.");await loadCommunityPosts();}
+ catch(e){console.error(e);toast("Could not publish post. Check Firestore rules.");}
+};
+window.togglePauseAccount=async function(){
+ if(!currentUser)return;const paused=myProfile?.accountStatus!=="paused";
+ if(!confirm(paused?"Pause your account and hide your profile?":"Resume your account?"))return;
+ try{const status=paused?"paused":"active";await setDoc(doc(db,"users",currentUser.uid),{accountStatus:status},{merge:true});await setDoc(doc(db,"publicProfiles",currentUser.uid),{accountStatus:status},{merge:true});myProfile={...myProfile,accountStatus:status};if(el("pauseStatus"))el("pauseStatus").textContent=paused?"Account paused.":"Account active.";toast(paused?"Account paused.":"Account resumed.");await loadDiscover();}
+ catch(e){console.error(e);toast("Could not update account status. Check Firestore rules.");}
+};
+window.loadLoginHistory=async function(){
+ const box=el("loginHistory");if(!box||!currentUser)return;
+ try{const snap=await getDocs(query(collection(db,"userPrivate",currentUser.uid,"loginHistory"),limit(20)));box.innerHTML=snap.empty?"<p>No login history recorded yet.</p>":snap.docs.map(d=>`<p class="muted">${safeText(d.data().userAgent||"Device")} · ${d.data().loginAt?.toDate?.().toLocaleString?.()||"Recent login"}</p>`).join("");}
+ catch(e){console.error(e);box.textContent="Login history unavailable. Check Firestore rules.";}
+};
+window.sendSupportTicket=window.submitSupportTicket;
+window.createStory=async function(){
+ const text=prompt("Write a short story (visible to members):");if(!text?.trim())return;
+ try{await addDoc(collection(db,"stories"),{uid:currentUser.uid,text:text.trim().slice(0,500),createdAt:serverTimestamp(),expiresAt:Date.now()+86400000});toast("Story published for 24 hours.");await loadStories();}
+ catch(e){console.error(e);toast("Could not publish story.");}
+};
+window.createEvent=async function(){
+ const title=prompt("Event title:");if(!title?.trim())return;const place=prompt("Event location (city / online):");if(!place?.trim())return;const date=prompt("Event date (YYYY-MM-DD):");if(!date?.trim())return;const description=prompt("Event details (optional):")||"";
+ try{await addDoc(collection(db,"events"),{ownerUid:currentUser.uid,title:title.trim().slice(0,120),place:place.trim().slice(0,200),date:date.trim(),description:description.slice(0,1000),createdAt:serverTimestamp()});toast("Event submitted.");await loadEvents();}
+ catch(e){console.error(e);toast("Could not create event.");}
+};
+window.previewPhotos=window.handlePhotoSelection;
+
 // ===============================
 // PART 9 - FINAL SETUP
 // ===============================
@@ -2313,36 +2360,11 @@ window.refreshApp=async function(){
   toast("THENNAL refreshed.");
 };
 
-// PROFILE PHOTO INPUT
-document.addEventListener("DOMContentLoaded",()=>{
-  const photoInput=el("profilePhotos");
-
-  if(photoInput){
-    photoInput.addEventListener("change",handlePhotoSelection);
-  }
-
-  const chatInput=el("chatInput");
-
-  if(chatInput){
-    chatInput.addEventListener("keydown",event=>{
-      if(event.key==="Enter"&&!event.shiftKey){
-        event.preventDefault();
-        sendMessage();
-      }
-    });
-  }
-
-  const storyButton=el("storiesPage");
-  if(storyButton){
-    storyButton.addEventListener("click",()=>{
-      loadStories();
-    });
-  }
-});
+// Inputs use inline handlers so setup does not depend on DOMContentLoaded timing.
 
 // PHOTO VIEWER KEYBOARD CONTROLS
 document.addEventListener("keydown",event=>{
-  const modal=el("photoViewerModal");
+  const modal=el("photoViewer");
 
   if(!modal||modal.classList.contains("hidden"))return;
 
