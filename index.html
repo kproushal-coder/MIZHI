@@ -49,7 +49,7 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
 .checkline{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:#e8d9ef;font-size:13px;line-height:1.5}
 .checkline input{width:18px;height:18px;flex:0 0 18px;margin:1px 0}
 .photo-preview{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.photo-preview img{width:100%;height:130px;object-fit:cover;border-radius:10px}.profile-card,.match-card,.feature-card{background:#291a38;border:1px solid #49345e;border-radius:14px;padding:12px;margin:10px 0}.profile-card-photo{width:100%;height:260px;object-fit:cover;border-radius:12px}.profile-card-info p{color:var(--muted);font-size:13px}.profile-card-actions{display:flex;gap:8px;flex-wrap:wrap}.match-card{display:flex;gap:12px;align-items:center}.match-card img{width:72px;height:72px;object-fit:cover;border-radius:12px}.public-profile-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.public-profile-photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;cursor:pointer}
+.photo-preview img{width:100%;height:130px;object-fit:cover;border-radius:10px}.profile-card,.match-card,.feature-card{background:#291a38;border:1px solid #49345e;border-radius:14px;padding:12px;margin:10px 0}.profile-card-photo{width:100%;height:260px;object-fit:cover;border-radius:12px}.profile-card-info p{color:var(--muted);font-size:13px}.profile-card-actions{display:flex;gap:8px;flex-wrap:wrap}.match-card{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.match-card img{width:72px;height:72px;object-fit:cover;border-radius:12px}.match-card>div{flex:1;min-width:180px}.match-actions{margin-top:8px}.match-actions button{font-size:12px;padding:10px 9px;min-width:78px}.public-profile-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.public-profile-photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -62,10 +62,18 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
   <h2>Welcome to THENNAL ❤️</h2><p class="muted">Meet Malayalis around the world.</p>
   <div class="row"><button id="loginTab" onclick="showAuth('login')">Login</button><button class="secondary" id="registerTab" onclick="showAuth('register')">Create account</button></div>
   <div id="loginForm">
-   <label>Gmail address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="example@gmail.com">
-   <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password">
-   <button style="width:100%" onclick="login()">Login</button>
-   <button class="secondary" style="width:100%;margin-top:8px" onclick="resendVerification()">Resend verification email</button>
+   <label>Mobile number with country code</label><input id="loginPhone" type="tel" autocomplete="tel" placeholder="+9665XXXXXXXX">
+   <button style="width:100%" onclick="sendPhoneOtp()">Send OTP</button>
+   <label>Enter OTP</label><input id="loginOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code">
+   <button style="width:100%" onclick="verifyPhoneOtp()">Verify OTP & Login</button>
+   <div id="recaptcha-container"></div>
+   <button class="secondary" style="width:100%;margin-top:10px" onclick="googleLogin()">Continue with Google</button>
+   <details style="margin-top:12px"><summary class="muted">Use Gmail and password instead</summary>
+    <label>Gmail address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="example@gmail.com">
+    <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password">
+    <button style="width:100%" onclick="login()">Login with Gmail</button>
+    <button class="secondary" style="width:100%;margin-top:8px" onclick="resendVerification()">Resend verification email</button>
+   </details>
   </div>
   <div id="registerForm" class="hidden">
    <label>Gmail address only</label><input id="regEmail" type="email" placeholder="example@gmail.com">
@@ -114,7 +122,7 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
  </section>
 
  <section id="matchesPage" class="hidden">
-  <div class="card"><h2>Your Matches 💕</h2><div id="matchesList"></div></div>
+  <div class="card"><h2>Your Matches & Chats 💕</h2><p class="muted">Open a matched profile to message, or start a free audio/video call.</p><div id="matchesList"></div></div>
  </section>
 
  <section id="chatPage" class="hidden">
@@ -178,6 +186,55 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
     <div class="feature-tile"><h3>Profile Completion</h3><p id="completionScore">Complete your profile.</p><button onclick="showPage('profile')">Improve profile</button></div>
    </div>
   </div>
+  <div class="card">
+   <h3>Daily Match & Smart Recommendations 💞</h3>
+   <p class="muted">Daily member suggestions and interest-based profile recommendations.</p>
+   <h4>Daily Match</h4><div id="dailyFiveList"></div>
+   <hr><h4>Smart Recommendations</h4><div id="smartRecommendations"></div>
+  </div>
+  <div class="card">
+   <h3>Personality & Profile Questions</h3>
+   <label>My social style</label><select id="personalitySocial"><option value="">Choose</option><option>Outgoing</option><option>Balanced</option><option>Quiet</option></select>
+   <label>My lifestyle</label><select id="personalityLifestyle"><option value="">Choose</option><option>Adventure</option><option>Relaxed</option><option>Creative</option><option>Family focused</option></select>
+   <label>Relationship style</label><select id="personalityRelationship"><option value="">Choose</option><option>Serious relationship</option><option>Slow and steady</option><option>Friendship first</option></select>
+   <label>Communication style</label><select id="personalityCommunication"><option value="">Choose</option><option>Texting</option><option>Voice messages</option><option>Calls</option><option>Mixed</option></select>
+   <button onclick="savePersonalityTest()">Save personality test</button>
+   <hr>
+   <label>Relationship goal</label><select id="relationshipGoal"><option value="">Choose</option><option>Marriage</option><option>Long-term relationship</option><option>Friendship first</option><option>Still exploring</option></select>
+   <button onclick="saveRelationshipGoals()">Save relationship goal</button>
+   <label>Interests (comma separated)</label><input id="profileInterests" placeholder="Travel, music, movies, food">
+   <button onclick="saveInterests()">Save interests</button>
+   <label>Profile question</label><input id="profileQuestion" maxlength="200" placeholder="What makes you happy?">
+   <label>Your answer</label><textarea id="profileAnswer" maxlength="500"></textarea>
+   <button onclick="saveProfileQuestion()">Save profile answer</button>
+  </div>
+  <div class="card">
+   <h3>Privacy, Visitors & Notifications</h3>
+   <p class="muted">Manage profile visibility, view profile visitor activity and notification preferences.</p>
+   <button class="secondary" onclick="loadFeatureData()">Refresh my feature data</button>
+   <div id="visitorsData" class="muted"></div>
+   <div id="notificationsData" class="muted"></div>
+   <label class="checkline"><input type="checkbox" id="notificationToggle" onchange="saveNotificationPreference(this.checked)"><span>Enable THENNAL notification preference</span></label>
+   <button class="secondary" onclick="togglePauseAccount()">Pause / Resume account</button>
+  </div>
+  <div class="card">
+   <h3>Ice Breaker Prompts 💬</h3>
+   <p id="iceBreakerPrompt" class="muted">Tap below to get a conversation starter.</p>
+   <button class="secondary" onclick="generateIceBreaker()">Get an ice breaker</button>
+  </div>
+  <div class="card">
+   <h3>Voice Introduction 🎙</h3>
+   <p class="muted">Voice introduction recording and protected profile playback need Firebase Storage upload rules and a configured storage flow. This build keeps the feature visible but does not pretend an upload is active.</p>
+  </div>
+  <div class="card">
+   <h3>Privacy & Incognito Mode</h3>
+   <p class="muted">Incognito visibility must be enforced in Firestore security rules and profile queries before it can safely hide your profile. Account pause is available now; incognito is pending that server-side rule setup.</p>
+  </div>
+  <div class="card">
+   <h3>Chat Translation 🌐</h3>
+   <p class="muted">Text translation, WhatsApp message translation and live voice translation need a configured translation service. The current build does not contain a translation API key, so these are not represented as working yet.</p>
+   <button class="secondary" onclick="translateMessage()">Check translation setup</button>
+  </div>
   <div class="card"><h3>My Stories</h3><div id="storiesList"></div></div>
   <div class="card"><h3>Community Posts</h3><div id="communityList"></div></div>
   <div class="card"><h3>Events & Meetups</h3><div id="eventsList"></div></div>
@@ -237,6 +294,7 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
  <button id="navDiscover" class="active" onclick="showPage('discover')">💜<br>Discover</button>
  <button id="navLikes" onclick="showPage('likes')">❤️<br>Likes</button>
  <button id="navMatches" onclick="showPage('matches')">💕<br>Matches</button>
+ <button id="navChat" onclick="openChatInbox()">💬<br>Chat</button>
  <button id="navProfile" onclick="showPage('profile')">👤<br>Profile</button>
  <button id="navFeatures" onclick="showPage('features')">✨<br>More</button>
  <button id="navAdmin" class="hidden" onclick="showPage('admin')">👑<br>Admin</button>
@@ -270,7 +328,8 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendEmailVerification, reload, signOut, onAuthStateChanged
+  sendEmailVerification, reload, signOut, onAuthStateChanged,
+  signInWithPhoneNumber, RecaptchaVerifier, GoogleAuthProvider, signInWithPopup
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
@@ -305,6 +364,8 @@ let adminProfiles = [];
 let viewerPhotos = [];
 let viewerIndex = 0;
 let loginHistoryRecordedForUid = null;
+let recaptchaVerifier = null;
+let phoneConfirmation = null;
 
 const ADMIN_EMAIL = "kproushal@gmail.com";
 
@@ -368,6 +429,48 @@ window.register=async function(){
   }
 };
 
+window.sendPhoneOtp=async function(){
+  const phone=el("loginPhone")?.value.trim()||"";
+  if(!/^\+[1-9]\d{7,14}$/.test(phone))return toast("Enter a valid number with country code, e.g. +9665XXXXXXXX.");
+  try{
+    if(!recaptchaVerifier){
+      recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"invisible"});
+    }
+    phoneConfirmation=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+    toast("OTP sent. Check your phone.");
+  }catch(error){
+    console.error("Phone OTP error:",error);
+    try{await recaptchaVerifier?.clear();}catch(e){}
+    recaptchaVerifier=null;
+    toast("Could not send OTP. Check Firebase Phone provider and allowed regions.");
+  }
+};
+
+window.verifyPhoneOtp=async function(){
+  const code=el("loginOtp")?.value.trim()||"";
+  if(!phoneConfirmation)return toast("Tap Send OTP first.");
+  if(!/^\d{6}$/.test(code))return toast("Enter the 6-digit OTP.");
+  try{
+    await phoneConfirmation.confirm(code);
+    phoneConfirmation=null;
+    toast("Phone number verified.");
+  }catch(error){
+    console.error("OTP verification error:",error);
+    toast("OTP verification failed. Check the code and try again.");
+  }
+};
+
+window.googleLogin=async function(){
+  try{
+    const provider=new GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    await signInWithPopup(auth,provider);
+  }catch(error){
+    console.error("Google sign-in error:",error);
+    toast("Google sign-in failed. Enable Google provider in Firebase Authentication.");
+  }
+};
+
 window.login=async function(){
   const email=el("loginEmail").value.trim().toLowerCase();
   const password=el("loginPassword").value;
@@ -425,7 +528,7 @@ onAuthStateChanged(auth,async user=>{
   el("legalPage").classList.add("hidden");
   el("appPage").classList.remove("hidden");
   el("bottomNav").classList.remove("hidden");
-  el("headerUser").textContent=user.email;
+  el("headerUser").textContent=user.email||user.phoneNumber||"THENNAL Member";
   el("navAdmin").classList.toggle("hidden",user.email!==ADMIN_EMAIL);
   await loadMyProfile();
   await loadDiscover();
@@ -443,6 +546,12 @@ onAuthStateChanged(auth,async user=>{
   if(user.email===ADMIN_EMAIL)await loadAdmin();
 });
 
+window.openChatInbox=function(){
+  window.showPage("matches");
+  el("navMatches")?.classList.remove("active");
+  el("navChat")?.classList.add("active");
+};
+
 window.showPage=function(page){
   const pages=["discover","likes","matches","chat","profile","features","admin"];
   pages.forEach(name=>{
@@ -451,6 +560,7 @@ window.showPage=function(page){
     const nav=el("nav"+name.charAt(0).toUpperCase()+name.slice(1));
     if(nav)nav.classList.toggle("active",name===page);
   });
+  if(page!=="matches")el("navChat")?.classList.remove("active");
   if(page==="discover")loadDiscover();
   if(page==="likes"){loadLikes();loadFriendRequests();}
   if(page==="matches")loadMatches();
@@ -466,6 +576,9 @@ window.showPage=function(page){
 function profileCard(profile,uid,showLike=true){
   const photos=photoList(profile);
   const photo=photos[0]||"";
+  const compatibility=window.calculateCompatibility?window.calculateCompatibility(profile):null;
+  const compatibilityText=compatibility===null?"":`<span class="pill">${compatibility}% interests match</span>`;
+  const verifiedText=profile.verified===true?'<span class="pill">✓ Verified</span>':"";
   return `
     <div class="profile-card">
       <img class="profile-card-photo"
@@ -474,6 +587,7 @@ function profileCard(profile,uid,showLike=true){
         onclick="openPhotoViewer('${safeText(uid)}',0)">
       <div class="profile-card-info">
         <h3>${safeText(profile.name||"THENNAL Member")}, ${safeText(profile.age||"")}</h3>
+        <p>${verifiedText} ${compatibilityText}</p>
         <p>${safeText(profile.city||"")}${profile.city&&profile.country?", ":""}${safeText(profile.country||"")}</p>
         <p>${safeText(profile.bio||"")}</p>
         <div class="profile-card-actions">
@@ -718,9 +832,11 @@ window.loadMatches=async function(){
             <div>
               <strong>${safeText(profile.name||"THENNAL Member")}</strong>
               <p>${safeText(profile.city||"")}</p>
-              <button onclick="openChat('${safeText(item.id)}','${safeText(otherUid)}')">
-                Open Chat
-              </button>
+              <div class="row match-actions">
+               <button onclick="openChat('${safeText(item.id)}','${safeText(otherUid)}')">💬 Message</button>
+               <button class="success" onclick="startMatchCall('${safeText(item.id)}','${safeText(otherUid)}','audio')">📞 Audio</button>
+               <button onclick="startMatchCall('${safeText(item.id)}','${safeText(otherUid)}','video')">🎥 Video</button>
+              </div>
             </div>
           </div>`;
       }
@@ -994,6 +1110,23 @@ window.sendReview=async function(targetUid){
   }catch(error){
     console.error(error);
     toast("Could not submit review.");
+  }
+};
+
+// START A CALL DIRECTLY FROM A MATCH CARD
+window.startMatchCall=async function(matchId,otherUid,type){
+  if(!currentUser||!matchId||!otherUid)return toast("Please sign in and choose a match.");
+  try{
+    const matchSnap=await getDoc(doc(db,"matches",matchId));
+    if(!matchSnap.exists())return toast("Calls are available only with an existing match.");
+    const members=matchSnap.data().users||[];
+    if(!members.includes(currentUser.uid)||!members.includes(otherUid))return toast("You cannot call this member.");
+    activeChatId=matchId;
+    activeChatUser=otherUid;
+    await startCall(type);
+  }catch(error){
+    console.error("Match call setup error:",error);
+    toast("Could not start the call. Please open the match again.");
   }
 };
 
@@ -1281,6 +1414,21 @@ window.endCall=async function(){
   stopCallMedia();activeCall=null;
   if(el("callScreen")){el("callScreen").classList.add("hidden");el("callScreen").style.display="none";}
   toast("Call ended.");
+};
+
+// ICE BREAKER PROMPTS
+window.generateIceBreaker=function(){
+  const prompts=[
+    "What is one place you dream of visiting?",
+    "Which song can instantly improve your mood?",
+    "What is your favourite childhood memory?",
+    "Would you choose a beach evening or a mountain trip?",
+    "What is one small thing that makes your day better?",
+    "Which Malayalam movie can you watch again and again?",
+    "What does a perfect weekend look like for you?"
+  ];
+  const prompt=prompts[Math.floor(Math.random()*prompts.length)];
+  if(el("iceBreakerPrompt"))el("iceBreakerPrompt").textContent=prompt;
 };
 
 // FEATURE DATA
