@@ -59,6 +59,59 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
 #postLoginWelcome .welcome-start:focus-visible{outline:3px solid #fff}
 @media (max-aspect-ratio: 5/8){#postLoginWelcome .welcome-poster{object-fit:cover}}
 
+
+/* THENNAL social profile, story and chat visual layer */
+:root{--th-glow:#ff2f9b;--th-line:#ff63bc}
+header,.card,.feature-tile{border-color:#6d2458;box-shadow:0 0 12px #ff249522,inset 0 0 12px #8a1b5a18}
+button,.th-media-action,.th-send{box-shadow:0 0 12px #ff299b55;border:1px solid #ff69c2}
+.th-chat-composer{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #ff48ad;border-radius:28px;background:#19091d;box-shadow:0 0 14px #ff299b44}
+.th-chat-composer input{margin:0;border:0;background:transparent;min-width:0;flex:1}
+.th-media-action{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:25px;cursor:pointer;color:#fff;flex:none}
+.th-send{width:42px;height:42px;border-radius:50%;padding:0;font-size:20px;flex:none}
+#messages{background:radial-gradient(circle at 80% 50%,#3a0a302e,transparent 42%),#100713;border:1px solid #6d2458}
+.msg{border:1px solid #a52b75;border-radius:18px 18px 18px 5px;background:linear-gradient(135deg,#32112f,#4b1740);box-shadow:0 0 10px #ff2c9b22}
+.msg.mine{border-radius:18px 18px 5px 18px;background:linear-gradient(120deg,#a80b68,#6b1c82)}
+.msg img,.msg video{display:block;max-width:min(68vw,320px);max-height:300px;border-radius:13px;object-fit:cover}
+.th-story-preview{max-width:100%;max-height:180px;border-radius:12px;margin:8px 0}
+.th-story-strip{display:flex;gap:12px;overflow-x:auto;padding:8px 0}
+.th-story-chip{min-width:76px;text-align:center;font-size:12px;color:#f7d8eb}
+.th-story-ring{width:68px;height:68px;border-radius:50%;padding:3px;border:2px solid #ff3b9d;box-shadow:0 0 12px #ff249b88;object-fit:cover}
+.th-profile-hero{border-radius:18px;overflow:hidden;border:1px solid #ff4bb0;box-shadow:0 0 18px #ff249b44}
+.th-profile-cover{width:100%;height:190px;object-fit:cover;display:block}
+.th-profile-summary{display:flex;align-items:center;gap:12px;padding:0 12px 14px;margin-top:-36px;position:relative}
+.th-profile-avatar{width:92px;height:92px;border-radius:50%;border:3px solid #ff45ad;object-fit:cover;box-shadow:0 0 16px #ff299b}
+.th-live-strip{display:flex;gap:12px;overflow:auto;padding:8px 0}
+.th-live-person{min-width:76px;text-align:center;font-size:12px}
+.th-live-person img{width:64px;height:64px;border-radius:50%;border:2px solid #ff299b;object-fit:cover}
+
+
+/* THENNAL reference-screen profile and story presentation */
+.th-social-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 8px;padding:8px;background:#210b25;border:1px solid #71305f;border-radius:16px}
+.th-social-tabs button{padding:9px 3px;background:transparent;box-shadow:none;border:0;border-radius:10px;font-size:12px;color:#f7d8eb}
+.th-social-tabs button.active{background:linear-gradient(120deg,#9e075e,#651b87);box-shadow:0 0 12px #ff299b66;color:white}
+.th-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:12px 0}
+.th-profile-stats>div{padding:10px 4px;background:#260d2a;border:1px solid #6b285b;border-radius:12px}
+.th-profile-stats strong{display:block;font-size:18px;color:#fff}
+.th-profile-stats span{font-size:11px;color:#d9b8d0}
+.th-profile-tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.th-profile-tags span{padding:8px 11px;border:1px solid #a52b75;border-radius:18px;background:#310d31;font-size:12px}
+.th-story-card{min-width:92px;max-width:104px;text-align:center;cursor:pointer;flex:0 0 auto}
+.th-story-card img,.th-story-card video{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #ff3b9d;padding:2px;box-shadow:0 0 12px #ff249b88}
+.th-story-card .th-story-add{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:auto;border:2px solid #ff3b9d;font-size:34px;background:#360d36}
+.th-story-card small{display:block;color:#e9c8df;margin-top:5px}
+.th-story-viewer{position:fixed;inset:0;z-index:80;background:#08030bea;display:none;align-items:center;justify-content:center;padding:16px}
+.th-story-viewer.open{display:flex}
+.th-story-viewer-inner{width:min(100%,460px);height:min(82vh,780px);background:#170719;border:1px solid #ff42a9;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 28px #ff299b66}
+.th-story-viewer-media{flex:1;min-height:0;display:grid;place-items:center;background:#09030b}
+.th-story-viewer-media img,.th-story-viewer-media video{max-width:100%;max-height:100%;object-fit:contain}
+.th-story-viewer-text{padding:24px;text-align:center;font-size:22px}
+@media(max-width:420px){.th-profile-stats strong{font-size:16px}.th-social-tabs button{font-size:11px}}
+
+
+/* THENNAL Live rooms */
+.live-strip{border:1px solid #ff3d9a;border-radius:18px;padding:12px;margin:12px 0;background:linear-gradient(135deg,#24051f,#160c25);box-shadow:0 0 18px #ff168955}
+.live-strip-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff315d;box-shadow:0 0 10px #ff315d;margin-right:6px}.live-list{display:flex;gap:10px;overflow:auto;padding:10px 2px}.live-chip{min-width:92px;text-align:center;cursor:pointer}.live-chip img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid #ff3d9a;box-shadow:0 0 12px #ff3d9a}.live-stage{position:relative;background:#08040d;border:1px solid #ff3d9a;border-radius:18px;overflow:hidden;min-height:240px}.live-stage video{width:100%;max-height:65vh;object-fit:contain;background:#08040d}.live-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.live-comments{max-height:180px;overflow:auto;padding:8px;background:#160b20;border-radius:12px;margin-top:8px}.live-comments p{margin:5px 0}.live-actions{display:flex;gap:8px;margin-top:8px}.live-actions input{flex:1;min-width:0}
+
 </style>
 </head>
 <body>
@@ -122,7 +175,18 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
    </div>
    <button class="secondary" onclick="loadDiscover()">Apply filters</button>
   </div>
-  <div class="row" style="margin:10px 0"><button class="secondary" onclick="undoLastSwipe()">↶ Undo last swipe</button></div>
+  <div class="live-strip">
+   <div class="live-strip-head"><strong><span class="live-dot"></span>Live Now</strong><button class="secondary" onclick="refreshLiveStreams()">Refresh</button></div>
+   <div id="liveNowList" class="live-list"><span class="muted">Loading live streams…</span></div>
+   <button onclick="startLiveBroadcast()">🔴 Start Live</button>
+  </div>
+  <div id="liveRoom" class="card hidden">
+   <div class="live-strip-head"><h3 id="liveRoomTitle">THENNAL Live</h3><button class="secondary" onclick="liveRole==='host'?stopLiveBroadcast():leaveLiveStream()">Close</button></div>
+   <div class="live-stage"><video id="liveRemoteVideo" autoplay playsinline controls></video><video id="liveLocalVideo" autoplay playsinline muted class="hidden"></video></div>
+   <div class="live-controls"><span id="liveViewerCount" class="pill">0 viewers</span><button id="liveEndButton" class="danger hidden" onclick="stopLiveBroadcast()">End Live</button><button id="liveLeaveButton" class="secondary hidden" onclick="leaveLiveStream()">Leave Live</button></div>
+   <div id="liveComments" class="live-comments"></div><div id="liveReactions" class="live-reactions" aria-live="polite"></div>
+   <div class="live-actions"><input id="liveCommentInput" maxlength="300" placeholder="Write a comment…"><button onclick="sendLiveComment()">Send</button><button class="secondary" onclick="sendLiveReaction('❤️')">❤️</button><button class="secondary" onclick="sendLiveReaction('👏')">👏</button></div>
+  </div>
   <div id="discoverList"></div>
  </section>
 
@@ -142,10 +206,12 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
    <button class="secondary" onclick="showPage('favorites')">← Back</button>
    <h2 id="chatTitle">Chat</h2>
    <div id="messages"></div>
-   <div class="row">
-    <input id="chatInput" maxlength="1000" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()">
-    <button onclick="sendMessage()">Send</button>
+   <div class="th-chat-composer">
+    <label class="th-media-action" title="Share photo or video">＋<input id="chatMediaFile" type="file" accept="image/*,video/*" hidden onchange="sendChatMedia(event)"></label>
+    <input id="chatInput" maxlength="1000" placeholder="Message…" onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="th-send" onclick="sendMessage()" aria-label="Send message">➤</button>
    </div>
+   <p class="muted" style="margin:6px 2px">Share photos, videos and voice messages. Audio & Video calls are always FREE.</p>
    <div class="row" style="margin-top:8px">
     <button class="secondary" onclick="startVoiceMessage()">🎙 Record voice message</button>
     <button class="secondary" onclick="stopVoiceMessage()">Send voice message</button>
@@ -178,11 +244,6 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
    <div id="profileVideoPreview"></div>
    <button style="width:100%" onclick="saveProfile()">Save profile</button>
    <hr>
-   <h3>Profile Verification</h3>
-   <p class="muted">Request a manual profile verification review.</p>
-   <button class="secondary" onclick="requestVerification()">Request verification</button>
-   <p id="verificationStatus" class="muted"></p>
-   <hr>
    <button class="danger" onclick="logout()">Log out</button>
   </div>
  </section>
@@ -196,9 +257,9 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
     <div class="feature-tile"><h3>Relationship Goals</h3><p>Choose what you are looking for.</p><button onclick="editMatchingPrefs()">Set goals</button></div>
     <div class="feature-tile"><h3>Interests Matching</h3><p>Add your interests.</p><button onclick="editMatchingPrefs()">Set interests</button></div>
     <div class="feature-tile"><h3>Favorites</h3><p>Save profiles.</p><button onclick="loadFavorites()">View favorites</button></div>
-    <div class="feature-tile"><h3>Stories</h3><p>Share a short story.</p><button onclick="createStory()">Create story</button></div>
+    <div class="feature-tile"><h3>Stories</h3><p>Share a photo, video or text story. Stories expire after 24 hours.</p><textarea id="storyText" maxlength="500" placeholder="Write a story (optional)"></textarea><input id="storyMediaFile" type="file" accept="image/*,video/*" onchange="previewStoryMedia(event)"><div id="storyMediaPreview"></div><button onclick="createStory()">＋ Publish story</button></div>
     <div class="feature-tile"><h3>Malayali Community</h3><p>Connect with Malayalis worldwide.</p><button onclick="communityPost()">Create post</button></div>
-    <div class="feature-tile"><h3>Events & Meetups</h3><p>Share a community event.</p><button onclick="createEvent()">Create event</button></div>
+    <div class="feature-tile"><h3>Events & Meetups</h3><p>Share a community event with other members.</p><input id="eventTitle" maxlength="120" placeholder="Event title"><input id="eventPlace" maxlength="200" placeholder="Event location"><input id="eventDate" type="date"><textarea id="eventDescription" maxlength="1000" placeholder="Event details (optional)"></textarea><button onclick="createEvent()">Publish event</button></div>
     <div class="feature-tile"><h3>Profile Completion</h3><p id="completionScore">Complete your profile.</p><button onclick="showPage('profile')">Improve profile</button></div>
    </div>
   </div>
@@ -238,23 +299,17 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
    <p id="iceBreakerPrompt" class="muted">Tap below to get a conversation starter.</p>
    <button class="secondary" onclick="generateIceBreaker()">Get an ice breaker</button>
   </div>
-  <div class="card">
-   <h3>Voice Introduction 🎙</h3>
-   <p class="muted">Voice introduction recording and protected profile playback need Firebase Storage upload rules and a configured storage flow. This build keeps the feature visible but does not pretend an upload is active.</p>
-  </div>
+  
   <div class="card">
    <h3>Privacy & Incognito Mode</h3>
-   <p class="muted">Incognito visibility must be enforced in Firestore security rules and profile queries before it can safely hide your profile. Account pause is available now; incognito is pending that server-side rule setup.</p>
+   <p class="muted">When Incognito is on, your profile is hidden from Discover. You can still use the app.</p>
+   <p id="incognitoStatus" class="muted">Incognito is off.</p>
+   <button class="secondary" onclick="toggleIncognito()">Turn Incognito on / off</button>
   </div>
-  <div class="card">
-   <h3>Chat Translation 🌐</h3>
-   <p class="muted">Text translation, WhatsApp message translation and live voice translation need a configured translation service. The current build does not contain a translation API key, so these are not represented as working yet.</p>
-   <button class="secondary" onclick="translateMessage()">Check translation setup</button>
-  </div>
+  
   <div class="card"><h3>My Stories</h3><div id="storiesList"></div></div>
   <div class="card"><h3>Community Posts</h3><div id="communityList"></div></div>
   <div class="card"><h3>Events & Meetups</h3><div id="eventsList"></div></div>
-  <div class="card"><h3>Favorites</h3><div id="favoritesList"></div></div>
   <div class="card">
    <h3>Private Date Plan & Safe Meet Mode</h3>
    <textarea id="safeMeetPlan" maxlength="500" placeholder="Your private meeting plan"></textarea>
@@ -294,12 +349,10 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
    <div class="row">
     <div class="stat"><b id="statMatches">0</b><span class="muted">Matches</span></div>
     <div class="stat"><b id="statReports">0</b><span class="muted">Reports</span></div>
-    <div class="stat"><b id="statVerify">0</b><span class="muted">Pending verification</span></div>
    </div>
    <button class="secondary" onclick="loadAdmin()">Refresh dashboard</button>
   </div>
   <div class="card"><h3>User Management</h3><input id="adminSearch" placeholder="Search name, email or city" oninput="renderAdminUsers()"><div id="adminUsers"></div></div>
-  <div class="card"><h3>Verification Requests</h3><div id="adminVerifications"></div></div>
   <div class="card"><h3>Reports & Complaints</h3><div id="adminReports"></div></div>
   <div class="card"><h3>Matches</h3><div id="adminMatches"></div></div>
  </section>
@@ -322,6 +375,15 @@ a{color:#f3a6d0}.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16p
   <div id="publicProfileContent"></div>
  </div>
 </div>
+
+<div id="thStoryViewer" class="th-story-viewer" onclick="closeStoryViewer()">
+ <div class="th-story-viewer-inner" onclick="event.stopPropagation()">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #6d2458"><strong id="thStoryOwner">THENNAL Story</strong><button class="secondary" onclick="closeStoryViewer()">✕</button></div>
+  <div id="thStoryViewerMedia" class="th-story-viewer-media"></div>
+  <div id="thStoryViewerCaption" style="padding:12px;text-align:center"></div>
+ </div>
+</div>
+
 <div id="photoViewer" class="modal hidden" onclick="closePhotoViewer()">
  <div class="modal-card" onclick="event.stopPropagation()">
   <button class="secondary" onclick="closePhotoViewer()">✕ Close</button>
@@ -553,7 +615,7 @@ window.showPage=function(page){
     if(nav)nav.classList.toggle("active",name===page);
   });
   if(page!=="favorites")el("navChat")?.classList.remove("active");
-  if(page==="discover")loadDiscover();
+  if(page==="discover"){loadDiscover();refreshLiveStreams();}
   if(page==="likes"){loadLikes();loadFriendRequests();}
   if(page==="matches")loadMatches();
   if(page==="chatInbox")loadChatInbox();
@@ -599,14 +661,7 @@ window.toggleFavorite=async function(uid){
  if(!currentUser||!uid||uid===currentUser.uid)return;
  try{await setDoc(doc(db,"userPrivate",currentUser.uid,"favorites",uid),{uid,targetUid:uid,createdAt:serverTimestamp()});toast("Added to Favorites ⭐");}catch(e){console.error(e);toast("Could not save favorite.");}
 };
-window.loadFavorites=async function(){
- if(!currentUser)return;const box=el("favoritesList");if(!box)return;
- try{const snap=await getDocs(query(collection(db,"userPrivate",currentUser.uid,"favorites"),limit(100)));
- if(snap.empty){box.innerHTML="<p>No favorites yet. Add people from Discover.</p>";return;}
- let html="";for(const item of snap.docs){const uid=item.id;const ps=await getDoc(doc(db,"publicProfiles",uid));if(ps.exists()){const p=ps.data();html+=`<div class="match-card"><img src="${safeText(photoList(p)[0]||"")}" alt=""><div><strong>${safeText(p.name||"THENNAL Member")}</strong><p>${safeText(p.city||"")}</p><button onclick="viewPublicProfile('${safeText(uid)}')">Profile</button> <button onclick="openDirectChat('${safeText(uid)}')">Chat</button> <button onclick="startDirectCall('${safeText(uid)}','audio')">Audio</button> <button onclick="startDirectCall('${safeText(uid)}','video')">Video</button></div></div>`;}}
- box.innerHTML=html||"<p>No favorite profiles available.</p>";
- }catch(e){console.error(e);box.textContent="Favorites unavailable.";}
-};
+
 window.loadMyProfile=async function(){
   if(!currentUser)return;
 
@@ -626,10 +681,26 @@ window.loadMyProfile=async function(){
         state:"",
         city:"",
         bio:"",
-        photoURLs:[]
+        photoURLs:[],
+        accountStatus:"active",
+        isIncognito:false
       };
     }
 
+    // Migrate older profiles to the explicit privacy default.
+    const privacyDefaults={
+      isIncognito:myProfile.isIncognito===true,
+      accountStatus:myProfile.accountStatus||"active"
+    };
+    myProfile={...myProfile,...privacyDefaults};
+    if(snap.exists()){
+      await setDoc(doc(db,"users",currentUser.uid),privacyDefaults,{merge:true});
+      if(myProfile.photoURLs?.length>=1){
+        await setDoc(doc(db,"publicProfiles",currentUser.uid),privacyDefaults,{merge:true});
+      }
+    }
+    const incognitoStatus=el("incognitoStatus");
+    if(incognitoStatus)incognitoStatus.textContent=myProfile.isIncognito?"Incognito is on. Your profile is hidden from Discover.":"Incognito is off.";
     const fields={pName:myProfile.name,pAge:myProfile.age,pGender:myProfile.gender,pCountry:myProfile.country,pState:myProfile.state,pCity:myProfile.city,pBio:myProfile.bio};
 
     Object.entries(fields).forEach(([id,value])=>{
@@ -654,6 +725,24 @@ window.loadMyProfile=async function(){
   }catch(error){
     console.error("Profile loading error:",error);
     toast("Could not load your profile.");
+  }
+};
+
+// INCognito privacy toggle
+window.toggleIncognito=async function(){
+  if(!currentUser)return;
+  const next=!(myProfile?.isIncognito===true);
+  try{
+    await setDoc(doc(db,"users",currentUser.uid),{isIncognito:next},{merge:true});
+    await setDoc(doc(db,"publicProfiles",currentUser.uid),{isIncognito:next},{merge:true});
+    myProfile={...myProfile,isIncognito:next};
+    const status=el("incognitoStatus");
+    if(status)status.textContent=next?"Incognito is on. Your profile is hidden from Discover.":"Incognito is off.";
+    toast(next?"Incognito enabled.":"Incognito disabled.");
+    await loadDiscover();
+  }catch(error){
+    console.error("Incognito update error:",error);
+    toast("Could not update Incognito. Check Firestore Rules.");
   }
 };
 
@@ -682,8 +771,15 @@ window.loadDiscover=async function(){
   container.innerHTML="<p>Loading profiles...</p>";
 
   try{
+    // Only fetch active public profiles. Firestore Rules enforce this filter,
+    // so paused/blocked profiles are not exposed to other members.
     const snap=await getDocs(
-      query(collection(db,"publicProfiles"),limit(50))
+      query(
+        collection(db,"publicProfiles"),
+        where("accountStatus","==","active"),
+        where("isIncognito","==",false),
+        limit(50)
+      )
     );
 
     discoverProfiles=[];
@@ -692,8 +788,18 @@ window.loadDiscover=async function(){
     const historySnap=await getDocs(collection(db,"userPrivate",currentUser.uid,"swipeHistory"));
     const swipedUids=new Set(historySnap.docs.map(d=>d.id));
 
+    // A block is mutual for discovery: neither member should see the other.
+    const [blockedByMeSnap,blockedMeSnap]=await Promise.all([
+      getDocs(query(collection(db,"blocks"),where("blockerUid","==",currentUser.uid),limit(500))),
+      getDocs(query(collection(db,"blocks"),where("blockedUid","==",currentUser.uid),limit(500)))
+    ]);
+    const blockedUids=new Set([
+      ...blockedByMeSnap.docs.map(d=>d.data().blockedUid),
+      ...blockedMeSnap.docs.map(d=>d.data().blockerUid)
+    ].filter(Boolean));
+
     snap.forEach(item=>{
-      if(item.id!==currentUser.uid&&!swipedUids.has(item.id)){
+      if(item.id!==currentUser.uid&&!swipedUids.has(item.id)&&!blockedUids.has(item.id)){
         const data=item.data();
         if(data.accountStatus!=="paused"&&data.accountStatus!=="blocked"&&data.isBlocked!==true){
           discoverProfiles.push({uid:item.id,...data});
@@ -738,7 +844,7 @@ window.sendLike=async function(targetUid){
       const matchId=[currentUser.uid,targetUid].sort().join("_");
 
       await setDoc(doc(db,"matches",matchId),{
-        users:[currentUser.uid,targetUid],
+        users:[currentUser.uid,targetUid].sort(),
         createdAt:serverTimestamp(),
         status:"active"
       });
@@ -883,38 +989,44 @@ window.viewPublicProfile=async function(uid){
   try{
     const snap=await getDoc(doc(db,"publicProfiles",uid));
     if(!snap.exists())return toast("Profile not found.");
-
     const profile=snap.data();
+    window.lastViewedPublicProfile=profile;window.lastViewedPublicProfileUid=uid;
+    if(profile.accountStatus==="paused"||profile.isIncognito===true)return toast("This profile is not available.");
     recordProfileVisit(uid);
-    const modal=el("publicProfileModal");
-    const content=el("publicProfileContent");
-
+    const modal=el("publicProfileModal"),content=el("publicProfileContent");
     if(!modal||!content)return toast("Profile viewer is unavailable.");
-
-    const photos=photoList(profile);
-
+    const photos=photoList(profile),avatar=photos[0]||"";
+    const interests=Array.isArray(profile.interests)?profile.interests:[];
     content.innerHTML=`
-      <h2>${safeText(profile.name||"THENNAL Member")}, ${safeText(profile.age||"")}</h2>
-      <div class="public-profile-photos">
-        ${photos.map((url,index)=>`
-          <img src="${safeText(url)}"
-            onclick="openPhotoViewer('${safeText(uid)}',${index})">
-        `).join("")}
+      <div class="th-profile-hero">
+       <div style="height:170px;background:linear-gradient(120deg,#3c0b37,#a30d68,#40105f);position:relative;overflow:hidden">
+        ${profile.coverURL?`<img class="th-profile-cover" src="${safeText(profile.coverURL)}" alt="Cover photo">`:''}
+        <div style="position:absolute;inset:auto 12px 12px auto"><span class="pill">${profile.isOnline===true?'🟢 Online':'⚫ Offline'}</span></div>
+       </div>
+       <div class="th-profile-summary">
+        ${avatar?`<img class="th-profile-avatar" src="${safeText(avatar)}" alt="Profile photo">`:''}
+        <div style="min-width:0"><h2 style="margin:0">${safeText(profile.name||"THENNAL Member")} ${profile.verified===true?'💙':''}</h2><p class="muted">@${safeText(profile.username||profile.name||'member')} · ${safeText(profile.age||'')} · ${safeText(profile.city||'')}${profile.country?', '+safeText(profile.country):''}</p></div>
+       </div>
       </div>
-      <p>${safeText(profile.city||"")}, ${safeText(profile.country||"")}</p>
-      <p>${safeText(profile.bio||"")}</p>
-      <button onclick="sendLike('${safeText(uid)}')">❤️ Like</button>
-      <button onclick="sendFriendRequest('${safeText(uid)}')">Add Friend</button>
-      <button onclick="sendReview('${safeText(uid)}')">Review</button>
-      <button onclick="closePublicProfile()">Close</button>
+      <div class="th-profile-stats"><div><strong>${Number(profile.postCount||0)}</strong><span>Posts</span></div><div><strong>${Number(profile.followerCount||0)}</strong><span>Followers</span></div><div><strong>${Number(profile.followingCount||0)}</strong><span>Following</span></div></div>
+      <div class="feature-card"><h3>💗 About Me</h3><p>${safeText(profile.bio||'')}</p><div class="th-profile-tags">${profile.relationshipGoal?`<span>🎯 ${safeText(profile.relationshipGoal)}</span>`:''}${interests.slice(0,8).map(x=>`<span>♡ ${safeText(x)}</span>`).join('')}${profile.personality?`<span>☺ ${safeText(profile.personality)}</span>`:''}</div></div>
+      <div class="th-social-tabs"><button class="active" onclick="switchProfileTab('posts',this)">▦ Posts</button><button onclick="switchProfileTab('photos',this)">▧ Photos (${photos.length})</button><button onclick="switchProfileTab('videos',this)">▷ Videos</button><button onclick="switchProfileTab('stories',this)">◉ Stories</button></div>
+      <div id="thPublicProfileTabContent" class="feature-card"><div class="public-profile-photos">${photos.map((url,index)=>`<img src="${safeText(url)}" alt="Profile photo ${index+1}" onclick="openPhotoViewer('${safeText(uid)}',${index})">`).join('')}</div>${profile.videoURL?`<video controls playsinline style="width:100%;max-height:280px;border-radius:12px" src="${safeText(profile.videoURL)}"></video>`:''}</div>
+      <div class="row"><button onclick="sendLike('${safeText(uid)}')">❤️ Like</button><button onclick="openDirectChat('${safeText(uid)}')">💬 Chat</button><button class="secondary" onclick="toggleFavorite('${safeText(uid)}')">☆ Favorite</button></div>
+      <div class="row"><button class="secondary" onclick="startCallForUser('${safeText(uid)}','audio')">📞 Call</button><button class="secondary" onclick="startCallForUser('${safeText(uid)}','video')">🎥 Video</button></div>
+      <button class="secondary" onclick="sendFriendRequest('${safeText(uid)}')">Add Friend</button> <button class="secondary" onclick="reportProfile('${safeText(uid)}')">Report</button>
     `;
-
     modal.classList.remove("hidden");
-
-  }catch(error){
-    console.error("Public profile error:",error);
-    toast("Could not open profile.");
-  }
+  }catch(error){console.error("Public profile error:",error);toast("Could not open profile.");}
+};
+window.switchProfileTab=function(tab,button){
+ const parent=button?.parentElement;parent?.querySelectorAll('button').forEach(b=>b.classList.remove('active'));button?.classList.add('active');
+ const target=el('thPublicProfileTabContent');if(!target)return;
+ const photos=photoList(window.lastViewedPublicProfile||{});
+ if(tab==='photos')target.innerHTML=`<div class="public-profile-photos">${photos.map((u,i)=>`<img src="${safeText(u)}" onclick="openPhotoViewer('${safeText(window.lastViewedPublicProfileUid||'')}',${i})">`).join('')}</div>`;
+ else if(tab==='videos')target.innerHTML=window.lastViewedPublicProfile?.videoURL?`<video controls playsinline style="width:100%" src="${safeText(window.lastViewedPublicProfile.videoURL)}"></video>`:'<p>No videos yet.</p>';
+ else if(tab==='stories'){loadStoriesForProfile(window.lastViewedPublicProfileUid,target);}
+ else target.innerHTML='<p>Posts will appear here when shared.</p>';
 };
 
 window.closePublicProfile=function(){
@@ -954,6 +1066,7 @@ window.saveProfile=async function(){
       photoURL:photos[0],
       ...(selectedProfileVideo?{videoURL:selectedProfileVideo}:{}),
       accountStatus:myProfile?.accountStatus||"active",
+      isIncognito:myProfile?.isIncognito===true,
       updatedAt:serverTimestamp()
     };
 
@@ -977,6 +1090,26 @@ window.saveProfile=async function(){
 // Cloudinary unsigned image upload (no API secret is used in the client).
 const CLOUDINARY_CLOUD_NAME = "ddv1lgnk";
 const CLOUDINARY_UPLOAD_PRESET = "thennal_profiles";
+async function uploadThennalMedia(file){
+ if(!file)throw new Error("Choose a file first.");
+ const isVideo=file.type.startsWith("video/");
+ if(!file.type.startsWith("image/")&&!isVideo)throw new Error("Choose an image or video.");
+ if(file.size>(isVideo?45:12)*1024*1024)throw new Error(isVideo?"Video must be under 45 MB.":"Image must be under 12 MB.");
+ const form=new FormData();form.append("file",file);form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+ const endpoint=isVideo?"video":"image";
+ const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${endpoint}/upload`,{method:"POST",body:form});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!result.secure_url)throw new Error(result.error?.message||"Media upload failed.");
+ return {url:result.secure_url,type:isVideo?"video":"image"};
+}
+window.previewStoryMedia=function(event){const file=event.target.files?.[0],box=el("storyMediaPreview");if(!box)return;box.innerHTML="";if(!file)return;const url=URL.createObjectURL(file);const node=document.createElement(file.type.startsWith("video/")?"video":"img");node.src=url;if(node.tagName==="VIDEO")node.controls=true;node.className="th-story-preview";box.appendChild(node);};
+window.sendChatMedia=async function(event){
+ const file=event.target.files?.[0];if(!file)return;
+ if(!currentUser||!activeChatId){toast("Open a chat first.");event.target.value="";return;}
+ try{toast("Uploading media…");const media=await uploadThennalMedia(file);await addDoc(collection(db,"chats",activeChatId,"messages"),{senderUid:currentUser.uid,type:media.type,mediaURL:media.url,createdAt:serverTimestamp()});toast("Media sent.");}
+ catch(error){console.error(error);toast(error.message||"Could not send media.");}
+ finally{event.target.value="";}
+};
 
 async function uploadThennalPhoto(file){
   if(!file || !file.type || !file.type.startsWith("image/")){
@@ -1201,15 +1334,12 @@ window.listenToMessages=function(){
         const bubble=document.createElement("div");
         bubble.className=own?"msg mine":"msg";
         if(message.type==="voice"&&message.audioData){
-          const audio=document.createElement("audio");
-          audio.controls=true;
-          audio.preload="metadata";
-          audio.src=message.audioData;
-          audio.style.maxWidth="100%";
-          bubble.appendChild(audio);
-        }else{
-          bubble.textContent=message.text||"";
-        }
+          const audio=document.createElement("audio");audio.controls=true;audio.preload="metadata";audio.src=message.audioData;audio.style.maxWidth="100%";bubble.appendChild(audio);
+        }else if(message.type==="image"&&message.mediaURL){
+          const img=document.createElement("img");img.src=message.mediaURL;img.alt="Shared photo";img.loading="lazy";bubble.appendChild(img);
+        }else if(message.type==="video"&&message.mediaURL){
+          const video=document.createElement("video");video.src=message.mediaURL;video.controls=true;video.playsInline=true;bubble.appendChild(video);
+        }else{bubble.textContent=message.text||"";}
         container.appendChild(bubble);
       });
 
@@ -1353,6 +1483,12 @@ window.rejectCall=async function(){
  if(el("callScreen")){el("callScreen").classList.add("hidden");el("callScreen").style.display="none";}
 };
 
+window.startCallForUser=async function(uid,type){
+ if(!uid||uid===currentUser?.uid)return toast("Choose another member.");
+ try{await window.openDirectChat(uid);if(activeChatUser===uid&&activeChatId)await window.startCall(type);else toast("Open a matched chat before calling.");}
+ catch(error){console.error(error);toast("Could not prepare the call. Open the chat first.");}
+};
+
 window.startCall=async function(type){
   if(!currentUser||!activeChatId||!activeChatUser)return toast("Choose a member first.");
   if(type!=="audio"&&type!=="video")return;
@@ -1476,9 +1612,19 @@ window.loadFeatureData=async function(){
         )
       );
 
-      output.textContent=snap.empty
-        ?"No saved items yet."
-        :snap.size+" saved item(s)";
+      if(feature==="visitors"){
+        output.innerHTML=snap.empty
+          ?"No profile visitors yet."
+          :snap.docs.map(d=>{
+            const v=d.data();
+            const when=v.visitedAt?.toDate?.();
+            return `<div class="visitor-row">Member visited your profile${when?" · "+safeText(when.toLocaleString()):""}</div>`;
+          }).join("");
+      }else{
+        output.textContent=snap.empty
+          ?"No saved items yet."
+          :snap.size+" saved item(s)";
+      }
     }
 
     const score=el("completionScore");
@@ -1553,43 +1699,10 @@ window.addFavorite=async function(targetUid){
 };
 
 // PAUSE ACCOUNT
-window.pauseAccount=async function(){
-  if(!currentUser)return;
 
-  const confirmPause=confirm(
-    "Pause your THENNAL account? Your profile may be hidden while paused."
-  );
-
-  if(!confirmPause)return;
-
-  try{
-    await savePrivateFeature("accessibility",{
-      setting:"accountPauseRequested",
-      value:true
-    });
-
-    toast("Pause request saved. Profile visibility rules must also be configured.");
-  }catch(error){
-    toast("Could not save pause request.");
-  }
-};
 
 // SAFE MEET PLAN
-window.saveSafeMeetPlan=async function(){
-  if(!currentUser)return;
 
-  const place=el("safeMeetPlace")?.value.trim()||"";
-  const time=el("safeMeetTime")?.value||"";
-  const contact=el("safeMeetContact")?.value.trim()||"";
-
-  if(!place)return toast("Enter your meeting place.");
-
-  await savePrivateFeature("safeMeet",{
-    place,
-    time,
-    emergencyContact:contact
-  });
-};
 
 // REPORT A PROFILE
 window.reportProfile=async function(targetUid){
@@ -1672,81 +1785,62 @@ window.submitSupportTicket=async function(){
 // PART 7 - COMMUNITY & ADMIN
 // ===============================
 
-// PROFILE VERIFICATION REQUEST
-window.requestVerification=async function(){
-  if(!currentUser)return;
 
-  try{
-    await setDoc(
-      doc(db,"verificationRequests",currentUser.uid),
-      {
-        uid:currentUser.uid,
-        email:currentUser.email,
-        status:"pending",
-        createdAt:serverTimestamp()
-      }
-    );
 
-    toast("Verification request submitted.");
-
-  }catch(error){
-    console.error(error);
-    toast("Could not submit verification request.");
-  }
-};
 
 // CREATE STORY
 window.createStory=async function(){
-  if(!currentUser)return;
-
-  const text=el("storyText")?.value.trim()||"";
-  if(!text)return toast("Write something for your story.");
-
-  try{
-    await addDoc(collection(db,"stories"),{
-      uid:currentUser.uid,
-      text:text.slice(0,500),
-      createdAt:serverTimestamp(),
-      expiresAt:Date.now()+24*60*60*1000
-    });
-
-    el("storyText").value="";
-    toast("Story published.");
-    await loadStories();
-
-  }catch(error){
-    console.error(error);
-    toast("Could not publish story.");
-  }
+ if(!currentUser)return;
+ const text=el("storyText")?.value.trim()||"";
+ const file=el("storyMediaFile")?.files?.[0]||null;
+ if(!text&&!file)return toast("Add text, a photo or a video to your story.");
+ try{
+  let media={type:"text",url:""};
+  if(file){toast("Uploading story media…");media=await uploadThennalMedia(file);}
+  await addDoc(collection(db,"stories"),{uid:currentUser.uid,type:media.type,text:text.slice(0,500),mediaURL:media.url,createdAt:serverTimestamp(),expiresAt:Date.now()+24*60*60*1000});
+  if(el("storyText"))el("storyText").value="";if(el("storyMediaFile"))el("storyMediaFile").value="";if(el("storyMediaPreview"))el("storyMediaPreview").innerHTML="";
+  toast("Story published.");await loadStories();
+ }catch(error){console.error(error);toast(error.message||"Could not publish story.");}
 };
 
 // LOAD STORIES
 window.loadStories=async function(){
-  const container=el("storiesList");
-  if(!container)return;
-
-  try{
-    const snap=await getDocs(
-      query(collection(db,"stories"),limit(50))
-    );
-
-    const stories=snap.docs
-      .map(item=>({id:item.id,...item.data()}))
-      .filter(item=>!item.expiresAt||item.expiresAt>Date.now());
-
-    container.innerHTML=stories.length
-      ?stories.map(story=>`
-        <div class="feature-card">
-          <strong>${safeText(story.uid===currentUser?.uid?"Your Story":"THENNAL Member")}</strong>
-          <p>${safeText(story.text||"")}</p>
-        </div>
-      `).join("")
-      :"<p>No stories available.</p>";
-
-  }catch(error){
-    console.error(error);
-    container.innerHTML="<p>Could not load stories.</p>";
-  }
+ const container=el("storiesList");if(!container||!currentUser)return;
+ try{
+  // Fetch stories per eligible profile so Firestore Rules can enforce owner-specific privacy.
+  const [profilesSnap,ownSnap,blockedByMeSnap,blockedMeSnap]=await Promise.all([
+   getDocs(query(collection(db,"publicProfiles"),where("accountStatus","==","active"),where("isIncognito","==",false),limit(60))),
+   getDocs(query(collection(db,"stories"),where("uid","==",currentUser.uid),where("expiresAt",">",Date.now()),limit(20))),
+   getDocs(query(collection(db,"blocks"),where("blockerUid","==",currentUser.uid),limit(500))),
+   getDocs(query(collection(db,"blocks"),where("blockedUid","==",currentUser.uid),limit(500)))
+  ]);
+  const blocked=new Set();
+  blockedByMeSnap.docs.forEach(d=>blocked.add(d.data().blockedUid));
+  blockedMeSnap.docs.forEach(d=>blocked.add(d.data().blockerUid));
+  const owners=[...new Set(profilesSnap.docs.map(d=>d.id).filter(uid=>uid!==currentUser.uid&&!blocked.has(uid)))];
+  const batches=await Promise.all(owners.map(async uid=>{
+   try{return await getDocs(query(collection(db,"stories"),where("uid","==",uid),where("expiresAt",">",Date.now()),limit(20)));}
+   catch(e){console.warn("Story hidden by privacy rules:",uid,e.code||e.message);return null;}
+  }));
+  const stories=[...ownSnap.docs,...batches.filter(Boolean).flatMap(x=>x.docs)]
+   .map(d=>({id:d.id,...d.data()})).filter(x=>x.expiresAt>Date.now())
+   .sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)).slice(0,80);
+  window.thennalStories=stories;
+  container.innerHTML=stories.length?`<div class="th-story-strip"><div class="th-story-card" onclick="showPage('features')"><div class="th-story-add">＋</div><small>Add Story</small></div>${stories.map((st,i)=>`<div class="th-story-card" onclick="openStoryViewer(${i})">${st.mediaURL?(st.type==='video'?`<video muted playsinline src="${safeText(st.mediaURL)}"></video>`:`<img loading="lazy" src="${safeText(st.mediaURL)}" alt="Story">`):`<div class="th-story-add">♡</div>`}<small>${safeText(st.uid===currentUser?.uid?'My Story':'THENNAL Member')}</small></div>`).join('')}</div>`:"<p>No stories available. Add the first one.</p>";
+ }catch(error){console.error(error);container.innerHTML="<p>Could not load stories. Check profile/block permissions.</p>";}
+};
+window.openStoryViewer=function(index){
+ const story=window.thennalStories?.[index];if(!story)return;
+ el('thStoryOwner').textContent=story.uid===currentUser?.uid?'My Story':'THENNAL Member';
+ const media=el('thStoryViewerMedia');
+ media.innerHTML=story.mediaURL?(story.type==='video'?`<video controls autoplay playsinline src="${safeText(story.mediaURL)}"></video>`:`<img src="${safeText(story.mediaURL)}" alt="Story">`):`<div class="th-story-viewer-text">${safeText(story.text||'')}</div>`;
+ el('thStoryViewerCaption').textContent=story.mediaURL?(story.text||''):'';
+ el('thStoryViewer').classList.add('open');
+};
+window.closeStoryViewer=function(){el('thStoryViewer')?.classList.remove('open');el('thStoryViewerMedia').innerHTML='';};
+window.loadStoriesForProfile=async function(uid,target){
+ try{const snap=await getDocs(query(collection(db,'stories'),where('uid','==',uid),where('expiresAt','>',Date.now()),limit(40)));const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.uid===uid&&x.expiresAt>Date.now());target.innerHTML=rows.length?rows.map(x=>x.mediaURL?(x.type==='video'?`<video controls playsinline style="width:100%;max-height:240px" src="${safeText(x.mediaURL)}"></video>`:`<img style="width:100%;max-height:240px;object-fit:cover" src="${safeText(x.mediaURL)}">`):`<p>${safeText(x.text||'')}</p>`).join(''):'<p>No active stories.</p>';}
+ catch(e){console.error(e);target.textContent='Stories unavailable or hidden by privacy settings.';}
 };
 
 // CREATE COMMUNITY POST
@@ -1826,6 +1920,10 @@ window.createEvent=async function(){
       createdAt:serverTimestamp()
     });
 
+    el("eventTitle").value="";
+    el("eventPlace").value="";
+    el("eventDate").value="";
+    el("eventDescription").value="";
     toast("Event submitted.");
     await loadEvents();
 
@@ -1882,13 +1980,12 @@ window.loadAdmin=async function(){
   container.innerHTML="<p>Loading admin dashboard...</p>";
 
   try{
-    const [usersSnap,likesSnap,matchesSnap,reportsSnap,verifySnap]=
+    const [usersSnap,likesSnap,matchesSnap,reportsSnap]=
       await Promise.all([
         getDocs(query(collection(db,"users"),limit(500))),
         getDocs(query(collection(db,"likes"),limit(500))),
         getDocs(query(collection(db,"matches"),limit(500))),
-        getDocs(query(collection(db,"reports"),limit(500))),
-        getDocs(query(collection(db,"verificationRequests"),limit(500)))
+        getDocs(query(collection(db,"reports"),limit(500)))
       ]);
 
     el("statUsers").textContent=usersSnap.size;
@@ -1896,7 +1993,6 @@ window.loadAdmin=async function(){
     el("statBlocked").textContent=usersSnap.docs.filter(d=>d.data().accountStatus==="blocked").length;
     el("statMatches").textContent=matchesSnap.size;
     el("statReports").textContent=reportsSnap.size;
-    el("statVerify").textContent=verifySnap.docs.filter(d=>d.data().status==="pending").length;
     adminProfiles=usersSnap.docs.map(d=>({uid:d.id,...d.data()}));
     container.innerHTML=`
       <div class="admin-stats">
@@ -1916,35 +2012,10 @@ window.loadAdmin=async function(){
           <h3>Reports</h3>
           <strong>${reportsSnap.size}</strong>
         </div>
-        <div class="feature-card">
-          <h3>Verification Requests</h3>
-          <strong>${verifySnap.size}</strong>
-        </div>
       </div>
     `;
 
     renderAdminUsers();
-    const verifyContainer=el("adminVerifications");
-
-    if(verifyContainer){
-      verifyContainer.innerHTML=verifySnap.empty
-        ?"<p>No verification requests.</p>"
-        :verifySnap.docs.map(item=>{
-          const request=item.data();
-          return `
-            <div class="feature-card">
-              <p>${safeText(request.email||request.uid||"User")}</p>
-              <p>Status: ${safeText(request.status||"pending")}</p>
-              <button onclick="reviewVerification('${safeText(item.id)}','approved')">
-                Approve
-              </button>
-              <button onclick="reviewVerification('${safeText(item.id)}','rejected')">
-                Reject
-              </button>
-            </div>`;
-        }).join("");
-    }
-
     const reportsContainer=el("adminReports");
 
     if(reportsContainer){
@@ -1965,35 +2036,6 @@ window.loadAdmin=async function(){
     console.error("Admin dashboard error:",error);
     container.innerHTML=
       "<p>Admin data unavailable. Check admin Firestore permissions.</p>";
-  }
-};
-
-// ADMIN APPROVE / REJECT VERIFICATION
-window.reviewVerification=async function(uid,status){
-  if(!currentUser||currentUser.email!==ADMIN_EMAIL)return;
-  if(!["approved","rejected"].includes(status))return;
-
-  try{
-    await updateDoc(doc(db,"verificationRequests",uid),{
-      status,
-      reviewedAt:serverTimestamp(),
-      reviewedBy:currentUser.email
-    });
-
-    await setDoc(doc(db,"users",uid),{
-      verificationStatus:status
-    },{merge:true});
-
-    await setDoc(doc(db,"publicProfiles",uid),{
-      verificationStatus:status
-    },{merge:true});
-
-    toast("Verification "+status+".");
-    await loadAdmin();
-
-  }catch(error){
-    console.error(error);
-    toast("Could not update verification. Check Firestore rules.");
   }
 };
 
@@ -2086,7 +2128,12 @@ window.loadDailyFive=async function(){
 
   try{
     const snap=await getDocs(
-      query(collection(db,"publicProfiles"),limit(100))
+      query(
+        collection(db,"publicProfiles"),
+        where("accountStatus","==","active"),
+        where("isIncognito","==",false),
+        limit(100)
+      )
     );
 
     const candidates=snap.docs
@@ -2127,7 +2174,12 @@ window.loadSmartRecommendations=async function(){
 
   try{
     const snap=await getDocs(
-      query(collection(db,"publicProfiles"),limit(100))
+      query(
+        collection(db,"publicProfiles"),
+        where("accountStatus","==","active"),
+        where("isIncognito","==",false),
+        limit(100)
+      )
     );
 
     const myInterests=(myProfile?.interests||[]).map(x=>String(x).toLowerCase());
@@ -2178,7 +2230,7 @@ window.swipeProfile=async function(targetUid,direction){
     if(direction==="right"){
       await sendLike(targetUid);
     }else{
-      toast("Skipped. You can undo your last swipe.");
+      toast("Skipped. ");
     }
     await loadDiscover();
   }catch(error){
@@ -2208,40 +2260,7 @@ window.superLike=async function(targetUid){
 };
 
 // UNDO LAST SWIPE
-window.undoLastSwipe=async function(){
-  if(!currentUser)return;
-  try{
-    const historyRef=collection(db,"userPrivate",currentUser.uid,"swipeHistory");
-    const snap=await getDocs(historyRef);
-    if(snap.empty){toast("There is no swipe to undo.");return;}
 
-    const entries=snap.docs.map(d=>({ref:d.ref,id:d.id,data:d.data()}));
-    entries.sort((a,b)=>{
-      const at=a.data.createdAt?.toMillis?.()||0;
-      const bt=b.data.createdAt?.toMillis?.()||0;
-      return bt-at;
-    });
-    const latest=entries[0];
-    const targetUid=latest.data.targetUid||latest.id;
-    const direction=latest.data.direction;
-
-    // Never remove an established match as a side effect of Undo.
-    const matchId=[currentUser.uid,targetUid].sort().join("_");
-    const matchSnap=await getDoc(doc(db,"matches",matchId));
-    if(direction==="right"&&!latest.data.previousLike&&!matchSnap.exists()){
-      await deleteDoc(doc(db,"likes",currentUser.uid+"_"+targetUid));
-    }
-    await deleteDoc(latest.ref);
-    lastSwipeRecord=null;
-    toast(matchSnap.exists()&&direction==="right"
-      ?"Swipe undone. Existing match was kept; unmatch it separately if needed."
-      :"Last swipe undone.");
-    await loadDiscover();
-  }catch(error){
-    console.error("Undo swipe error:",error);
-    toast("Could not undo swipe. Check Firestore permissions.");
-  }
-};
 
 // COMPATIBILITY SCORE
 window.calculateCompatibility=function(profile){
@@ -2300,8 +2319,8 @@ window.startVoiceMessage=async function(){
       const blob=new Blob(voiceChunks,{type:voiceChunks[0]?.type||"audio/webm"});
 
       if(!blob.size)return toast("No voice was recorded.");
-      if(blob.size>900000){
-        return toast("Voice message is too large.");
+      if(blob.size>650000){
+        return toast("Voice message is too large. Please record a shorter clip.");
       }
 
       const reader=new FileReader();
@@ -2370,11 +2389,6 @@ window.toggleLowData=async function(enabled){
   toast(enabled?"Low data mode enabled.":"Low data mode disabled.");
 };
 
-// CHAT TRANSLATION PLACEHOLDER
-window.translateMessage=function(){
-  toast("Translation service needs an external translation API.");
-};
-
 // SMART NOTIFICATION PREFERENCE
 window.saveNotificationPreference=async function(enabled){
   await savePrivateFeature("notifications",{
@@ -2406,10 +2420,19 @@ window.requestPrivatePhotoAccess=async function(targetUid){
 
 // DATE PLANNER
 window.saveDatePlan=async function(){
+  if(!currentUser)return;
   const idea=el("safeMeetPlan")?.value.trim()||"";
-  const place=el("safeContact")?.value.trim()||"";
+  const trustedContact=el("safeContact")?.value.trim()||"";
   if(!idea)return toast("Enter your private meeting plan.");
-  await savePrivateFeature("datePlanner",{idea:idea.slice(0,300),trustedContact:place.slice(0,300)});
+  try{
+    const payload={idea:idea.slice(0,500),trustedContact:trustedContact.slice(0,300)};
+    await savePrivateFeature("datePlanner",payload);
+    await savePrivateFeature("safeMeet",payload);
+    toast("Private date plan and Safe Meet details saved.");
+  }catch(error){
+    console.error("Date plan save error:",error);
+    toast("Could not save your private plan.");
+  }
 };
 
 // VISITOR TRACKING
@@ -2417,12 +2440,13 @@ window.recordProfileVisit=async function(ownerUid){
   if(!currentUser||!ownerUid||ownerUid===currentUser.uid)return;
 
   try{
-    await addDoc(
-      collection(db,"userPrivate",ownerUid,"visitors"),
+    await setDoc(
+      doc(db,"userPrivate",ownerUid,"visitors",currentUser.uid),
       {
         visitorUid:currentUser.uid,
         visitedAt:serverTimestamp()
-      }
+      },
+      {merge:true}
     );
   }catch(error){
     console.warn("Visitor record unavailable:",error);
@@ -2512,16 +2536,8 @@ window.loadLoginHistory=async function(){
  catch(e){console.error(e);box.textContent="Login history unavailable. Check Firestore rules.";}
 };
 window.sendSupportTicket=window.submitSupportTicket;
-window.createStory=async function(){
- const text=prompt("Write a short story (visible to members):");if(!text?.trim())return;
- try{await addDoc(collection(db,"stories"),{uid:currentUser.uid,text:text.trim().slice(0,500),createdAt:serverTimestamp(),expiresAt:Date.now()+86400000});toast("Story published for 24 hours.");await loadStories();}
- catch(e){console.error(e);toast("Could not publish story.");}
-};
-window.createEvent=async function(){
- const title=prompt("Event title:");if(!title?.trim())return;const place=prompt("Event location (city / online):");if(!place?.trim())return;const date=prompt("Event date (YYYY-MM-DD):");if(!date?.trim())return;const description=prompt("Event details (optional):")||"";
- try{await addDoc(collection(db,"events"),{ownerUid:currentUser.uid,title:title.trim().slice(0,120),place:place.trim().slice(0,200),date:date.trim(),description:description.slice(0,1000),createdAt:serverTimestamp()});toast("Event submitted.");await loadEvents();}
- catch(e){console.error(e);toast("Could not create event.");}
-};
+
+
 window.previewPhotos=window.handlePhotoSelection;
 
 // ===============================
@@ -2616,6 +2632,118 @@ if(el("getStartedPage")){el("getStartedPage").classList.add("hidden");el("getSta
 if(el("appPage"))el("appPage").classList.add("hidden");
 if(el("bottomNav"))el("bottomNav").classList.add("hidden");
 setTimeout(()=>{if(!currentUser){const page=el("getStartedPage");if(page){page.classList.remove("hidden");page.style.display="flex";}}},7000);
+
+
+// LIVE BROADCASTING: WebRTC peer-to-peer rooms with Firestore signaling.
+let activeLiveStreamId=null, liveLocalStream=null, liveRole=null, liveUnsubs=[], livePeerMap=new Map(), liveViewerPeer=null;
+const LIVE_ICE_SERVERS={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+function clearLiveListeners(){liveUnsubs.forEach(fn=>{try{fn()}catch(_){}});liveUnsubs=[];}
+function liveSub(path){return collection(db,...path.split('/'));}
+window.refreshLiveStreams=async function(){
+ const box=el('liveNowList');if(!box||!currentUser)return;
+ try{
+  // Read eligible public profiles first, then fetch each host's own live-room
+  // document individually. A broad liveStreams query cannot be safely filtered
+  // by per-viewer block rules in Firestore query authorization.
+  const profilesSnap=await getDocs(query(collection(db,'publicProfiles'),where('accountStatus','==','active'),where('isIncognito','==',false),limit(80)));
+  const candidates=profilesSnap.docs.filter(d=>d.id!==currentUser.uid);
+  const checks=await Promise.all(candidates.map(async profileDoc=>{
+   try{const liveSnap=await getDoc(doc(db,'liveStreams',profileDoc.id));
+    if(!liveSnap.exists())return null;
+    const data=liveSnap.data();
+    if(data.status!=='live'||data.hostUid!==profileDoc.id)return null;
+    return {id:liveSnap.id,...data,hostPhoto:data.hostPhoto||profileDoc.data().photoURL||'',hostName:data.hostName||profileDoc.data().name||'Member'};
+   }catch(_){return null;}
+  }));
+  const rows=checks.filter(Boolean);
+  box.innerHTML=rows.length?rows.map(x=>`<div class="live-chip" onclick="joinLiveStream('${safeText(x.id)}')"><img src="${safeText(x.hostPhoto||'')}" onerror="this.style.opacity='.25'"><div>${safeText(x.hostName||'Member')}</div><small><span class="live-dot"></span>LIVE</small></div>`).join(''):'<span class="muted">No one is live right now.</span>';
+ }catch(e){console.error('Live list',e);box.textContent='Live list unavailable.';}
+};
+window.startLiveBroadcast=async function(){
+ if(!currentUser)return toast('Please sign in first.');
+ if(!navigator.mediaDevices?.getUserMedia)return toast('Camera and microphone are not available in this browser.');
+ try{liveLocalStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});
+  const ref=doc(db,'liveStreams',currentUser.uid);await setDoc(ref,{hostUid:currentUser.uid,hostName:myProfile?.name||currentUser.displayName||'THENNAL member',hostPhoto:myProfile?.photoURL||'',status:'live',createdAt:Date.now(),endedAt:null},{merge:false});
+  activeLiveStreamId=ref.id;liveRole='host';el('liveRoom')?.classList.remove('hidden');el('liveRoomTitle').textContent='You are Live';el('liveLocalVideo').srcObject=liveLocalStream;el('liveLocalVideo').classList.remove('hidden');el('liveRemoteVideo').classList.add('hidden');el('liveEndButton').classList.remove('hidden');el('liveLeaveButton').classList.add('hidden');
+  clearLiveListeners();
+  liveUnsubs.push(onSnapshot(collection(db,'liveStreams',ref.id,'offers'),async snap=>{for(const offerDoc of snap.docs){if(livePeerMap.has(offerDoc.id))continue;try{const pc=new RTCPeerConnection(LIVE_ICE_SERVERS);livePeerMap.set(offerDoc.id,pc);liveLocalStream.getTracks().forEach(t=>pc.addTrack(t,liveLocalStream));pc.onicecandidate=e=>{if(e.candidate)addDoc(collection(db,'liveStreams',ref.id,'hostCandidates',offerDoc.id,'items'),e.candidate.toJSON()).catch(console.error);};await pc.setRemoteDescription(new RTCSessionDescription(offerDoc.data().offer));const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await setDoc(doc(db,'liveStreams',ref.id,'answers',offerDoc.id),{answer:{type:answer.type,sdp:answer.sdp},hostUid:currentUser.uid});const unsub=onSnapshot(collection(db,'liveStreams',ref.id,'viewerCandidates',offerDoc.id,'items'),cs=>cs.docChanges().forEach(ch=>{if(ch.type==='added')pc.addIceCandidate(new RTCIceCandidate(ch.doc.data())).catch(console.error);}));liveUnsubs.push(unsub);pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)){pc.close();livePeerMap.delete(offerDoc.id);}};}catch(e){console.error('Viewer connection',e);}}}));
+  liveUnsubs.push(onSnapshot(collection(db,'liveStreams',ref.id,'viewers'),snap=>{
+   el('liveViewerCount').textContent=`${snap.size} viewers`;
+   // Close host-side peer connections immediately when a viewer leaves.
+   snap.docChanges().filter(change=>change.type==='removed').forEach(change=>{
+    const viewerUid=change.doc.id, peer=livePeerMap.get(viewerUid);
+    if(peer){peer.close();livePeerMap.delete(viewerUid);}
+    // Host removes its answer and host-side ICE candidates for the departed viewer.
+    deleteDoc(doc(db,'liveStreams',ref.id,'answers',viewerUid)).catch(console.error);
+    getDocs(collection(db,'liveStreams',ref.id,'hostCandidates',viewerUid,'items'))
+      .then(cs=>Promise.all(cs.docs.map(item=>deleteDoc(item.ref))))
+      .catch(console.error);
+   });
+  }));
+  watchLiveComments(ref.id);toast('You are live. Keep this screen open.');await refreshLiveStreams();
+ }catch(e){console.error(e);liveLocalStream?.getTracks().forEach(t=>t.stop());liveLocalStream=null;toast(e.message||'Could not start live broadcast.');}
+};
+window.joinLiveStream=async function(streamId){
+ if(!currentUser||!streamId)return;
+ try{const streamRef=doc(db,'liveStreams',streamId),streamSnap=await getDoc(streamRef);if(!streamSnap.exists()||streamSnap.data().status!=='live')return toast('This live stream has ended.');
+  activeLiveStreamId=streamId;liveRole='viewer';el('liveRoom')?.classList.remove('hidden');el('liveRoomTitle').textContent=`${streamSnap.data().hostName||'Member'} is Live`;el('liveLocalVideo').classList.add('hidden');el('liveRemoteVideo').classList.remove('hidden');el('liveEndButton').classList.add('hidden');el('liveLeaveButton').classList.remove('hidden');
+  const viewerRef=doc(db,'liveStreams',streamId,'viewers',currentUser.uid);await setDoc(viewerRef,{uid:currentUser.uid,name:myProfile?.name||'Viewer',joinedAt:Date.now()});
+  liveViewerPeer=new RTCPeerConnection(LIVE_ICE_SERVERS);liveViewerPeer.ontrack=e=>{el('liveRemoteVideo').srcObject=e.streams[0];};liveViewerPeer.onicecandidate=e=>{if(e.candidate)addDoc(collection(db,'liveStreams',streamId,'viewerCandidates',currentUser.uid,'items'),e.candidate.toJSON()).catch(console.error);};
+  const offer=await liveViewerPeer.createOffer();await liveViewerPeer.setLocalDescription(offer);await setDoc(doc(db,'liveStreams',streamId,'offers',currentUser.uid),{offer:{type:offer.type,sdp:offer.sdp},viewerUid:currentUser.uid});
+  clearLiveListeners();liveUnsubs.push(onSnapshot(doc(db,'liveStreams',streamId,'answers',currentUser.uid),async snap=>{if(snap.exists()&&!liveViewerPeer.currentRemoteDescription)await liveViewerPeer.setRemoteDescription(new RTCSessionDescription(snap.data().answer));}));
+  liveUnsubs.push(onSnapshot(collection(db,'liveStreams',streamId,'hostCandidates',currentUser.uid,'items'),snap=>snap.docChanges().forEach(ch=>{if(ch.type==='added')liveViewerPeer.addIceCandidate(new RTCIceCandidate(ch.doc.data())).catch(console.error);})));
+  liveUnsubs.push(onSnapshot(streamRef,snap=>{if(!snap.exists()||snap.data().status!=='live'){toast('Live stream ended.');leaveLiveStream();}}));watchLiveComments(streamId);
+ }catch(e){console.error(e);toast(e.message||'Could not join live stream.');await leaveLiveStream();}
+};
+function watchLiveComments(streamId){
+ const target=el('liveComments');
+ if(target)liveUnsubs.push(onSnapshot(query(collection(db,'liveStreams',streamId,'comments'),orderBy('createdAt','asc'),limit(100)),snap=>{target.innerHTML=snap.docs.map(d=>`<p><b>${safeText(d.data().name||'Member')}:</b> ${safeText(d.data().text||'')}</p>`).join('');target.scrollTop=target.scrollHeight;}));
+ const reactions=el('liveReactions');
+ if(reactions)liveUnsubs.push(onSnapshot(query(collection(db,'liveStreams',streamId,'reactions'),orderBy('createdAt','desc'),limit(20)),snap=>{reactions.innerHTML=snap.docs.map(d=>`<span class="live-reaction" title="${safeText(d.data().uid||'Viewer')}">${safeText(d.data().reaction||'❤️')}</span>`).join(' ');}));
+}
+window.sendLiveComment=async function(){const input=el('liveCommentInput'),textValue=input?.value.trim();if(!activeLiveStreamId||!textValue||!currentUser)return;try{await addDoc(collection(db,'liveStreams',activeLiveStreamId,'comments'),{uid:currentUser.uid,name:myProfile?.name||'Member',text:textValue,createdAt:Date.now()});input.value='';}catch(e){console.error(e);toast('Could not send comment.');}};
+window.sendLiveReaction=async function(reaction){if(!activeLiveStreamId||!currentUser)return;try{await addDoc(collection(db,'liveStreams',activeLiveStreamId,'reactions'),{uid:currentUser.uid,reaction,createdAt:Date.now()});toast(reaction);}catch(e){console.error(e);toast('Could not send reaction.');}};
+window.stopLiveBroadcast=async function(){
+ if(!activeLiveStreamId||liveRole!=='host')return;
+ const streamId=activeLiveStreamId;
+ try{
+  // Mark the room ended first so viewers receive the end signal immediately.
+  await updateDoc(doc(db,'liveStreams',streamId),{status:'ended',endedAt:Date.now()});
+  const viewers=await getDocs(collection(db,'liveStreams',streamId,'viewers'));
+  for(const viewer of viewers.docs){
+   const viewerUid=viewer.id,peer=livePeerMap.get(viewerUid);
+   if(peer)peer.close();
+   livePeerMap.delete(viewerUid);
+   await Promise.all([
+    deleteDoc(doc(db,'liveStreams',streamId,'answers',viewerUid)).catch(()=>{}),
+    deleteDoc(doc(db,'liveStreams',streamId,'offers',viewerUid)).catch(()=>{}),
+    (async()=>{
+     const candidates=await getDocs(collection(db,'liveStreams',streamId,'hostCandidates',viewerUid,'items'));
+     await Promise.all(candidates.docs.map(item=>deleteDoc(item.ref).catch(()=>{})));
+    })(),
+    deleteDoc(doc(db,'liveStreams',streamId,'viewers',viewerUid)).catch(()=>{})
+   ]);
+  }
+ }catch(e){console.error('Live end cleanup',e);toast('Live ended; some temporary signaling records may remain.');}
+ for(const pc of livePeerMap.values())pc.close();livePeerMap.clear();
+ liveLocalStream?.getTracks().forEach(t=>t.stop());liveLocalStream=null;
+ closeLiveRoom();await refreshLiveStreams();
+};
+window.leaveLiveStream=async function(){
+ const id=activeLiveStreamId, uid=currentUser?.uid;
+ if(id&&liveRole==='viewer'&&uid){
+  try{
+   // Remove the viewer presence and its signaling documents so the host does not
+   // keep an obsolete peer connection after the viewer leaves.
+   await deleteDoc(doc(db,'liveStreams',id,'viewers',uid));
+   await deleteDoc(doc(db,'liveStreams',id,'offers',uid));
+   const candidateSnap=await getDocs(collection(db,'liveStreams',id,'viewerCandidates',uid,'items'));
+   await Promise.all(candidateSnap.docs.map(item=>deleteDoc(item.ref)));
+  }catch(e){console.error('Live viewer cleanup',e);toast('Left the live room; some temporary signaling data may remain.');}
+ }
+ liveViewerPeer?.close();liveViewerPeer=null;closeLiveRoom();
+};
+window.closeLiveRoom=function(){clearLiveListeners();if(liveRole==='host'&&liveLocalStream){liveLocalStream.getTracks().forEach(t=>t.stop());liveLocalStream=null;}for(const pc of livePeerMap.values())pc.close();livePeerMap.clear();liveViewerPeer?.close();liveViewerPeer=null;activeLiveStreamId=null;liveRole=null;const room=el('liveRoom');if(room)room.classList.add('hidden');if(el('liveRemoteVideo'))el('liveRemoteVideo').srcObject=null;if(el('liveLocalVideo'))el('liveLocalVideo').srcObject=null;};
 
 console.log("THENNAL ❤️ Connect Hearts initialized.");
 </script>
