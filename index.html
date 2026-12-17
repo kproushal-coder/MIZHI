@@ -112,6 +112,23 @@ button,.th-media-action,.th-send{box-shadow:0 0 12px #ff299b55;border:1px solid 
 .live-strip{border:1px solid #ff3d9a;border-radius:18px;padding:12px;margin:12px 0;background:linear-gradient(135deg,#24051f,#160c25);box-shadow:0 0 18px #ff168955}
 .live-strip-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff315d;box-shadow:0 0 10px #ff315d;margin-right:6px}.live-list{display:flex;gap:10px;overflow:auto;padding:10px 2px}.live-chip{min-width:92px;text-align:center;cursor:pointer}.live-chip img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid #ff3d9a;box-shadow:0 0 12px #ff3d9a}.live-stage{position:relative;background:#08040d;border:1px solid #ff3d9a;border-radius:18px;overflow:hidden;min-height:240px}.live-stage video{width:100%;max-height:65vh;object-fit:contain;background:#08040d}.live-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.live-comments{max-height:180px;overflow:auto;padding:8px;background:#160b20;border-radius:12px;margin-top:8px}.live-comments p{margin:5px 0}.live-actions{display:flex;gap:8px;margin-top:8px}.live-actions input{flex:1;min-width:0}
 
+
+/* Approved THENNAL demo refinements: cleaner nav and WhatsApp-style chat */
+#bottomNav button{border:0!important;box-shadow:none!important;outline:0;background:transparent!important;border-radius:0!important;min-height:58px;font-weight:700}
+#bottomNav button.active{color:#ff55ad!important;background:linear-gradient(180deg,#35102f88,transparent)!important}
+#bottomNav{border-top:1px solid #ff4eae;background:#17091f;box-shadow:0 -5px 18px #ff2b9b20}
+.th-chat-screen{margin:10px 0 18px;border:1px solid #87305f;border-radius:18px;overflow:hidden;background:#100713;box-shadow:0 0 18px #ff249b22}
+.th-chat-topbar{display:flex;align-items:center;gap:9px;padding:10px;background:linear-gradient(110deg,#26102b,#190b25);border-bottom:1px solid #6d2458}
+.th-chat-back,.th-chat-call{padding:8px 11px;min-width:38px;border-radius:50%;background:#382044;box-shadow:none}
+.th-chat-person{display:flex;align-items:center;gap:9px;flex:1;min-width:0}.th-chat-person strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.th-chat-person small{display:block;color:#c5a9c9;font-size:11px;margin-top:3px}.th-chat-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#51134b;border:1px solid #ff58b6}
+#messages{height:57vh;min-height:320px;max-height:680px;overflow:auto;position:relative;isolation:isolate;padding:14px 12px;background:radial-gradient(ellipse at center,#42113a66 0%,#16091d 58%,#100713 100%);border:0;border-radius:0}
+#messages:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.08;background:radial-gradient(circle at 50% 45%,#ff4cac 0 2px,transparent 3px),radial-gradient(circle at 50% 45%,transparent 0 75px,#ff4cac 76px 77px,transparent 78px)}
+.th-chat-watermark{position:sticky;top:42%;margin:0 auto -26px;text-align:center;font-size:30px;font-weight:900;letter-spacing:3px;color:#ff83c3;opacity:.055;pointer-events:none;z-index:-1}
+.msg{position:relative;z-index:1;width:fit-content;max-width:84%;padding:9px 12px;margin:8px 0;border-radius:17px 17px 17px 5px;background:#28152e;border:1px solid #74305e;box-shadow:none;font-size:14px;line-height:1.45}
+.msg.mine{margin-left:auto;border-radius:17px 17px 5px 17px;background:linear-gradient(120deg,#74104f,#53206e);border-color:#bd3e94}
+.msg audio{width:min(72vw,300px);height:42px}.th-chat-composer{padding:9px;gap:7px;border:0;border-top:1px solid #56234c;border-radius:0;background:#180d22;box-shadow:none}.th-chat-composer input{background:#24152b;border:1px solid #56304f;border-radius:22px;padding:12px}.th-media-action,.th-voice-hold,.th-send{width:42px;height:42px;min-width:42px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none}.th-media-action{position:relative;background:#382044}.th-voice-hold{background:#382044;color:#fff;touch-action:none;user-select:none}.th-voice-hold:active{background:#b51b7a;transform:scale(.96)}.th-chat-free-note{text-align:center;color:#c6a8c9;font-size:11px;padding:0 8px 8px;margin:0;background:#180d22}
+@media(max-width:420px){.th-chat-call{min-width:34px;padding:7px}.th-chat-person strong{max-width:130px}}
+
 </style>
 </head>
 <body>
@@ -128,7 +145,12 @@ button,.th-media-action,.th-send{box-shadow:0 0 12px #ff299b55;border:1px solid 
   <div class="row"><button id="loginTab" onclick="showAuth('login')">Login</button><button class="secondary" id="registerTab" onclick="showAuth('register')">Create account</button></div>
   <div id="loginForm">
    <button class="secondary" style="width:100%;margin:12px 0" onclick="googleLogin()">🌐 Continue with Google</button>
-   <div class="muted" style="text-align:center;margin:4px 0 10px">OR CONTINUE WITH EMAIL</div>
+   <div class="muted" style="text-align:center;margin:8px 0">OR LOGIN WITH MOBILE</div>
+   <label>Mobile number with country code</label><input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="+9665XXXXXXXX">
+   <div id="phoneRecaptcha"></div>
+   <button class="secondary" style="width:100%" onclick="sendPhoneOTP()">Send OTP</button>
+   <div id="phoneOtpArea" class="hidden"><label>SMS verification code</label><input id="phoneOtpCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit OTP"><button style="width:100%" onclick="verifyPhoneOTP()">Verify & Login</button></div>
+   <div class="muted" style="text-align:center;margin:10px 0">OR CONTINUE WITH EMAIL</div>
    <label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="example@gmail.com">
    <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
    <button style="width:100%" onclick="login()">Login</button>
@@ -159,10 +181,7 @@ button,.th-media-action,.th-send{box-shadow:0 0 12px #ff299b55;border:1px solid 
 
 <section id="appPage" class="hidden">
  <section id="discoverPage">
-  <div class="card discover-search">
-   <label for="discoverSearch">🔎 Search people</label>
-   <input id="discoverSearch" type="search" placeholder="Search by name, city or country" oninput="filterDiscoverProfiles()">
-  </div>
+  <input id="discoverSearch" type="search" aria-hidden="true" tabindex="-1" style="display:none" oninput="filterDiscoverProfiles()">
   <div class="card hidden" aria-hidden="true">
    <h2>Discover ❤️</h2>
    <div class="row">
@@ -202,31 +221,28 @@ button,.th-media-action,.th-send{box-shadow:0 0 12px #ff299b55;border:1px solid 
  <section id="chatInboxPage" class="hidden"><div class="card"><h2>💬 Chats</h2><div id="chatInboxList"></div></div></section>
  <section id="favoritesPage" class="hidden"><div class="card"><h2>⭐ Favorites</h2><div id="favoritesList"></div></div></section>
  <section id="chatPage" class="hidden">
-  <div class="card">
-   <button class="secondary" onclick="showPage('favorites')">← Back</button>
-   <h2 id="chatTitle">Chat</h2>
-   <div id="messages"></div>
+  <div class="th-chat-screen">
+   <div class="th-chat-topbar">
+    <button class="th-chat-back" onclick="openChatInbox()" aria-label="Back to chats">←</button>
+    <div class="th-chat-person"><span class="th-chat-avatar">💗</span><div><strong id="chatTitle">THENNAL Member</strong><small id="chatPresence">THENNAL Chat</small></div></div>
+    <button class="th-chat-call" onclick="startCall('audio')" aria-label="Free audio call">☎</button>
+    <button class="th-chat-call" onclick="startCall('video')" aria-label="Free video call">▣</button>
+   </div>
+   <div id="messages"><div class="th-chat-watermark">THENNAL ❤️</div></div>
    <div class="th-chat-composer">
-    <label class="th-media-action" title="Share photo or video">＋<input id="chatMediaFile" type="file" accept="image/*,video/*" hidden onchange="sendChatMedia(event)"></label>
+    <label class="th-media-action" title="Attach photo or video">＋<input id="chatMediaFile" type="file" accept="image/*,video/*" hidden onchange="sendChatMedia(event)"></label>
     <input id="chatInput" maxlength="1000" placeholder="Message…" onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="th-voice-hold" onpointerdown="startVoiceMessage()" onpointerup="stopVoiceMessage()" onpointercancel="stopVoiceMessage()" oncontextmenu="event.preventDefault()" aria-label="Hold to record voice message">🎙</button>
     <button class="th-send" onclick="sendMessage()" aria-label="Send message">➤</button>
    </div>
-   <p class="muted" style="margin:6px 2px">Share photos, videos and voice messages. Audio & Video calls are always FREE.</p>
-   <div class="row" style="margin-top:8px">
-    <button class="secondary" onclick="startVoiceMessage()">🎙 Record voice message</button>
-    <button class="secondary" onclick="stopVoiceMessage()">Send voice message</button>
-   </div>
-   <p class="muted" style="text-align:center">Audio & Video calls are always FREE</p>
-   <div class="row">
-    <button onclick="startCall('audio')">📞 Free audio call</button>
-    <button onclick="startCall('video')">🎥 Free video call</button>
-   </div>
+   <p class="th-chat-free-note">Audio & Video calls are always FREE</p>
   </div>
  </section>
 
  <section id="profilePage" class="hidden">
   <div class="card">
    <h2>My Profile</h2>
+   <div class="th-profile-stats"><div><strong id="myFollowersCount">0</strong><span>Followers</span></div><div><strong id="myFollowingCount">0</strong><span>Following</span></div><div><strong id="myFriendsCount">0</strong><span>Connections</span></div></div>
    <label>Full name</label><input id="pName" maxlength="60">
    <div class="row">
     <div><label>Age (18+)</label><input id="pAge" type="number" min="18" max="100"></div>
@@ -407,11 +423,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/fireba
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendEmailVerification, reload, signOut, onAuthStateChanged,
-  GoogleAuthProvider, signInWithRedirect, getRedirectResult
+  GoogleAuthProvider, signInWithRedirect, getRedirectResult,
+  RecaptchaVerifier, signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+  getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, writeBatch,
   collection, query, where, getDocs, onSnapshot, orderBy,
   serverTimestamp, deleteDoc, limit
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
@@ -442,6 +459,8 @@ let adminProfiles = [];
 let viewerPhotos = [];
 let viewerIndex = 0;
 let loginHistoryRecordedForUid = null;
+let phoneConfirmationResult=null;
+let phoneRecaptchaVerifier=null;
 
 const ADMIN_EMAIL = "kproushal@gmail.com";
 
@@ -488,6 +507,23 @@ window.showLegal=function(type){
 window.closeLegal=function(){
   el("legalPage").classList.add("hidden");
   el("authPage").classList.remove("hidden");
+};
+
+window.sendPhoneOTP=async function(){
+ const phone=el("phoneNumber")?.value.trim()||"";
+ if(!/^\+[1-9]\d{7,14}$/.test(phone))return toast("Enter mobile number with country code, e.g. +9665XXXXXXXX.");
+ try{
+  if(!phoneRecaptchaVerifier)phoneRecaptchaVerifier=new RecaptchaVerifier(auth,"phoneRecaptcha",{size:"invisible"});
+  phoneConfirmationResult=await signInWithPhoneNumber(auth,phone,phoneRecaptchaVerifier);
+  el("phoneOtpArea")?.classList.remove("hidden");toast("OTP sent by SMS.");
+ }catch(error){console.error("Phone OTP error:",error);toast("Could not send OTP: "+(error?.code||error?.message||"error"));try{phoneRecaptchaVerifier?.clear();}catch(_){}phoneRecaptchaVerifier=null;}
+};
+window.verifyPhoneOTP=async function(){
+ const code=el("phoneOtpCode")?.value.trim()||"";
+ if(!phoneConfirmationResult)return toast("Send OTP first.");
+ if(!/^\d{6}$/.test(code))return toast("Enter the 6-digit OTP.");
+ try{await phoneConfirmationResult.confirm(code);phoneConfirmationResult=null;toast("Mobile number verified. Welcome to THENNAL ❤️");}
+ catch(error){console.error("OTP verification error:",error);toast("OTP verification failed: "+(error?.code||error?.message||"error"));}
 };
 
 window.register=async function(){
@@ -566,7 +602,7 @@ onAuthStateChanged(auth,async user=>{
     return;
   }
   await reload(user);
-  if(!user.emailVerified){
+  if(user.email && !user.emailVerified){
     await signOut(auth);
     return toast("Please verify your email first.");
   }
@@ -581,6 +617,7 @@ onAuthStateChanged(auth,async user=>{
   el("headerUser").textContent=user.email||user.phoneNumber||"THENNAL Member";
   el("navAdmin").classList.toggle("hidden",user.email!==ADMIN_EMAIL);
   await loadMyProfile();
+  await loadMyConnectionCounts();
   await loadDiscover();
   await loadLikes();
   await loadMatches();
@@ -603,7 +640,7 @@ window.loadChatInbox=async function(){
  if(snap.empty){box.innerHTML="<p>No conversations yet. Open a profile and tap Direct Chat.</p>";return;}
  let html="";for(const d of snap.docs){const other=(d.data().users||[]).find(u=>u!==currentUser.uid);if(!other)continue;const ps=await getDoc(doc(db,"publicProfiles",other));if(!ps.exists())continue;const p=ps.data();html+=`<div class="match-card"><img src="${safeText(photoList(p)[0]||"")}" alt=""><div><strong>${safeText(p.name||"THENNAL Member")}</strong><p>${safeText(p.city||"")}</p><button onclick="openDirectChat('${safeText(other)}')">Open Chat</button></div></div>`;}
  box.innerHTML=html||"<p>No conversations yet.</p>";
- }catch(e){console.error(e);box.textContent="Chat list unavailable.";}
+ }catch(e){console.error("Chat inbox load failed:",e);box.textContent="Chat list unavailable: "+(e?.code||e?.message||"unknown error");}
 };
 
 window.showPage=function(page){
@@ -771,16 +808,9 @@ window.loadDiscover=async function(){
   container.innerHTML="<p>Loading profiles...</p>";
 
   try{
-    // Only fetch active public profiles. Firestore Rules enforce this filter,
-    // so paused/blocked profiles are not exposed to other members.
-    const snap=await getDocs(
-      query(
-        collection(db,"publicProfiles"),
-        where("accountStatus","==","active"),
-        where("isIncognito","==",false),
-        limit(50)
-      )
-    );
+    // Fetch legacy and current public profiles. Older records may not contain
+    // accountStatus/isIncognito fields; apply safe defaults after reading.
+    const snap=await getDocs(query(collection(db,"publicProfiles"),limit(200)));
 
     discoverProfiles=[];
 
@@ -801,7 +831,7 @@ window.loadDiscover=async function(){
     snap.forEach(item=>{
       if(item.id!==currentUser.uid&&!swipedUids.has(item.id)&&!blockedUids.has(item.id)){
         const data=item.data();
-        if(data.accountStatus!=="paused"&&data.accountStatus!=="blocked"&&data.isBlocked!==true){
+        if((!data.accountStatus||data.accountStatus==="active")&&data.isIncognito!==true&&data.isBlocked!==true){
           discoverProfiles.push({uid:item.id,...data});
         }
       }
@@ -918,8 +948,18 @@ window.loadFriendRequests=async function(){
 };
 window.respondFriendRequest=async function(id,status){
  if(!currentUser||!["accepted","rejected"].includes(status))return;
- try{const ref=doc(db,"friendRequests",id);const snap=await getDoc(ref);if(!snap.exists()||snap.data().toUid!==currentUser.uid)return toast("Request unavailable.");await updateDoc(ref,{status,respondedAt:serverTimestamp()});toast("Friend request "+status+".");await loadFriendRequests();}
- catch(e){console.error(e);toast("Could not update request.");}
+ try{
+  const ref=doc(db,"friendRequests",id),snap=await getDoc(ref);
+  if(!snap.exists()||snap.data().toUid!==currentUser.uid)return toast("Request unavailable.");
+  const requestData=snap.data();
+  if(status==="accepted"){
+   const batch=writeBatch(db);
+   batch.update(ref,{status,respondedAt:serverTimestamp()});
+   batch.set(doc(db,"friendships",id),{fromUid:requestData.fromUid,toUid:requestData.toUid,status:"accepted",createdAt:serverTimestamp()});
+   await batch.commit();
+  }else await updateDoc(ref,{status,respondedAt:serverTimestamp()});
+  toast("Friend request "+status+".");await loadFriendRequests();if(status==="accepted")await loadMyConnectionCounts();
+ }catch(e){console.error(e);toast("Could not update request: "+(e?.code||e?.message||"unknown error"));}
 };
 
 // MATCHES
@@ -1008,7 +1048,7 @@ window.viewPublicProfile=async function(uid){
         <div style="min-width:0"><h2 style="margin:0">${safeText(profile.name||"THENNAL Member")} ${profile.verified===true?'💙':''}</h2><p class="muted">@${safeText(profile.username||profile.name||'member')} · ${safeText(profile.age||'')} · ${safeText(profile.city||'')}${profile.country?', '+safeText(profile.country):''}</p></div>
        </div>
       </div>
-      <div class="th-profile-stats"><div><strong>${Number(profile.postCount||0)}</strong><span>Posts</span></div><div><strong>${Number(profile.followerCount||0)}</strong><span>Followers</span></div><div><strong>${Number(profile.followingCount||0)}</strong><span>Following</span></div></div>
+      <div class="th-profile-stats"><div><strong>${Number(profile.postCount||0)}</strong><span>Posts</span></div><div onclick="viewConnections('${safeText(uid)}','followers')" role="button" style="cursor:pointer"><strong id="publicFollowersCount">…</strong><span>Followers</span></div><div onclick="viewConnections('${safeText(uid)}','following')" role="button" style="cursor:pointer"><strong id="publicFollowingCount">…</strong><span>Following</span></div></div>
       <div class="feature-card"><h3>💗 About Me</h3><p>${safeText(profile.bio||'')}</p><div class="th-profile-tags">${profile.relationshipGoal?`<span>🎯 ${safeText(profile.relationshipGoal)}</span>`:''}${interests.slice(0,8).map(x=>`<span>♡ ${safeText(x)}</span>`).join('')}${profile.personality?`<span>☺ ${safeText(profile.personality)}</span>`:''}</div></div>
       <div class="th-social-tabs"><button class="active" onclick="switchProfileTab('posts',this)">▦ Posts</button><button onclick="switchProfileTab('photos',this)">▧ Photos (${photos.length})</button><button onclick="switchProfileTab('videos',this)">▷ Videos</button><button onclick="switchProfileTab('stories',this)">◉ Stories</button></div>
       <div id="thPublicProfileTabContent" class="feature-card"><div class="public-profile-photos">${photos.map((url,index)=>`<img src="${safeText(url)}" alt="Profile photo ${index+1}" onclick="openPhotoViewer('${safeText(uid)}',${index})">`).join('')}</div>${profile.videoURL?`<video controls playsinline style="width:100%;max-height:280px;border-radius:12px" src="${safeText(profile.videoURL)}"></video>`:''}</div>
@@ -1017,8 +1057,46 @@ window.viewPublicProfile=async function(uid){
       <button class="secondary" onclick="sendFriendRequest('${safeText(uid)}')">Add Friend</button> <button class="secondary" onclick="reportProfile('${safeText(uid)}')">Report</button>
     `;
     modal.classList.remove("hidden");
-  }catch(error){console.error("Public profile error:",error);toast("Could not open profile.");}
+    window.loadConnectionCounts(uid);
+  }catch(error){console.error("Public profile error:",error);toast("Could not open profile: "+(error?.code||error?.message||"unknown error"));}
 };
+window.loadConnectionCounts=async function(uid){
+ try{
+  const [followers,following]=await Promise.all([
+   getDocs(query(collection(db,"friendships"),where("toUid","==",uid),limit(500))),
+   getDocs(query(collection(db,"friendships"),where("fromUid","==",uid),limit(500)))
+  ]);
+  if(el("publicFollowersCount"))el("publicFollowersCount").textContent=followers.docs.filter(d=>d.data().status==="accepted").length;
+  if(el("publicFollowingCount"))el("publicFollowingCount").textContent=following.docs.filter(d=>d.data().status==="accepted").length;
+ }catch(e){console.error("Connection counts:",e);if(el("publicFollowersCount"))el("publicFollowersCount").textContent="0";if(el("publicFollowingCount"))el("publicFollowingCount").textContent="0";}
+};
+window.loadMyConnectionCounts=async function(){
+ if(!currentUser)return;
+ try{
+  const [followers,following]=await Promise.all([
+   getDocs(query(collection(db,"friendships"),where("toUid","==",currentUser.uid),limit(500))),
+   getDocs(query(collection(db,"friendships"),where("fromUid","==",currentUser.uid),limit(500)))
+  ]);
+  const f=followers.docs.filter(d=>d.data().status==="accepted").length;
+  const g=following.docs.filter(d=>d.data().status==="accepted").length;
+  if(el("myFollowersCount"))el("myFollowersCount").textContent=f;
+  if(el("myFollowingCount"))el("myFollowingCount").textContent=g;
+  if(el("myFriendsCount"))el("myFriendsCount").textContent=f+g;
+ }catch(e){console.error("My connection counts:",e);}
+};
+
+window.viewConnections=async function(uid,kind){
+ try{
+  const field=kind==="followers"?"toUid":"fromUid";
+  const snap=await getDocs(query(collection(db,"friendships"),where(field,"==",uid),limit(200)));
+  const ids=snap.docs.filter(d=>d.data().status==="accepted").map(d=>kind==="followers"?d.data().fromUid:d.data().toUid).filter(Boolean);
+  let html=`<h2>${kind==="followers"?"Followers":"Following"}</h2>`;
+  for(const id of ids){const ps=await getDoc(doc(db,"publicProfiles",id));if(!ps.exists())continue;const pr=ps.data();html+=`<div class="userrow"><img class="small-photo" src="${safeText(photoList(pr)[0]||"")}"><div class="grow"><strong>${safeText(pr.name||"THENNAL Member")}</strong><p class="muted">${safeText(pr.city||"")}</p></div><button onclick="closePublicProfile();viewPublicProfile('${safeText(id)}')">View</button></div>`;}
+  if(!ids.length)html+="<p class=muted>No connections yet.</p>";
+  el("publicProfileContent").innerHTML=html;el("publicProfileModal").classList.remove("hidden");
+ }catch(e){console.error(e);toast("Could not load "+kind+" list: "+(e?.code||e?.message||"error"));}
+};
+
 window.switchProfileTab=function(tab,button){
  const parent=button?.parentElement;parent?.querySelectorAll('button').forEach(b=>b.classList.remove('active'));button?.classList.add('active');
  const target=el('thPublicProfileTabContent');if(!target)return;
@@ -1082,7 +1160,7 @@ window.saveProfile=async function(){
 
   }catch(error){
     console.error("Profile save error:",error);
-    toast("Profile save failed. Check Firestore rules.");
+    toast("Profile save failed: "+(error?.code||error?.message||"unknown error"));
   }
 };
 
@@ -1249,8 +1327,15 @@ window.sendFriendRequest=async function(targetUid){
 
   try{
     const requestId=currentUser.uid+"_"+targetUid;
-
-    await setDoc(doc(db,"friendRequests",requestId),{
+    const existingFriend=await getDoc(doc(db,"friendships",requestId));
+    if(existingFriend.exists())return toast("Already connected ❤️");
+    const reverseFriend=await getDoc(doc(db,"friendships",targetUid+"_"+currentUser.uid));
+    if(reverseFriend.exists())return toast("Already connected ❤️");
+    const requestRef=doc(db,"friendRequests",requestId);
+    const oldRequest=await getDoc(requestRef);
+    if(oldRequest.exists()&&oldRequest.data().status==="pending")return toast("Friend request already sent.");
+    if(oldRequest.exists()&&oldRequest.data().status==="rejected")await deleteDoc(requestRef);
+    await setDoc(requestRef,{
       fromUid:currentUser.uid,
       toUid:targetUid,
       status:"pending",
@@ -2298,10 +2383,14 @@ window.sendChatReaction=async function(reaction){
 // VOICE MESSAGE RECORDING
 let voiceRecorder=null;
 let voiceChunks=[];
+let voiceStartPending=false;
+let voiceStopRequested=false;
 
 window.startVoiceMessage=async function(){
-  if(!currentUser||!activeChatId)return toast("Open a matched chat first.");
+  if(!currentUser||!activeChatId)return toast("Open a chat first.");
+  if(voiceRecorder||voiceStartPending)return;
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast("Voice recording is not supported in this browser.");
+  voiceStartPending=true;voiceStopRequested=false;
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:true});
 
@@ -2347,21 +2436,25 @@ window.startVoiceMessage=async function(){
     };
 
     voiceRecorder.start();
+    voiceStartPending=false;
     toast("Recording started.");
+    if(voiceStopRequested)window.stopVoiceMessage();
 
   }catch(error){
+    voiceStartPending=false;
     console.error(error);
     toast("Microphone permission required.");
   }
 };
 
 window.stopVoiceMessage=function(){
+  if(voiceStartPending&&!voiceRecorder){voiceStopRequested=true;return;}
   if(voiceRecorder&&voiceRecorder.state!=="inactive"){
-    voiceRecorder.stop();
-    voiceRecorder=null;
+    const recorder=voiceRecorder;voiceRecorder=null;
+    recorder.stop();
     toast("Preparing voice message…");
-  }else{
-    toast("Start recording first.");
+  }else if(!voiceStartPending){
+    toast("Hold the microphone button to record.");
   }
 };
 
@@ -2591,7 +2684,7 @@ window.googleLogin=async function(){
 };
 getRedirectResult(auth).catch(error=>{console.error("Google redirect result:",error);toast(error.message||"Google sign-in failed.");});
 window.openThennalLogin=function(){el("getStartedPage")?.classList.add("hidden");el("getStartedPage").style.display="none";el("authPage")?.classList.remove("hidden");showAuth("login");};
-window.openTopSearch=function(){showPage("discover");setTimeout(()=>el("discoverSearch")?.focus(),100);};
+window.openTopSearch=function(){showPage("discover");const term=prompt("Search people by name, city or country:",el("discoverSearch")?.value||"");if(term===null)return;const input=el("discoverSearch");if(input)input.value=term.trim();window.filterDiscoverProfiles();};
 window.openNotifications=function(){showPage("notifications");};
 window.loadNotifications=async function(){
  const box=el("notificationList"); if(!box||!currentUser)return;
