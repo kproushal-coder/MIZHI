@@ -622,24 +622,44 @@ window.loadChatInbox=async function(){
  const box=el("chatInboxList");if(!box)return;
  box.innerHTML="<p>Loading chats…</p>";
  try{
-  const [chatSnap,matchSnap]=await Promise.all([
-   getDocs(query(collection(db,"chats"),where("users","array-contains",currentUser.uid),limit(100))),
-   getDocs(query(collection(db,"matches"),where("users","array-contains",currentUser.uid),limit(100)))
-  ]);
+  // Both queries are scoped to the signed-in member. Matches are optional;
+  // a failure in the matches query must not hide existing direct chats.
+  const chatSnap=await getDocs(query(
+   collection(db,"chats"),
+   where("users","array-contains",currentUser.uid),
+   limit(100)
+  ));
   const peers=new Map();
-  for(const d of [...chatSnap.docs,...matchSnap.docs]){
-   const users=d.data().users||[];const other=users.find(u=>u!==currentUser.uid);
-   if(other&&!peers.has(other))peers.set(other,d.data().updatedAt||d.data().createdAt||null);
+  for(const d of chatSnap.docs){
+   const users=d.data().users||[];
+   const other=users.find(u=>u!==currentUser.uid);
+   if(other)peers.set(other,d.data().updatedAt||d.data().createdAt||null);
   }
+  // Matches are loaded separately so an old/unverified match record cannot
+  // cause the entire direct-chat inbox to fail.
+  try{
+   const matchSnap=await getDocs(query(
+    collection(db,"matches"),
+    where("users","array-contains",currentUser.uid),
+    limit(100)
+   ));
+   for(const d of matchSnap.docs){
+    const users=d.data().users||[];
+    const other=users.find(u=>u!==currentUser.uid);
+    if(other&&!peers.has(other))peers.set(other,d.data().updatedAt||d.data().createdAt||null);
+   }
+  }catch(matchError){console.warn("Optional matches inbox query failed:",matchError);}
   if(!peers.size){box.innerHTML="<p>No conversations yet. Open any profile and tap Chat to start a conversation.</p>";return;}
   let html="";
   for(const [other] of peers){
-   const ps=await getDoc(doc(db,"publicProfiles",other));
-   if(!ps.exists())continue;
-   const profile=ps.data();const photo=photoList(profile)[0]||"";
-   html+=`<div class="match-card"><img src="${safeText(photo)}" alt="Profile photo"><div><strong>${safeText(profile.name||"THENNAL Member")}</strong><p>${safeText(profile.city||"")}</p><button onclick="openDirectChat('${safeText(other)}')">Open Chat</button></div></div>`;
+   try{
+    const ps=await getDoc(doc(db,"publicProfiles",other));
+    if(!ps.exists())continue;
+    const profile=ps.data();const photo=photoList(profile)[0]||"";
+    html+=`<div class="match-card"><img src="${safeText(photo)}" alt="Profile photo"><div><strong>${safeText(profile.name||"THENNAL Member")}</strong><p>${safeText(profile.city||"")}</p><button onclick="openDirectChat('${safeText(other)}')">Open Chat</button></div></div>`;
+   }catch(profileError){console.warn("Could not load chat peer profile:",other,profileError);}
   }
-  box.innerHTML=html||"<p>No available conversations. Open a profile to start a chat.</p>";
+  box.innerHTML=html||"<p>No available conversations. Open a profile to start a conversation.</p>";
  }catch(e){console.error("Chat inbox load failed:",e);box.textContent="Chat list could not load: "+(e?.code||"please retry");}
 };
 
@@ -1378,25 +1398,41 @@ window.openDirectChat=async function(otherUid){
  if(!currentUser||!otherUid||otherUid===currentUser.uid)return toast("Choose another member.");
  activeChatId=null;activeChatUser=null;
  try{
-  const [blockedByMe,blockedMe,profileSnap]=await Promise.all([
+  const [blockedByMe,blockedMe,profileSnap,existingChats]=await Promise.all([
    getDocs(query(collection(db,"blocks"),where("blockerUid","==",currentUser.uid),limit(500))),
    getDocs(query(collection(db,"blocks"),where("blockedUid","==",currentUser.uid),limit(500))),
-   getDoc(doc(db,"publicProfiles",otherUid))
+   getDoc(doc(db,"publicProfiles",otherUid)),
+   getDocs(query(collection(db,"chats"),where("users","array-contains",currentUser.uid),limit(100)))
   ]);
   const blocked=blockedByMe.docs.some(d=>d.data().blockedUid===otherUid)||blockedMe.docs.some(d=>d.data().blockerUid===otherUid);
   if(blocked)return toast("Chat is unavailable because one account has blocked the other.");
   if(!profileSnap.exists())return toast("This member's profile is unavailable.");
   const users=[currentUser.uid,otherUid].sort();
-  activeChatId=users.join("_"); activeChatUser=otherUid;
-  const chatRef=doc(db,"chats",activeChatId);
-  const existingChat=await getDoc(chatRef);
-  if(existingChat.exists())await updateDoc(chatRef,{updatedAt:serverTimestamp()});
-  else await setDoc(chatRef,{users,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),lastMessage:""});
+  // Reuse the legacy chat document (its ID may be random) so old messages
+  // remain in the same conversation. Do not getDoc() a missing document:
+  // Firestore rules cannot authorize a non-existent member document by data.
+  const legacyChat=existingChats.docs.find(d=>{
+   const members=d.data().users;
+   return Array.isArray(members)&&members.length===2&&members.includes(otherUid);
+  });
+  if(legacyChat){
+   activeChatId=legacyChat.id;
+  }else{
+   activeChatId=users.join("_");
+   await setDoc(doc(db,"chats",activeChatId),{
+    users,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),lastMessage:""
+   },{merge:true});
+  }
+  activeChatUser=otherUid;
   const profile=profileSnap.data();
   if(el("chatTitle"))el("chatTitle").textContent=profile.name||"THENNAL Member";
   const avatar=el("chatAvatar");if(avatar){avatar.innerHTML=photoList(profile)[0]?`<img src="${safeText(photoList(profile)[0])}" alt="">`:"💗";}
   showPage("chat"); listenToMessages();
- }catch(error){console.error("Direct chat error:",error);toast("Could not open direct chat: "+(error?.code||"please retry"));}
+ }catch(error){
+  activeChatId=null;activeChatUser=null;
+  console.error("Direct chat error:",error);
+  toast("Could not open direct chat: "+(error?.code||"please retry"));
+ }
 };
 
 // LISTEN TO CHAT MESSAGES
