@@ -134,13 +134,13 @@ button,.th-media-action,.th-send{box-shadow:0 0 12px #ff299b55;border:1px solid 
 .th-my-profile-view{background:var(--panel);border:1px solid #6d2458;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 0 16px #ff249522}
 .th-my-head{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}
 .th-my-avatar{width:108px;height:108px;border-radius:50%;object-fit:cover;border:3px solid #ff4db2;padding:3px;background:#210c28}
-.th-my-name{font-size:20px;font-weight:800;overflow-wrap:anywhere}.th-my-stats{display:flex;justify-content:space-between;gap:8px;text-align:center;margin:18px 0}
+.th-my-name{font-size:20px;font-weight:800;overflow-wrap:anywhere}.th-my-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;text-align:center;margin:18px 0}
 .th-my-stats strong{display:block;font-size:19px}.th-my-stats span{font-size:12px;color:var(--muted)}
 .th-my-bio{white-space:pre-wrap;color:#f4e7f1;margin:12px 0}.th-my-location{color:var(--muted);font-size:13px}
 .th-my-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
 .th-my-actions button{width:100%}.th-my-highlights{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
 .th-my-highlight{min-width:72px;text-align:center;font-size:12px}.th-my-highlight img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #ff4db2;padding:3px}
-.th-my-tabs{display:flex;justify-content:space-around;border-top:1px solid #63304f;margin-top:12px;padding-top:12px;color:#f7cbe6}
+.th-my-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #63304f;margin-top:12px;padding-top:10px;gap:5px}.th-my-tabs button{background:transparent;border:0;box-shadow:none;color:#e8c5df;border-radius:8px;padding:10px 4px;font-size:13px}.th-my-tabs button.active{color:#fff;background:#63204f;box-shadow:inset 0 -2px #ff4db2}.th-my-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 12px;font-size:13px}.th-my-highlight{cursor:pointer}
 .th-my-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:10px -15px -15px}
 .th-my-grid img,.th-my-grid video{width:100%;aspect-ratio:1/1;object-fit:cover;background:#170b20}
 .th-edit-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.th-edit-heading h2{margin:5px 0 14px}
@@ -1098,7 +1098,6 @@ window.loadMyConnectionCounts=async function(){
   const g=following.docs.filter(d=>d.data().status==="accepted").length;
   if(el("myFollowersCount"))el("myFollowersCount").textContent=f;
   if(el("myFollowingCount"))el("myFollowingCount").textContent=g;
-  if(el("myFriendsCount"))el("myFriendsCount").textContent=f+g;
  }catch(e){console.error("My connection counts:",e);}
 };
 
@@ -1140,17 +1139,41 @@ window.renderMyProfileView=function(){
  const name=safeText(p.name||currentUser?.displayName||"THENNAL Member");
  const loc=[p.city,p.state,p.country].filter(Boolean).map(safeText).join(", ");
  const bio=safeText(p.bio||"Add a little about yourself.");
- const posts=photos.map((u,i)=>`<img src="${safeText(u)}" alt="Profile photo ${i+1}" onclick="openPhotoViewer('${currentUser.uid}',${i})">`).join("");
- const video=p.videoURL?`<video src="${safeText(p.videoURL)}" controls playsinline></video>`:"";
  box.innerHTML=`
-  <div class="th-my-head"><img class="th-my-avatar" src="${safeText(photo)}" onerror="this.style.opacity='.25'" alt="Profile photo"><div><div class="th-my-name">${name}</div><div class="th-my-stats"><div><strong>${photos.length+(p.videoURL?1:0)}</strong><span>Posts</span></div><div><strong id="myFollowersCount">0</strong><span>Followers</span></div><div><strong id="myFollowingCount">0</strong><span>Following</span></div><div><strong id="myFriendsCount">0</strong><span>Connections</span></div></div></div></div>
+  <div class="th-my-head"><img class="th-my-avatar" src="${safeText(photo)}" onerror="this.style.opacity='.25'" alt="Profile photo"><div><div class="th-my-name">${name}</div><div class="th-my-stats"><div><strong>${photos.length+(p.videoURL?1:0)}</strong><span>Posts</span></div><div role="button" tabindex="0" onclick="viewConnections(currentUser.uid,'followers')"><strong id="myFollowersCount">0</strong><span>Followers</span></div><div role="button" tabindex="0" onclick="viewConnections(currentUser.uid,'following')"><strong id="myFollowingCount">0</strong><span>Following</span></div></div></div></div>
   <div class="th-my-bio">${bio}</div><div class="th-my-location">${loc||"Add your location"}</div>
   <div class="th-my-actions"><button onclick="openProfileEditor()">Edit Profile</button><button class="secondary" onclick="shareMyProfile()">Share Profile</button></div>
-  <div class="th-my-highlights"><div class="th-my-highlight"><img src="${safeText(photo)}" alt="Your story"><div>My Profile</div></div><div class="th-my-highlight"><div style="width:64px;height:64px;border:2px dashed #ff4db2;border-radius:50%;display:grid;place-items:center;font-size:28px">＋</div><div>New Story</div></div></div>
-  <div class="th-my-tabs"><span>▦ Posts</span><span>▣ Videos</span><span>♡ Tagged</span></div>
-  <div class="th-my-grid">${posts}${video}</div>`;
+  <div class="th-my-highlights"><div class="th-my-highlight" role="button" tabindex="0" onclick="openMyStories()"><img src="${safeText(photo)}" alt="Your story"><div>My Story</div></div><div class="th-my-highlight" role="button" tabindex="0" onclick="openMyStoryComposer()"><div style="width:64px;height:64px;border:2px dashed #ff4db2;border-radius:50%;display:grid;place-items:center;font-size:28px;margin:auto">＋</div><div>New Story</div></div></div>
+  <div class="th-my-tabs"><button class="active" data-my-tab="posts" onclick="switchMyProfileTab('posts',this)">▦ Posts</button><button data-my-tab="videos" onclick="switchMyProfileTab('videos',this)">▣ Videos</button><button data-my-tab="tagged" onclick="switchMyProfileTab('tagged',this)">♡ Tagged</button></div>
+  <div id="thMyProfileTabContent" class="th-my-grid"></div>`;
  box.classList.remove("hidden");form.classList.add("hidden");
+ window.switchMyProfileTab('posts',box.querySelector('[data-my-tab="posts"]'));
  if(window.loadMyConnectionCounts)loadMyConnectionCounts();
+};
+window.switchMyProfileTab=function(tab,button){
+ const box=el('profileView'),target=el('thMyProfileTabContent');if(!target||!box)return;
+ box.querySelectorAll('.th-my-tabs button').forEach(b=>b.classList.toggle('active',b===button));
+ const p=myProfile||{},photos=photoList(p);
+ if(tab==='videos'){
+  target.innerHTML=p.videoURL?`<video controls playsinline preload="metadata" src="${safeText(p.videoURL)}"></video>`:'<div class="th-my-empty">No videos uploaded yet.</div>';
+ }else if(tab==='tagged'){
+  target.innerHTML='<div class="th-my-empty">No tagged posts yet.</div>';
+ }else{
+  target.innerHTML=photos.length?photos.map((u,i)=>`<img loading="lazy" src="${safeText(u)}" alt="Profile post ${i+1}" onclick="openPhotoViewer(currentUser.uid,${i})">`).join(''):'<div class="th-my-empty">No posts yet. Add profile photos to show them here.</div>';
+ }
+};
+window.openMyStories=async function(){
+ if(!currentUser)return;
+ try{
+  const snap=await getDocs(query(collection(db,'stories'),where('uid','==',currentUser.uid),where('expiresAt','>',Date.now()),limit(30)));
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  if(!rows.length){toast('You have no active stories. Tap New Story to add one.');return;}
+  window.thennalStories=rows;openStoryViewer(0);
+ }catch(e){console.error('My stories:',e);toast('Could not open your stories: '+(e?.code||e?.message||'error'));}
+};
+window.openMyStoryComposer=function(){
+ showPage('features');
+ setTimeout(()=>{const field=el('storyText');if(field){field.scrollIntoView({behavior:'smooth',block:'center'});field.focus();}else toast('Story composer is not available right now.');},250);
 };
 window.openProfileEditor=function(){el("profileView")?.classList.add("hidden");el("profileEditForm")?.classList.remove("hidden");};
 window.cancelProfileEdit=function(){if(photoList(myProfile).length>=2)renderMyProfileView();else toast("Please complete your profile first.");};
