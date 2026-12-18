@@ -2186,8 +2186,7 @@ window.loadAdmin=async function(){
 
   }catch(error){
     console.error("Admin dashboard error:",error);
-    container.innerHTML=
-      "<p>Admin data unavailable. Check admin Firestore permissions.</p>";
+    container.innerHTML=`<p>Admin data unavailable: ${safeText(error?.code||error?.message||"unknown error")}. Check admin Firestore permissions.</p>`;
   }
 };
 
