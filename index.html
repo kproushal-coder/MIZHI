@@ -601,22 +601,29 @@ window.finishWelcomeIntro=function(){
   window.showPage("discover");
 };
 
+async function runStartupTask(label, task){
+  try{ await task(); }
+  catch(error){ console.error("THENNAL startup task failed:",label,error); }
+}
+
 onAuthStateChanged(auth,async user=>{
   if(!user){
     currentUser=null;
     myProfile=null;
     if(incomingCallUnsubscribe){incomingCallUnsubscribe();incomingCallUnsubscribe=null;}
     if(chatUnsubscribe){chatUnsubscribe();chatUnsubscribe=null;}
+    if(callUnsubscribe){callUnsubscribe();callUnsubscribe=null;}
     el("preLoginWelcome")?.classList.add("hidden");
     el("postLoginWelcome")?.classList.remove("show");
-    el("authPage").classList.add("hidden");
+    el("authPage")?.classList.add("hidden");
     el("getStartedPage")?.classList.add("hidden");
-    el("appPage").classList.add("hidden");
-    el("bottomNav").classList.add("hidden");
-    el("headerUser").textContent="Connect Hearts";
+    el("appPage")?.classList.add("hidden");
+    el("bottomNav")?.classList.add("hidden");
+    if(el("headerUser"))el("headerUser").textContent="Connect Hearts";
     return;
   }
-  await reload(user);
+  try{ await reload(user); }
+  catch(error){ console.error("Could not refresh authentication state:",error); }
   if(user.email && !user.emailVerified){
     await signOut(auth);
     return toast("Please verify your email first.");
@@ -624,28 +631,30 @@ onAuthStateChanged(auth,async user=>{
   currentUser=user;
   el("preLoginWelcome")?.classList.add("hidden");
   el("postLoginWelcome")?.classList.remove("show");
-  el("authPage").classList.add("hidden");
+  el("authPage")?.classList.add("hidden");
   if(el("getStartedPage")){el("getStartedPage").classList.add("hidden");el("getStartedPage").style.display="none";}
-  el("legalPage").classList.add("hidden");
-  el("appPage").classList.remove("hidden");
-  el("bottomNav").classList.remove("hidden");
-  el("headerUser").textContent=user.email||user.phoneNumber||"THENNAL Member";
-  el("navAdmin").classList.toggle("hidden",user.email!==ADMIN_EMAIL);
-  await loadMyProfile();
-  await loadMyConnectionCounts();
-  await loadDiscover();
-  await loadLikes();
-  await loadMatches();
-  await loadFeatureData();
-  await loadCommunityFeatures();
-  await loadDailyFive();
-  await loadSmartRecommendations();
-  listenForIncomingCalls();
+  el("legalPage")?.classList.add("hidden");
+  el("appPage")?.classList.remove("hidden");
+  el("bottomNav")?.classList.remove("hidden");
+  if(el("headerUser"))el("headerUser").textContent=user.email||user.phoneNumber||"THENNAL Member";
+  el("navAdmin")?.classList.toggle("hidden",user.email!==ADMIN_EMAIL);
+
+  // Run every module independently so a denied optional collection cannot stop login.
+  await runStartupTask("profile",loadMyProfile);
+  await runStartupTask("connection counts",loadMyConnectionCounts);
+  await runStartupTask("discover",loadDiscover);
+  await runStartupTask("likes",loadLikes);
+  await runStartupTask("matches",loadMatches);
+  await runStartupTask("personal features",loadFeatureData);
+  await runStartupTask("community features",loadCommunityFeatures);
+  await runStartupTask("daily matches",loadDailyFive);
+  await runStartupTask("recommendations",loadSmartRecommendations);
+  await runStartupTask("incoming calls",async()=>listenForIncomingCalls());
   if(loginHistoryRecordedForUid!==user.uid){
     loginHistoryRecordedForUid=user.uid;
-    await recordLoginHistory();
+    await runStartupTask("login history",recordLoginHistory);
   }
-  if(user.email===ADMIN_EMAIL)await loadAdmin();
+  if(user.email===ADMIN_EMAIL)await runStartupTask("admin dashboard",loadAdmin);
 });
 
 window.openChatInbox=function(){window.showPage("chatInbox");el("navChat")?.classList.add("active");window.loadChatInbox();};
@@ -869,20 +878,30 @@ window.loadDiscover=async function(){
 };
 
 // SEND LIKE
-window.sendLike=async function(targetUid){
+window.sendLike=async function(targetUid,likeType="like"){
   if(!currentUser||!targetUid||targetUid===currentUser.uid)return;
 
   try{
     const likeId=currentUser.uid+"_"+targetUid;
     const likeRef=doc(db,"likes",likeId);
 
+    // Firestore Rules intentionally allow creating a Like, not arbitrary updates.
+    // Check first so tapping Like again does not turn a valid create into a denied update.
+    const existingLike=await getDoc(likeRef);
+    if(existingLike.exists()){
+      toast("You have already liked this profile ❤️");
+      return;
+    }
+
     await setDoc(likeRef,{
       fromUid:currentUser.uid,
       toUid:targetUid,
+      type:likeType==="super"?"super":"like",
       createdAt:serverTimestamp()
     });
 
-    await addDoc(collection(db,"notifications"),{toUid:targetUid,fromUid:currentUser.uid,type:"like",title:"New like ❤️",message:(myProfile?.name||"A THENNAL member")+" liked your profile.",targetUid:currentUser.uid,read:false,createdAt:serverTimestamp()});
+    try{await addDoc(collection(db,"notifications"),{toUid:targetUid,fromUid:currentUser.uid,type:"like",title:likeType==="super"?"Super Like ⭐":"New like ❤️",message:(myProfile?.name||"A THENNAL member")+(likeType==="super"?" sent you a Super Like.":" liked your profile."),targetUid:currentUser.uid,read:false,createdAt:serverTimestamp()});}
+    catch(notificationError){console.warn("Like notification was not saved:",notificationError);}
     // Check whether the other person has liked you
     const reverseId=targetUid+"_"+currentUser.uid;
     const reverseSnap=await getDoc(doc(db,"likes",reverseId));
@@ -896,7 +915,8 @@ window.sendLike=async function(targetUid){
         status:"active"
       });
 
-      await addDoc(collection(db,"notifications"),{toUid:targetUid,fromUid:currentUser.uid,type:"match",title:"It's a match! ❤️",message:"You have a new match on THENNAL.",targetUid:currentUser.uid,read:false,createdAt:serverTimestamp()});
+      try{await addDoc(collection(db,"notifications"),{toUid:targetUid,fromUid:currentUser.uid,type:"match",title:"It's a match! ❤️",message:"You have a new match on THENNAL.",targetUid:currentUser.uid,read:false,createdAt:serverTimestamp()});}
+      catch(notificationError){console.warn("Match notification was not saved:",notificationError);}
       toast("It's a match! ❤️");
       await loadMatches();
     }else{
@@ -907,7 +927,7 @@ window.sendLike=async function(targetUid){
 
   }catch(error){
     console.error("Like error:",error);
-    toast("Could not send like. Check Firestore rules.");
+    toast("Could not send like: "+(error?.code||error?.message||"Please try again."));
   }
 };
 
@@ -1460,7 +1480,7 @@ window.openDirectChat=async function(otherUid){
   const profile=profileSnap.exists()?profileSnap.data():{};
   if(el("chatTitle"))el("chatTitle").textContent=profile.name||"THENNAL Member";
   showPage("chat"); listenToMessages();
- }catch(error){console.error("Direct chat error:",error);toast("Could not open direct chat. Check Firestore rules.");}
+ }catch(error){console.error("Direct chat error:",error);toast("Could not open chat: "+(error?.code||error?.message||"Please try again."));}
 };
 
 // LISTEN TO CHAT MESSAGES
@@ -1630,7 +1650,7 @@ window.listenForIncomingCalls=function(){
 };
 window.rejectCall=async function(){
  if(!pendingCallId)return;
- try{await updateDoc(doc(db,"calls",pendingCallId),{status:"rejected",endedAt:serverTimestamp()});}catch(e){console.warn(e);}
+ try{await updateDoc(doc(db,"calls",pendingCallId),{status:"rejected"});}catch(e){console.warn(e);}
  pendingCallId=null;stopCallMedia();
  if(el("callScreen")){el("callScreen").classList.add("hidden");el("callScreen").style.display="none";}
 };
@@ -1757,12 +1777,13 @@ window.loadFeatureData=async function(){
       const output=el(feature+"Data");
       if(!output)continue;
 
-      const snap=await getDocs(
-        query(
-          collection(db,"userPrivate",currentUser.uid,feature),
-          limit(30)
-        )
-      );
+      const featureRef=feature==="visitors"
+        ? collection(db,"profileVisits")
+        : collection(db,"userPrivate",currentUser.uid,feature);
+      const featureQuery=feature==="visitors"
+        ? query(featureRef,where("ownerUid","==",currentUser.uid),limit(30))
+        : query(featureRef,limit(30));
+      const snap=await getDocs(featureQuery);
 
       if(feature==="visitors"){
         output.innerHTML=snap.empty
@@ -2168,6 +2189,15 @@ window.loadAdmin=async function(){
     `;
 
     renderAdminUsers();
+    const adminMatchesBox=el("adminMatches");
+    if(adminMatchesBox){
+      adminMatchesBox.innerHTML=matchesSnap.empty
+        ? "<p>No matches yet.</p>"
+        : matchesSnap.docs.map(item=>{
+          const data=item.data();
+          return `<div class="feature-card"><strong>${safeText((data.users||[]).join(" ↔ "))}</strong><p>Status: ${safeText(data.status||"active")}</p></div>`;
+        }).join("");
+    }
     const reportsContainer=el("adminReports");
 
     if(reportsContainer){
@@ -2195,13 +2225,11 @@ window.adminBlockUser=async function(uid){
   if(!currentUser||currentUser.email!==ADMIN_EMAIL)return;
 
   try{
-    await setDoc(doc(db,"users",uid),{
-      accountStatus:"blocked"
-    },{merge:true});
-
-    await setDoc(doc(db,"publicProfiles",uid),{
-      accountStatus:"blocked"
-    },{merge:true});
+    const batch=writeBatch(db);
+    const blockFields={accountStatus:"blocked",blockedAt:serverTimestamp(),updatedAt:serverTimestamp()};
+    batch.update(doc(db,"users",uid),blockFields);
+    batch.update(doc(db,"publicProfiles",uid),blockFields);
+    await batch.commit();
 
     toast("Account block update submitted.");
     await loadAdmin();
@@ -2392,22 +2420,8 @@ window.swipeProfile=async function(targetUid,direction){
 
 // SUPER LIKE
 window.superLike=async function(targetUid){
-  if(!currentUser||!targetUid)return;
-
-  try{
-    await setDoc(doc(db,"likes",currentUser.uid+"_"+targetUid),{
-      fromUid:currentUser.uid,
-      toUid:targetUid,
-      type:"super",
-      createdAt:serverTimestamp()
-    },{merge:true});
-
-    toast("Super Like sent ⭐");
-
-  }catch(error){
-    console.error(error);
-    toast("Could not send Super Like.");
-  }
+  if(!currentUser||!targetUid||targetUid===currentUser.uid)return;
+  await window.sendLike(targetUid,"super");
 };
 
 // UNDO LAST SWIPE
@@ -2600,8 +2614,9 @@ window.recordProfileVisit=async function(ownerUid){
 
   try{
     await setDoc(
-      doc(db,"userPrivate",ownerUid,"visitors",currentUser.uid),
+      doc(db,"profileVisits",ownerUid+"_"+currentUser.uid),
       {
+        ownerUid,
         visitorUid:currentUser.uid,
         visitedAt:serverTimestamp()
       },
